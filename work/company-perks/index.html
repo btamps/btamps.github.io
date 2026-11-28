@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../../css/style.css">
 <link rel="stylesheet" href="../../css/case-study.css">
 <link rel="stylesheet" href="../../css/site.css?v=20261127b">
-<link rel="stylesheet" href="../../css/case-study-modern.css?v=20261127b">
+<link rel="stylesheet" href="../../css/case-study-modern.css?v=20261128a">
 <script>
   /* Case studies are art directed in their own palettes: always light */
   document.documentElement.dataset.theme='light';
@@ -51,12 +51,12 @@
   <section class="cs-hero pk-hero">
     <div class="pk-hero-bg" aria-hidden="true"></div>
     <div class="pk-floats" aria-hidden="true">
-      <span class="pk-float" style="--x:-610px;--y:10px;--s:120px;--t:7s;--o:0s"><img src="../../assets/perks/401k.svg" alt="" width="237" height="240"></span>
-      <span class="pk-float" style="--x:-500px;--y:200px;--s:128px;--t:8s;--o:-3s"><img src="../../assets/perks/time-off.svg" alt="" width="227" height="240"></span>
-      <span class="pk-float" style="--x:-660px;--y:380px;--s:132px;--t:9s;--o:-5s"><img src="../../assets/perks/commute.svg" alt="" width="240" height="232"></span>
-      <span class="pk-float" style="--x:490px;--y:10px;--s:130px;--t:8s;--o:-2s"><img src="../../assets/perks/pets.svg" alt="" width="240" height="236"></span>
-      <span class="pk-float" style="--x:390px;--y:200px;--s:126px;--t:7.5s;--o:-4s"><img src="../../assets/perks/equity.svg" alt="" width="240" height="237"></span>
-      <span class="pk-float" style="--x:540px;--y:380px;--s:128px;--t:8.5s;--o:-6s"><img src="../../assets/perks/fitness.svg" alt="" width="224" height="240"></span>
+      <span class="pk-float" style="--x:-610px;--y:10px;--s:120px;--t:7s;--o:0s"><img data-perk="401k" src="../../assets/perks/401k.svg" alt="" width="237" height="240"></span>
+      <span class="pk-float" style="--x:-500px;--y:200px;--s:128px;--t:8s;--o:-3s"><img data-perk="time-off" src="../../assets/perks/time-off.svg" alt="" width="227" height="240"></span>
+      <span class="pk-float" style="--x:-660px;--y:380px;--s:132px;--t:9s;--o:-5s"><img data-perk="commute" src="../../assets/perks/commute.svg" alt="" width="240" height="232"></span>
+      <span class="pk-float" style="--x:490px;--y:10px;--s:130px;--t:8s;--o:-2s"><img data-perk="pets" src="../../assets/perks/pets.svg" alt="" width="240" height="236"></span>
+      <span class="pk-float" style="--x:390px;--y:200px;--s:126px;--t:7.5s;--o:-4s"><img data-perk="equity" src="../../assets/perks/equity.svg" alt="" width="240" height="237"></span>
+      <span class="pk-float" style="--x:540px;--y:380px;--s:128px;--t:8.5s;--o:-6s"><img data-perk="fitness" src="../../assets/perks/fitness.svg" alt="" width="224" height="240"></span>
     </div>
     <div class="cs-hero-text">
       <ul class="cs-tags" aria-label="Project type">
@@ -114,18 +114,18 @@
     </div>
     <ul class="pk-rules">
       <li>
-        <div class="pk-rule-art"><img src="../../assets/perks/commute.svg" alt="Commuter bus illustration" width="240" height="232"></div>
+        <div class="pk-rule-art"><img data-perk="commute" src="../../assets/perks/commute.svg" alt="Commuter bus illustration" width="240" height="232"></div>
         <div class="pk-rule-text"><h3>One outline, every object</h3><p>A single heavy navy outline wraps every shape, so a bus and a tooth still read as part of the same set.</p></div>
       </li>
       <li>
         <div class="pk-rule-art">
-          <img src="../../assets/perks/health.svg" alt="Health and dental illustration" width="240" height="232">
+          <img data-perk="health" src="../../assets/perks/health.svg" alt="Health and dental illustration" width="240" height="232">
           <span class="pk-swatches" aria-label="Palette: navy, lavender, orange"><i style="--c:#1e224a"></i><i style="--c:#e4e6f0"></i><i style="--c:#f58c62"></i></span>
         </div>
         <div class="pk-rule-text"><h3>Three colors, one accent</h3><p>Navy for structure, lavender for shade, and orange only where the eye should land: the coin, the cross, the sparkle.</p></div>
       </li>
       <li>
-        <div class="pk-rule-art"><img src="../../assets/perks/laptop.svg" alt="Laptop illustration" width="240" height="203"></div>
+        <div class="pk-rule-art"><img data-perk="laptop" src="../../assets/perks/laptop.svg" alt="Laptop illustration" width="240" height="203"></div>
         <div class="pk-rule-text"><h3>Shade, don’t render</h3><p>One flat lavender curve on each object adds depth without gradients, so the art stays light at any size.</p></div>
       </li>
     </ul>
@@ -204,9 +204,9 @@
   ];
   const esc = s => s.replace(/&/g,'&amp;');
   document.getElementById('pk-tiles').innerHTML = perks.map(([f,t]) =>
-    `<li><img src="../../assets/perks/${f}.svg" alt="" loading="lazy"><span>${esc(t)}</span></li>`).join('');
+    `<li><img data-perk="${f}" src="../../assets/perks/${f}.svg" alt="" loading="lazy"><span>${esc(t)}</span></li>`).join('');
   document.getElementById('pk-cards').innerHTML = perks.map(([f,t,d]) =>
-    `<li><img src="../../assets/perks/${f}.svg" alt="" loading="lazy"><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+    `<li><img data-perk="${f}" src="../../assets/perks/${f}.svg" alt="" loading="lazy"><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
 }
 </script>
 
@@ -221,5 +221,6 @@
 
 <script src="../../js/main.js"></script>
 <script src="../../js/site.js?v=20261127b"></script>
+<script src="../../js/perks-motion.js?v=20261128a"></script>
 </body>
 </html>
