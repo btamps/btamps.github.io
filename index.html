@@ -125,8 +125,19 @@
       </div>
       <div class="thumb">${p.video
         ? `<video src="images/${p.video}.mp4" poster="images/${p.img}.jpg" muted loop playsinline preload="metadata" aria-label="${p.title} project preview"></video>`
-        : `<img src="${p.src || `images/${p.img}.jpg`}" alt="${p.title} project thumbnail" width="664" height="498" loading="lazy">`}</div>
+        : (p.src
+          ? `<img data-src="${p.src}" src="images/${p.img}.jpg" alt="${p.title} project thumbnail" width="664" height="498">`
+          : `<img src="images/${p.img}.jpg" alt="${p.title} project thumbnail" width="664" height="498" loading="lazy">`)}</div>
     </a>`).join('');
+  /* Animated SVG thumbnails: swap in when the card comes into view, so the animation starts from the top */
+  const anims = [...document.querySelectorAll('#grid img[data-src]')];
+  if ('IntersectionObserver' in window) {
+    const ao = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.src = e.target.dataset.src; ao.unobserve(e.target); }
+    }), {threshold: 0.35});
+    anims.forEach(i => ao.observe(i));
+  } else anims.forEach(i => i.src = i.dataset.src);
+
   /* Thumbnail videos: play only while on screen, and never with reduced motion */
   const vids = [...document.querySelectorAll('#grid video')];
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
