@@ -1,32 +1,32 @@
 <svg width="664" height="498" viewBox="0 0 664 498" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A Chariot van drives past San Francisco landmarks under the Chariot logo"><style>
-/* Chariot thumbnail. 10s loop: the van eases in from the right, idles, then pulls away off the left.
+/* Chariot thumbnail. 8s loop: the van eases in from the right, waits 2s, then pulls away off the left.
    The logo rises in once, then ripples right-to-left as the van arrives. Calm easing throughout. */
-.van{animation:drive 10s infinite}
-.van-body{transform-box:fill-box;transform-origin:50% 100%;animation:pitch 10s infinite}
+.van{animation:drive 8s infinite}
+.van-body{transform-box:fill-box;transform-origin:50% 100%;animation:pitch 8s infinite}
 @keyframes drive{
   0%{transform:translateX(270px);animation-timing-function:cubic-bezier(.2,.6,.25,1)}
-  24%{transform:translateX(0)}
-  64%{transform:translateX(0);animation-timing-function:cubic-bezier(.6,0,.85,.35)}
-  90%,100%{transform:translateX(-700px)}
+  30%{transform:translateX(0)}
+  55%{transform:translateX(0);animation-timing-function:cubic-bezier(.6,0,.85,.35)}
+  87.5%,100%{transform:translateX(-700px)}
 }
 /* gentle suspension: the nose dips as it brakes, settles, and lifts a touch as it pulls away */
 @keyframes pitch{
-  0%,18%{transform:rotate(0)}
-  23%{transform:rotate(-.9deg)}
-  28%{transform:rotate(.35deg)}
-  32%,63%{transform:rotate(0)}
-  67%{transform:rotate(.7deg)}
-  73%,100%{transform:rotate(0)}
+  0%,22.5%{transform:rotate(0)}
+  29%{transform:rotate(-.9deg)}
+  35%{transform:rotate(.35deg)}
+  40%,54%{transform:rotate(0)}
+  59%{transform:rotate(.7deg)}
+  66%,100%{transform:rotate(0)}
 }
-/* logo, on the same 10s loop: outlines draw in as the van drives in, fill as it parks,
+/* logo, on the same 8s loop: outlines draw in as the van drives in, fill as it parks,
    then the logo fades away once the van has gone, ready to draw in again */
-.ld{stroke:#fff;stroke-dasharray:1;animation:logo 10s infinite both}
+.ld{stroke:#fff;stroke-dasharray:1;animation:logo 8s infinite both}
 @keyframes logo{
-  0%,2%{opacity:1;stroke-dashoffset:1;stroke-width:1.6;fill-opacity:0;animation-timing-function:cubic-bezier(.45,0,.2,1)}
-  14%{opacity:1;stroke-dashoffset:0;stroke-width:1.6;fill-opacity:0;animation-timing-function:ease-out}
-  22%{opacity:1;stroke-dashoffset:0;stroke-width:0;fill-opacity:1}
-  84%{opacity:1;stroke-dashoffset:0;stroke-width:0;fill-opacity:1;animation-timing-function:ease-in-out}
-  93%,99%{opacity:0;stroke-dashoffset:0;stroke-width:0;fill-opacity:1;animation-timing-function:step-end}
+  0%,2.5%{opacity:1;stroke-dashoffset:1;stroke-width:1.6;fill-opacity:0;animation-timing-function:cubic-bezier(.45,0,.2,1)}
+  17.5%{opacity:1;stroke-dashoffset:0;stroke-width:1.6;fill-opacity:0;animation-timing-function:ease-out}
+  27.5%{opacity:1;stroke-dashoffset:0;stroke-width:0;fill-opacity:1}
+  82.5%{opacity:1;stroke-dashoffset:0;stroke-width:0;fill-opacity:1;animation-timing-function:ease-in-out}
+  92.5%,99%{opacity:0;stroke-dashoffset:0;stroke-width:0;fill-opacity:1;animation-timing-function:step-end}
   100%{opacity:1;stroke-dashoffset:1;stroke-width:1.6;fill-opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
