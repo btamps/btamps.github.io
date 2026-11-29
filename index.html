@@ -104,12 +104,13 @@
 <script>
 {
   /* Projects: set href to the case study URL, or leave "" to show "coming soon".
-     Add video:"name" to play images/name.mp4 (muted, looping) with images/<img>.jpg as the poster. */
+     Add video:"name" to play images/name.mp4 (muted, looping) with images/<img>.jpg as the poster.
+     Add src:"path" to use another file (e.g. an animated SVG) instead of images/<img>.jpg. */
   const projects = [
     {title:"Highfive", cat:"Brand illustration system", img:"highfive", href:"work/highfive/"},
     {title:"Cisco Meraki", cat:"Campaigns, ads & launches", img:"meraki", href:"work/meraki/"},
     {title:"Semi Sweet Designs", cat:"Brand, packaging & ecommerce", img:"semi-sweet", video:"semi-sweet", href:"work/semi-sweet-designs/"},
-    {title:"Chariot", cat:"Trade show booth · Environmental", img:"chariot", href:"work/chariot/"},
+    {title:"Chariot", cat:"Trade show booth · Environmental", img:"chariot", src:"images/chariot.svg", href:"work/chariot/"},
     {title:"Cooper Icon Set", cat:"Iconography · 120+ icons", img:"cooper", href:"work/cooper-icon-set/"},
     {title:"Looker", cat:"Event landing page · Web design", img:"looker", href:"work/looker/"},
     {title:"Company Perks", cat:"Illustration · Employer brand", img:"company-perks-grid", video:"company-perks-v2", href:"work/company-perks/"},
@@ -124,7 +125,7 @@
       </div>
       <div class="thumb">${p.video
         ? `<video src="images/${p.video}.mp4" poster="images/${p.img}.jpg" muted loop playsinline preload="metadata" aria-label="${p.title} project preview"></video>`
-        : `<img src="images/${p.img}.jpg" alt="${p.title} project thumbnail" width="664" height="498" loading="lazy">`}</div>
+        : `<img src="${p.src || `images/${p.img}.jpg`}" alt="${p.title} project thumbnail" width="664" height="498" loading="lazy">`}</div>
     </a>`).join('');
   /* Thumbnail videos: play only while on screen, and never with reduced motion */
   const vids = [...document.querySelectorAll('#grid video')];
