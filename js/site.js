@@ -49,22 +49,27 @@
      constant-width trail that fades out. Nothing paints without a mouse.
      Colour: a warm-to-dusk family built around the site's orange accent, blended in OKLCH
      (equal lightness and chroma, shortest way round the hue wheel), so every in-between
-     shade stays as bright and clean as the stops. Each new stroke glides to the next stop. */
+     shade stays as bright and clean as the stops. Each new stroke glides to the next stop, walking up the list and back down (never jumping ends). */
   const cvs = document.getElementById('brush'), ctx = cvs.getContext('2d');
   const hero = document.getElementById('top'), stage = document.getElementById('stage');
-  //            [lightness, chroma, hue]
-  const STOPS = [[0.72, 0.19, 42],    // orange (the accent)
+  //            [lightness, chroma, hue], in order round the colour wheel
+  const STOPS = [[0.80, 0.16, 72],    // amber
+                 [0.72, 0.19, 42],    // orange (the accent)
                  [0.72, 0.19, 14],    // coral pink
                  [0.68, 0.19, 340],   // raspberry
                  [0.64, 0.19, 302],   // violet
                  [0.66, 0.16, 272],   // periwinkle
-                 [0.80, 0.16, 72]];   // amber (from periwinkle it glides back through violet, pink and orange)
+                 [0.68, 0.12, 215],   // ocean teal
+                 [0.72, 0.125, 190],  // teal
+                 [0.74, 0.15, 150]];  // green
   const LIFE = 1500;            // ms a dab stays on screen
   const FOLLOW = 5.5;           // higher = brush catches the cursor faster
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let dabs = [], W = 0, H = 0, dpr = 1, raf = 0;
   let target = null, head = null, prevHead = null, lastPointer = 0, inside = false, prevT = 0;
-  let si = 0, cur = STOPS[0].slice();
+  let si = 1, dir = 1, cur = STOPS[1].slice();
+  // each new stroke steps to the neighbouring colour; at either end it turns round and walks back
+  const nextStop = () => { if (!STOPS[si + dir]) dir = -dir; si += dir; };
 
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -90,7 +95,7 @@
     const r = cvs.getBoundingClientRect(), now = performance.now();
     inside = e.clientY >= r.top && e.clientY <= r.bottom;          // only inside the hero band
     if (!inside) return;
-    if (!head || now - lastPointer > 600) si = (si + 1) % STOPS.length;   // new stroke → next colour
+    if (!head || now - lastPointer > 600) nextStop();   // new stroke → next colour
     lastPointer = now;
     target = {x: e.clientX - r.left, y: e.clientY - r.top};
   });
