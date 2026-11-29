@@ -47,7 +47,7 @@
   /* ---------- Brush hero ----------
      While the pointer is over the hero, a soft brush glides after it (eased) and leaves a
      constant-width trail that fades out. Nothing paints without a mouse.
-     Colour: a small warm family built around the site's orange accent, blended in OKLCH
+     Colour: a warm-to-dusk family built around the site's orange accent, blended in OKLCH
      (equal lightness and chroma, shortest way round the hue wheel), so every in-between
      shade stays as bright and clean as the stops. Each new stroke glides to the next stop. */
   const cvs = document.getElementById('brush'), ctx = cvs.getContext('2d');
@@ -56,7 +56,9 @@
   const STOPS = [[0.72, 0.19, 42],    // orange (the accent)
                  [0.72, 0.19, 14],    // coral pink
                  [0.68, 0.19, 340],   // raspberry
-                 [0.80, 0.16, 72]];   // amber
+                 [0.64, 0.19, 302],   // violet
+                 [0.66, 0.16, 272],   // periwinkle
+                 [0.80, 0.16, 72]];   // amber (from periwinkle it glides back through violet, pink and orange)
   const LIFE = 1500;            // ms a dab stays on screen
   const FOLLOW = 5.5;           // higher = brush catches the cursor faster
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
