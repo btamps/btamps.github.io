@@ -45,18 +45,24 @@
 (() => {
   if (!document.getElementById('brush')) return;
   /* ---------- Brush hero ----------
-     A soft brush head glides after the pointer (eased), laying down a continuous,
-     fading trail behind the name. Colour blends to the next project colour on each new stroke.
-     With no pointer (touch, or idle), the brush wanders on its own. */
+     While the pointer is over the hero, a soft brush glides after it (eased) and leaves a
+     constant-width trail that fades out. Nothing paints without a mouse.
+     Colour: a small warm family built around the site's orange accent, blended in OKLCH
+     (equal lightness and chroma, shortest way round the hue wheel), so every in-between
+     shade stays as bright and clean as the stops. Each new stroke glides to the next stop. */
   const cvs = document.getElementById('brush'), ctx = cvs.getContext('2d');
-  const stage = document.getElementById('stage'), hero = document.getElementById('top');
-  const COLORS = ['#F2602F', '#5B5CF0', '#8FD16A', '#00A394', '#FFB23E', '#F58C62'].map(h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16)));
-  const LIFE = 1600;            // ms a dab lives
+  const hero = document.getElementById('top'), stage = document.getElementById('stage');
+  //            [lightness, chroma, hue]
+  const STOPS = [[0.72, 0.19, 42],    // orange (the accent)
+                 [0.72, 0.19, 14],    // coral pink
+                 [0.68, 0.19, 340],   // raspberry
+                 [0.80, 0.16, 72]];   // amber
+  const LIFE = 1500;            // ms a dab stays on screen
   const FOLLOW = 5.5;           // higher = brush catches the cursor faster
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let dabs = [], W = 0, H = 0, dpr = 1, raf = 0;
-  let target = null, head = null, prevHead = null, lastPointer = 0, idle = true, t0 = performance.now(), prevT = 0;
-  let ci = 0, col = COLORS[0].slice(), autoSeg = -1, size = 0;
+  let target = null, head = null, prevHead = null, lastPointer = 0, inside = false, prevT = 0;
+  let si = 0, cur = STOPS[0].slice();
 
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -64,65 +70,63 @@
     cvs.width = W * dpr; cvs.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   const ro = new ResizeObserver(resize); ro.observe(cvs);
-  const baseR = () => Math.max(56, Math.min(W, 1600) * 0.085);
-  const nextColor = () => { ci = (ci + 1) % COLORS.length; };
+  const radius = () => Math.max(52, Math.min(W, 1600) * 0.075);
   const ease = a => a * a * (3 - 2 * a);      // smoothstep fade
+
+  // OKLCH → sRGB string
+  const oklch = ([L, C, h]) => {
+    const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+    const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+    const lin = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s];
+    const g = v => Math.round(255 * Math.min(1, Math.max(0, v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055)));
+    return `rgb(${lin.map(g).join(',')})`;
+  };
+  const hueStep = (from, to) => ((to - from + 540) % 360) - 180;   // shortest way round
 
   window.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
     const r = cvs.getBoundingClientRect(), now = performance.now();
-    if (e.clientY < r.top || e.clientY > r.bottom) return;      // only inside the hero band
-    if (idle || now - lastPointer > 600) nextColor();   // new stroke → next colour
-    idle = false; lastPointer = now;
+    inside = e.clientY >= r.top && e.clientY <= r.bottom;          // only inside the hero band
+    if (!inside) return;
+    if (!head || now - lastPointer > 600) si = (si + 1) % STOPS.length;   // new stroke → next colour
+    lastPointer = now;
     target = {x: e.clientX - r.left, y: e.clientY - r.top};
   });
-  hero.addEventListener('pointerleave', () => { lastPointer = performance.now(); });
+  const stop = () => { inside = false; target = null; head = null; };
+  hero.addEventListener('pointerleave', stop);
+  document.addEventListener('pointerleave', stop);
 
   const frame = now => {
     if (!W) { raf = requestAnimationFrame(frame); return; }   // wait for first layout
     const dt = Math.min(0.05, (now - (prevT || now)) / 1000); prevT = now;
-    if (!idle && now - lastPointer > 3000) { idle = true; }
-    if (idle) {                                  // gentle autonomous path
-      const k = (now - t0) / 1000;
-      // wander around the big title (the .stage), so it never drifts under body text
-      const cr = cvs.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-      const sy = sr.top - cr.top + sr.height * 0.55, amp = sr.height * 0.22;
-      target = {x: W * (0.5 + 0.3 * Math.sin(k * 0.45) + 0.05 * Math.sin(k * 1.3)), y: sy + amp * Math.sin(k * 0.7 + 1)};
-      const seg = Math.floor(k / 5); if (seg !== autoSeg) { autoSeg = seg; nextColor(); }
-    }
-    if (target) {
+    if (target && inside) {
       if (!head) { head = {...target}; prevHead = {...target}; }
       const f = 1 - Math.exp(-FOLLOW * dt);      // frame-rate independent easing
       head.x += (target.x - head.x) * f; head.y += (target.y - head.y) * f;
-      // colour glides toward the stroke colour
-      const cf = 1 - Math.exp(-3 * dt), tc = COLORS[ci];
-      for (let i = 0; i < 3; i++) col[i] += (tc[i] - col[i]) * cf;
-      // brush swells slightly with speed, then settles
-      const speed = Math.hypot(head.x - prevHead.x, head.y - prevHead.y) / Math.max(dt, 1e-3);
-      const want = baseR() * (0.85 + Math.min(speed / 1800, 0.35));
-      size += (want - size) * (1 - Math.exp(-6 * dt));
-      // fill the gap between last and current head so the trail is continuous
-      const d = Math.hypot(head.x - prevHead.x, head.y - prevHead.y), n = Math.max(1, Math.ceil(d / 6));
-      const c = `rgb(${col.map(Math.round).join(',')})`;
-      if (d > 0.3 || !idle) for (let i = 1; i <= n; i++) dabs.push({x: prevHead.x + (head.x - prevHead.x) * i / n, y: prevHead.y + (head.y - prevHead.y) * i / n, t: now - (n - i) * dt * 1000 / n, r: size, c});
+      // colour glides toward the stroke's stop in OKLCH
+      const cf = 1 - Math.exp(-2.5 * dt), to = STOPS[si];
+      cur[0] += (to[0] - cur[0]) * cf; cur[1] += (to[1] - cur[1]) * cf;
+      cur[2] = (cur[2] + hueStep(cur[2], to[2]) * cf + 360) % 360;
+      // fill the gap between the last and current head so the trail is continuous
+      const d = Math.hypot(head.x - prevHead.x, head.y - prevHead.y);
+      if (d > 0.3) {
+        const n = Math.ceil(d / 6), c = oklch(cur), r = radius();
+        for (let i = 1; i <= n; i++) dabs.push({x: prevHead.x + (head.x - prevHead.x) * i / n, y: prevHead.y + (head.y - prevHead.y) * i / n, t: now - (n - i) * dt * 1000 / n, r, c});
+      }
       prevHead = {...head};
     }
     ctx.clearRect(0, 0, W, H);
     dabs = dabs.filter(d => now - d.t < LIFE);
     for (const d of dabs) {
-      const a = ease(1 - (now - d.t) / LIFE);
-      ctx.globalAlpha = a;
+      ctx.globalAlpha = ease(1 - (now - d.t) / LIFE);   // fades out; the size never changes
       ctx.fillStyle = d.c;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (0.4 + 0.6 * a), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
     raf = requestAnimationFrame(frame);
   };
 
-  if (reduce) {                                  // one still blob, no animation
-    requestAnimationFrame(() => { resize(); ctx.fillStyle = '#F2602F'; ctx.globalAlpha = .9;
-      ctx.beginPath(); ctx.ellipse(W * .62, H * .62, W * .2, H * .2, -.2, 0, Math.PI * 2); ctx.fill(); });
-  } else {
+  if (!reduce) {                                 // reduced motion: no brush at all
     const io = new IntersectionObserver(([en]) => {
       if (en.isIntersecting) { if (!raf) { prevT = 0; raf = requestAnimationFrame(frame); } }
       else { cancelAnimationFrame(raf); raf = 0; }
