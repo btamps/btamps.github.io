@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitebase Social Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident in-house tool, friendly but exact — what a marketer opens on a deadline
+   IDEA: a print shop's proofing table — the proof is big, the press settings sit beside it
+   PICTURE: the live social graphic itself, rendered at real export size
+   COLOUR and TYPE: the fictional Kitebase brand — cobalt, coral kite, navy ink; Plus Jakarta Sans
+   LAYOUT: proof left, settings right; stacks proof-first on narrow screens; rules band below */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef0f7,#0a0c1a);--panel:light-dark(#fff,#141831);--ink:light-dark(#0e1230,#eef0ff);
+  --soft:light-dark(#555b7a,#a9b0d4);--line:light-dark(#dfe3f0,#262c52);--chip:light-dark(#f3f5fc,#1c2142);
+  --cobalt:#2f4bff;--coral:#ff6b4a;--navy:#0e1230;--ok:light-dark(#127a4a,#5fd39b);--warn:light-dark(#b4441f,#ff9b80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+.lock{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lock svg{width:34px;height:40px;flex:none}
+.lock b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.lock span{font-size:14px;color:var(--soft);font-weight:700;border-left:1px solid var(--line);padding-left:12px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance;font-weight:800;max-width:18ch}
+.lede{color:var(--soft);max-width:62ch;margin:0}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.4vw,28px);position:sticky;top:16px}
+.proof{display:grid;place-items:center;background:repeating-conic-gradient(var(--chip) 0 25%,transparent 0 50%) 0 0/22px 22px;border-radius:12px;padding:clamp(12px,2vw,24px);min-height:300px}
+.frame{position:relative;line-height:0;max-width:100%}
+#cv{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;border-radius:6px;box-shadow:0 18px 40px -18px rgba(14,18,48,.45)}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:6px}
+.legend{font-size:13px;color:var(--soft);margin:12px 0 0;min-height:1em}
+.legend b{font-weight:700;color:var(--ink)}
+.legend .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .red{background:rgba(255,59,48,.45);outline:2px dashed #ff3b30}.legend .dim{background:rgba(10,12,26,.55)}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px}
+.tog input{width:20px;height:20px;accent-color:var(--cobalt)}
+.stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.dims{font-size:14px;color:var(--soft);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:20px}
+.grp h2{font-size:13px;font-weight:800;margin:0 0 8px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chip small{display:block;font-size:12px;font-weight:500;color:var(--soft);line-height:1}
+.chip.sz{padding:6px 12px;text-align:left}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.75}
+.sw{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);cursor:pointer;position:relative;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.sw i{position:absolute;right:5px;bottom:5px;width:13px;height:13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.field{display:grid;gap:4px}
+.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.field label em{font-style:normal;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.field label em.hot{color:var(--warn)}
+input[type=text],textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);resize:vertical}
+textarea{min-height:84px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.up{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.up label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px dashed var(--soft);font-size:14px;font-weight:700;cursor:pointer}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.linkbtn{font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 100 20 10 10 0 000-20zm-1.5 14.2L4.3 10l1.4-1.4 2.8 2.8 5.8-5.8 1.4 1.4z'/%3E%3C/svg%3E") center/contain}
+.checks li.bad::before{background:var(--warn);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 100 20 10 10 0 000-20zm1 15H9v-2h2zm0-4H9V5h2z'/%3E%3C/svg%3E") center/contain}
+.go{font:inherit;font-size:16px;font-weight:800;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--cobalt);color:#fff;cursor:pointer}
+.go:hover{background:#1f38e0}
+.rules h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.rules>p{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rule h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.rule p{margin:0;color:var(--soft);font-size:15px}
+footer{font-size:13px;color:var(--soft)}
+dialog{border:0;border-radius:20px;padding:20px;max-width:min(92vw,640px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(10,12,26,.6)}
+dialog img{display:block;max-width:100%;max-height:60vh;margin:0 auto 14px;border-radius:8px}
+dialog p{font-size:14px;color:var(--soft);margin:0 0 14px}
+.drow{display:flex;gap:10px;flex-wrap:wrap}
+.drow a{display:inline-flex;align-items:center;text-decoration:none}
+.ghost{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.stage{position:static}canvas{max-height:60vh}}
+@media(prefers-reduced-motion:no-preference){canvas{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="lock">
+    <svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1 33 15 17 39 1 15Z" fill="#2f4bff"/><path d="M17 1v38M1 15h32" stroke="#fff" stroke-width="1.6"/><path d="M17 1 33 15H17Z" fill="#ff6b4a"/></svg>
+    <b>kitebase</b><span>Social Studio</span>
+  </div>
+  <h1>On-brand social graphics in under a minute</h1>
+  <p class="lede">Pick a template, write your words and download a PNG. Layout, colour, type and logo placement follow the Kitebase brand rules automatically, so anyone on the team can ship without waiting on design.</p>
+  <p class="note">Kitebase is a fictional brand. Concept tool designed and built by <a href="/" style="color:inherit">Billy Tamplin</a>.</p>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap studio">
+  <section class="stage" aria-label="Preview">
+    <div class="proof"><div class="frame"><canvas id="cv" width="1080" height="1080" role="img" aria-label="Social graphic preview"></canvas><canvas id="ov" width="1080" height="1080" aria-hidden="true"></canvas></div></div>
+    <p class="legend" id="legend"></p>
+    <div class="stagebar">
+      <span class="dims" id="dims">Square · 1080 × 1080 px</span>
+      <button class="go" id="exp" type="button">Download PNG</button>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Settings">
+    <div class="grp"><h2>Template</h2><div class="chips" id="tpls"></div></div>
+    <div class="grp"><h2>Size</h2><div class="chips" id="sizes"></div></div>
+    <div class="grp" id="platGrp"><h2>Platform</h2><div class="chips" id="plats"></div>
+      <label class="tog"><input type="checkbox" id="ovl"> Show app UI overlay</label>
+    </div>
+    <div class="grp"><h2>Colour theme</h2><div class="chips" id="themes"></div></div>
+    <div class="grp"><h2>Your words</h2><div style="display:grid;gap:12px" id="fields"></div></div>
+    <div class="grp" id="photoGrp"><h2>Photo</h2>
+      <div class="up"><label for="photo">Upload headshot</label><input id="photo" type="file" accept="image/*"><button class="linkbtn" id="clearPhoto" type="button" hidden>Remove</button></div>
+    </div>
+    <div class="grp"><h2>Brand check</h2><ul class="checks" id="checks"></ul></div>
+    <button class="linkbtn" id="reset" type="button" style="justify-self:start">Reset to sample text</button>
+  </aside>
+</div></main>
+
+<section class="band rules"><div class="wrap">
+  <h2>The brand rules, built in</h2>
+  <p>Every decision a designer would normally police by hand is encoded in the tool. People get creative control over their message, but not over the parts that make it Kitebase.</p>
+  <div class="rgrid">
+    <div class="rule"><h3>Type that fits itself</h3><p>Headlines scale between brand-approved sizes to fill the space, and every field has a character limit. If a line still can't fit, the brand check flags it.</p></div>
+    <div class="rule"><h3>Only approved colour pairs</h3><p>Four themes, each tested for contrast. There's no colour picker, so off-brand or unreadable combinations can't happen.</p></div>
+    <div class="rule"><h3>Locked logo and margins</h3><p>The logo position and clear space scale with every size. Safe margins keep text away from platform crop zones.</p></div>
+    <div class="rule"><h3>Platform-safe layouts</h3><p>Choose Instagram or TikTok and the layout moves clear of each app’s buttons, captions and profile-grid crop. Turn on the UI overlay to see exactly where they sit.</p></div>
+    <div class="rule"><h3>Photos handled for you</h3><p>Headshots are cropped to a circle, centred and framed in brand colour. Without a photo, an initials badge stands in.</p></div>
+    <div class="rule"><h3>One system, four canvases</h3><p>The same content reflows for a square post, a 4:5 Instagram portrait, a vertical story or reel, and a LinkedIn landscape, with no rework.</p></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Kitebase, its people, quotes and figures are sample content for a fictional brand. © Billy Tamplin</div></footer>
+
+<dialog id="dlg">
+  <img id="dimg" alt="Exported graphic">
+  <p>If your download doesn't start, right-click the image (or long-press on mobile) and save it.</p>
+  <div class="drow"><a class="go" id="dlink" download="kitebase.png">Download PNG</a><button class="ghost" id="dclose" type="button">Close</button></div>
+</dialog>
+
+<script>
+{
+const FONT='"Plus Jakarta Sans", system-ui, sans-serif';
+const SIZES={square:[1080,1080,'Square','1080 × 1080'],portrait:[1080,1350,'Portrait','1080 × 1350'],story:[1080,1920,'Story / Reel','1080 × 1920'],land:[1200,627,'LinkedIn','1200 × 627']};
+/* Safe zones on a 1080-wide canvas: [top, bottom, left, right] in px. Approximate, from each app's current layout. */
+const PLATFORMS={
+  igfeed:{name:'Instagram feed',grid:true},
+  igstory:{name:'Instagram Story',safe:[250,340,60,60]},
+  reels:{name:'Instagram Reels',safe:[220,450,60,180]},
+  tiktok:{name:'TikTok',safe:[160,480,60,180]},
+  none:{name:'No platform'}
+};
+const PLAT_FOR={square:['igfeed','none'],portrait:['igfeed','none'],story:['igstory','reels','tiktok','none'],land:['none']};
+const THEMES={
+  cobalt:{name:'Cobalt',bg:'#2F4BFF',ink:'#FFFFFF',soft:'rgba(255,255,255,.84)',shape:'#4360FF',kite:'#FF6B4A',pill:'#FF6B4A',pillInk:'#0E1230',cta:'#FFFFFF',ctaInk:'#2F4BFF',meta:'#FFFFFF',ph:'#5770FF',phInk:'#FFFFFF'},
+  paper:{name:'Paper',bg:'#F4F6FF',ink:'#0E1230',soft:'#454B6B',shape:'#E2E8FF',kite:'#FF6B4A',pill:'#2F4BFF',pillInk:'#FFFFFF',cta:'#0E1230',ctaInk:'#FFFFFF',meta:'#2F4BFF',ph:'#C9D3FF',phInk:'#0E1230'},
+  night:{name:'Night',bg:'#0E1230',ink:'#FFFFFF',soft:'#B5BCDD',shape:'#181F55',kite:'#FF6B4A',pill:'#FF6B4A',pillInk:'#0E1230',cta:'#FFFFFF',ctaInk:'#0E1230',meta:'#9DB0FF',ph:'#2A3277',phInk:'#FFFFFF'},
+  coral:{name:'Coral',bg:'#FF6B4A',ink:'#0E1230',soft:'rgba(14,18,48,.8)',shape:'#FF8264',kite:'#2F4BFF',pill:'#0E1230',pillInk:'#FFFFFF',cta:'#0E1230',ctaInk:'#FFFFFF',meta:'#0E1230',ph:'#FF9A82',phInk:'#0E1230'}
+};
+const TPL={
+  webinar:{name:'Webinar',person:true,blocks:['pill:eyebrow','head:head','meta:when','|','person'],fields:[
+    ['eyebrow','Label',22,'Live webinar'],['head','Headline',64,'Ship docs your team will actually read'],['when','Date and time',34,'Thu, Jan 22 · 1:00 PM ET'],['name','Speaker name',28,'Priya Raman'],['role','Speaker title',42,'Head of Content, Kitebase']]},
+  launch:{name:'Product launch',blocks:['pill:eyebrow','head:head','sub:sub','|','cta:cta'],fields:[
+    ['eyebrow','Label',22,'New in Kitebase'],['head','Headline',56,'Ask your docs anything'],['sub','Supporting line',110,'AI search that answers from your team’s own pages and shows the source every time.',1],['cta','Button text',24,'Try it free']]},
+  quote:{name:'Customer quote',person:true,blocks:['quote:quote','|','person'],fields:[
+    ['quote','Quote',150,'We cut onboarding from three weeks to five days. New hires just search Kitebase first.',1],['name','Name',28,'Marcus Lee'],['role','Title and company',42,'VP Engineering, Fieldnote']]},
+  hiring:{name:'Hiring',blocks:['pill:eyebrow','head:head','meta:meta','|','cta:cta'],fields:[
+    ['eyebrow','Label',22,'We’re hiring'],['head','Role',48,'Senior Product Designer'],['meta','Team and location',40,'Design team · Remote in the US'],['cta','Button text',24,'See the role']]},
+  stat:{name:'Big number',blocks:['pill:eyebrow','big:big','sub:sub','|','small:small'],fields:[
+    ['eyebrow','Label',22,'By the numbers'],['big','Number',7,'4.2M'],['sub','What it means',90,'questions answered from team docs on Kitebase last month',1],['small','Source line',48,'Source: Kitebase usage data, Dec 2026']]}
+};
+const sample=k=>Object.fromEntries(TPL[k].fields.map(f=>[f[0],f[3]]));
+let state={tpl:'webinar',size:'square',theme:'cobalt',platform:'igfeed',overlay:true,vals:Object.fromEntries(Object.keys(TPL).map(k=>[k,sample(k)]))};
+try{const s=JSON.parse(localStorage.getItem('kbStudio')||'null');if(s&&TPL[s.tpl]&&SIZES[s.size]&&THEMES[s.theme]){state.tpl=s.tpl;state.size=s.size;state.theme=s.theme;if(PLATFORMS[s.platform])state.platform=s.platform;if(typeof s.overlay==='boolean')state.overlay=s.overlay;for(const k in TPL)Object.assign(state.vals[k],s.vals?.[k]||{})}}catch(e){}
+const fixPlat=()=>{if(!PLAT_FOR[state.size].includes(state.platform))state.platform=PLAT_FOR[state.size][0]};fixPlat();
+const save=()=>{try{localStorage.setItem('kbStudio',JSON.stringify(state))}catch(e){}};
+let photo=null,over=false;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),ov=$('ov'),octx=ov.getContext('2d');
+
+function setF(w,s){ctx.font=`${w} ${s}px ${FONT}`;if('letterSpacing' in ctx)ctx.letterSpacing=w>=700?`${(-0.025*s).toFixed(2)}px`:'0px'}
+function wrap(s,mw){const out=[];for(const para of String(s).split('\n')){let line='';for(const w of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+w:w;if(line&&ctx.measureText(t).width>mw){out.push(line);line=w}else line=t}if(line)out.push(line)}return out}
+function fit(s,w,mx,mn,lh,mw,mh){let sz=mx,L;for(;;){setF(w,sz);L=wrap(s,mw);const ok=L.length*sz*lh<=mh&&L.every(l=>ctx.measureText(l).width<=mw);if(ok)return{sz,L,over:false};if(sz<=mn)return{sz,L,over:true};sz=Math.max(mn,sz-mx*.04)}}
+function clip(s,mw){if(ctx.measureText(s).width<=mw)return s;while(s&&ctx.measureText(s+'…').width>mw)s=s.slice(0,-1);return s+'…'}
+function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+function kite(cx,cy,w,h,fill,spar,sw){const top=cy-h*.35,bot=cy+h*.65;ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx+w/2,cy);ctx.lineTo(cx,bot);ctx.lineTo(cx-w/2,cy);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=spar;ctx.lineWidth=sw;ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx,bot);ctx.moveTo(cx-w/2,cy);ctx.lineTo(cx+w/2,cy);ctx.stroke();return bot}
+function logo(x,y,u,t){const w=4.4*u,h=5.4*u,cx=x+w/2,cy=y+h*.35;kite(cx,cy,w,h,t.kite,t.bg,.35*u);ctx.fillStyle=t.ink;setF(800,3.7*u);ctx.textBaseline='middle';ctx.fillText('kitebase',x+w+1.6*u,y+h*.42)}
+function decor(W,H,u,t,land){
+  const story=H>W*1.3;
+  const kw=land?W*.3:W*(story?.5:.42),cx=land?W*.82:W*.8,cy=land?H*.42:H*(story?.24:.3);
+  const bot=kite(cx,cy,kw,kw*1.33,t.shape,t.bg,.5*u);
+  const ex=W+2*u,ey=land?H+2*u:bot+(H-bot)*.32;
+  const P=[[cx,bot],[cx-kw*.15,bot+(ey-bot)*.5],[ex-kw*.35,ey-(ey-bot)*.2],[ex,ey]];
+  ctx.strokeStyle=t.shape;ctx.lineWidth=.6*u;ctx.beginPath();ctx.moveTo(...P[0]);ctx.bezierCurveTo(...P[1],...P[2],...P[3]);ctx.stroke();
+  const bz=(a,k)=>(1-k)**3*P[0][a]+3*(1-k)**2*k*P[1][a]+3*(1-k)*k*k*P[2][a]+k**3*P[3][a];
+  ctx.fillStyle=t.kite;for(const k of[.22,.45,.68]){const x=bz(0,k),y=bz(1,k),b=1.8*u;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-b,y-b*.7);ctx.lineTo(x-b,y+b*.7);ctx.closePath();ctx.moveTo(x,y);ctx.lineTo(x+b,y-b*.7);ctx.lineTo(x+b,y+b*.7);ctx.closePath();ctx.fill()}
+}
+function face(cx,cy,r,name,t,u){
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.fillStyle=t.ph;ctx.fill();ctx.clip();
+  if(photo){const s=Math.max(2*r/photo.width,2*r/photo.height),w=photo.width*s,h=photo.height*s;ctx.drawImage(photo,cx-w/2,cy-h/2,w,h)}
+  else{const ini=String(name||'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');ctx.fillStyle=t.phInk;setF(800,r*.8);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ini,cx,cy+r*.04);ctx.textAlign='left'}
+  ctx.restore();ctx.strokeStyle=t.kite;ctx.lineWidth=.6*u;ctx.beginPath();ctx.arc(cx,cy,r+.9*u,0,Math.PI*2);ctx.stroke();
+}
+
+function render(){
+  const [W,H,label,dim]=SIZES[state.size],t=THEMES[state.theme],T=TPL[state.tpl],v=state.vals[state.tpl];
+  cv.width=W;cv.height=H;const PL=PLATFORMS[state.platform];$('dims').textContent=`${label} · ${dim} px${state.platform!=='none'?' · '+PL.name:''}`;
+  const land=W>H*1.4,story=H>W*1.3,u=land?H/88:Math.min(W,H)/100,p0=7.5*u,g=3.4*u;
+  /* Platform-safe insets: keep text and logo clear of app UI and crops */
+  let sT=0,sB=0,sL=0,sR=0;
+  if(PL.safe){const k=W/1080;[sT,sB,sL,sR]=PL.safe.map((v,i)=>v*k+(i<2?3*u:2*u))}
+  if(PL.grid){const side=Math.max(0,(W-H*.75)/2);if(side>0)sL=sR=side+3*u}
+  const p=Math.max(p0,sL),pT=Math.max(p0,sT),pB=Math.max(p0,sB),pR=Math.max(p0,sR);
+  const cw=land?W*.62-p:W-p-pR;
+  ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);decor(W,H,u,t,land);logo(p,pT,u,t);
+  const make=spec=>{const[type,key]=spec.split(':'),s=String(v[key]??'').trim();
+    if(type==='pill'){if(!s)return null;const fs=2.7*u;setF(700,fs);const w=ctx.measureText(s).width+fs*1.9,h=fs*2.2;return{h,draw:y=>{ctx.fillStyle=t.pill;rr(p,y,w,h,h/2);ctx.fill();ctx.fillStyle=t.pillInk;setF(700,fs);ctx.textBaseline='middle';ctx.fillText(s,p+fs*.95,y+h/2+fs*.04)}}}
+    if(type==='sub'){if(!s)return null;const fs=3.6*u,lh=1.35;setF(500,fs);const L=wrap(s,cw).slice(0,4);return{h:L.length*fs*lh,draw:y=>{ctx.fillStyle=t.soft;setF(500,fs);ctx.textBaseline='top';L.forEach((l,i)=>ctx.fillText(l,p,y+i*fs*lh))}}}
+    if(type==='meta'||type==='small'){if(!s)return null;const fs=type==='meta'?3.4*u:2.5*u,wt=type==='meta'?700:500;return{h:fs*1.3,draw:y=>{ctx.fillStyle=type==='meta'?t.meta:t.soft;setF(wt,fs);ctx.textBaseline='top';ctx.fillText(clip(s,cw),p,y)}}}
+    if(type==='cta'){if(!s)return null;const fs=3.1*u;setF(800,fs);const label=s+'  →',w=ctx.measureText(label).width+fs*2.2,h=fs*2.6;return{h,draw:y=>{ctx.fillStyle=t.cta;rr(p,y,w,h,h/2);ctx.fill();ctx.fillStyle=t.ctaInk;setF(800,fs);ctx.textBaseline='middle';ctx.fillText(label,p+fs*1.1,y+h/2+fs*.04)}}}
+    if(type==='person'){const r=6.2*u;return{h:2*r+1.8*u,draw:y=>{const cx=p+r+.9*u,cy=y+r+.9*u;face(cx,cy,r,v.name,t,u);const x=cx+r+4*u,mw=cw-(x-p);ctx.textBaseline='alphabetic';ctx.fillStyle=t.ink;setF(800,3.4*u);ctx.fillText(clip(String(v.name||''),mw),x,cy-.4*u);ctx.fillStyle=t.soft;setF(500,2.8*u);ctx.fillText(clip(String(v.role||''),mw),x,cy+3.5*u)}}}
+    const cfg={head:[800,11*(story?1.35:1),4.6,1.06],quote:[700,7*(story?1.4:1),3.6,1.22],big:[800,30,12,1]}[type];
+    return{flex:true,cfg,s,type};
+  };
+  const parts=T.blocks,cut=parts.indexOf('|');
+  const topB=parts.slice(0,cut).map(make).filter(Boolean),botB=parts.slice(cut+1).map(make).filter(Boolean);
+  const y0=pT+5.4*u+6*u,yEnd=H-pB;
+  const fixedTop=topB.filter(b=>!b.flex).reduce((a,b)=>a+b.h,0),gapsTop=g*(topB.length-1),botH=botB.reduce((a,b)=>a+b.h,0)+g*Math.max(0,botB.length-1);
+  over=false;
+  for(const b of topB)if(b.flex){
+    const extra=b.type==='quote'?9*u:0,avail=yEnd-y0-fixedTop-gapsTop-botH-6*u-extra,[w,mx,mn,lh]=b.cfg;
+    const f=fit(b.s||' ',w,mx*u,mn*u,lh,cw,Math.max(avail,mn*u*lh));over=f.over;
+    b.h=f.L.length*f.sz*lh+extra;
+    b.draw=y=>{if(b.type==='quote'){ctx.fillStyle=t.kite;setF(800,16*u);ctx.textBaseline='top';ctx.fillText('“',p-.6*u,y-2.2*u);y+=extra}ctx.fillStyle=t.ink;setF(w,f.sz);ctx.textBaseline='top';f.L.forEach((l,i)=>ctx.fillText(l,p,y+i*f.sz*lh+f.sz*(lh-1)/2))};
+  }
+  let y=y0;for(const b of topB){b.draw(y);y+=b.h+g}
+  y=yEnd-botH;for(const b of botB){b.draw(y);y+=b.h+g}
+  checks(t,T,v);
+  drawOverlay(W,H);legend();
+}
+
+/* ---------- Platform UI overlay: preview only, drawn on its own canvas, never exported ---------- */
+function drawOverlay(W,H){
+  ov.width=W;ov.height=H;const o=octx;o.clearRect(0,0,W,H);
+  const PL=PLATFORMS[state.platform];if(!state.overlay||state.platform==='none')return;
+  const k=W/1080,F=(w,s)=>{o.font=`${w} ${s*k}px ${FONT}`};
+  const dash=(x,y,w,h)=>{o.save();o.setLineDash([14*k,10*k]);o.strokeStyle='#FF3B30';o.lineWidth=3*k;o.strokeRect(x,y,w,h);o.restore()};
+  if(PL.grid){
+    const side=(W-H*.75)/2;
+    if(side>0){o.fillStyle='rgba(10,12,26,.55)';o.fillRect(0,0,side,H);o.fillRect(W-side,0,side,H);dash(side,0,W-2*side,H)}
+    return;
+  }
+  const [t,b,l,r]=PL.safe.map(v=>v*k);
+  o.fillStyle='rgba(255,59,48,.16)';o.fillRect(0,0,W,t);o.fillRect(0,H-b,W,b);o.fillRect(0,t,l,H-t-b);o.fillRect(W-r,t,r,H-t-b);
+  dash(l,t,W-l-r,H-t-b);
+  /* mock app UI in white */
+  o.save();o.fillStyle='#fff';o.strokeStyle='#fff';o.lineWidth=5*k;o.lineCap='round';o.lineJoin='round';o.shadowColor='rgba(0,0,0,.4)';o.shadowBlur=10*k;o.textBaseline='middle';
+  const txt=(s,x,y,w=600,sz=28,a='left',al=1)=>{o.globalAlpha=al;F(w,sz);o.textAlign=a;o.fillText(s,x,y);o.textAlign='left';o.globalAlpha=1};
+  const circ=(x,y,rr,fill)=>{o.beginPath();o.arc(x,y,rr,0,Math.PI*2);fill?o.fill():o.stroke()};
+  const heart=(x,y,s,fill)=>{o.beginPath();o.moveTo(x,y+s*.42);o.bezierCurveTo(x-s*.95,y-s*.15,x-s*.5,y-s*.8,x,y-s*.28);o.bezierCurveTo(x+s*.5,y-s*.8,x+s*.95,y-s*.15,x,y+s*.42);fill?o.fill():o.stroke()};
+  const bubble=(x,y,s)=>{o.beginPath();o.arc(x,y,s*.42,Math.PI*.75,Math.PI*2.6);o.lineTo(x-s*.42,y+s*.42);o.closePath();o.stroke()};
+  const plane=(x,y,s)=>{o.beginPath();o.moveTo(x-s*.45,y-s*.4);o.lineTo(x+s*.45,y-s*.4);o.lineTo(x-s*.05,y+s*.45);o.closePath();o.moveTo(x-s*.45,y-s*.4);o.lineTo(x,y);o.stroke()};
+  const mark=(x,y,s)=>{o.beginPath();o.moveTo(x-s*.32,y-s*.45);o.lineTo(x+s*.32,y-s*.45);o.lineTo(x+s*.32,y+s*.45);o.lineTo(x,y+s*.2);o.lineTo(x-s*.32,y+s*.45);o.closePath();o.stroke()};
+  const share=(x,y,s)=>{o.beginPath();o.moveTo(x+s*.45,y-s*.05);o.lineTo(x,y-s*.45);o.lineTo(x,y-s*.2);o.quadraticCurveTo(x-s*.5,y-s*.15,x-s*.45,y+s*.4);o.quadraticCurveTo(x-s*.2,y+s*.1,x,y+s*.12);o.lineTo(x,y+s*.35);o.closePath();o.stroke()};
+  const dots=(x,y)=>{for(const d of[-18,0,18])circ(x+d*k,y,5*k,1)};
+  const pill=(x,y,w,h)=>{o.beginPath();o.roundRect?o.roundRect(x,y,w,h,h/2):o.rect(x,y,w,h);o.stroke()};
+  const col=(x,items)=>items.forEach(([fn,y,label])=>{fn(x,y);if(label)txt(label,x,y+62*k,600,24,'center')});
+  if(state.platform==='igstory'){
+    o.globalAlpha=.5;o.fillRect(24*k,24*k,W-48*k,6*k);o.globalAlpha=1;o.fillRect(24*k,24*k,(W-48*k)*.45,6*k);
+    circ(70*k,104*k,34*k,1);txt('kitebase',122*k,104*k,700,30);txt('2h',262*k,104*k,500,28,'left',.75);
+    o.beginPath();o.moveTo(W-80*k,84*k);o.lineTo(W-40*k,124*k);o.moveTo(W-40*k,84*k);o.lineTo(W-80*k,124*k);o.stroke();dots(W-160*k,104*k);
+    o.lineWidth=3*k;pill(30*k,H-150*k,W-250*k,92*k);o.lineWidth=5*k;txt('Send message',72*k,H-104*k,500,30,'left',.85);
+    heart(W-165*k,H-100*k,52*k);plane(W-70*k,H-104*k,52*k);
+  }else if(state.platform==='reels'){
+    txt('Reels',44*k,110*k,800,46);o.lineWidth=4*k;pill(W-110*k,88*k,62*k,46*k);circ(W-79*k,111*k,12*k);o.lineWidth=5*k;
+    col(W-78*k,[[(x,y)=>heart(x,y,58*k),H-900*k,'12.4K'],[(x,y)=>bubble(x,y,58*k),H-750*k,'318'],[(x,y)=>plane(x,y,54*k),H-600*k,'1,204'],[(x,y)=>dots(x,y),H-470*k,'']]);
+    o.lineWidth=3*k;o.strokeRect(W-106*k,H-390*k,56*k,56*k);o.lineWidth=5*k;
+    circ(72*k,H-360*k,30*k,1);txt('kitebase',118*k,H-360*k,700,30);o.lineWidth=3*k;pill(262*k,H-386*k,118*k,52*k);o.lineWidth=5*k;txt('Follow',321*k,H-359*k,600,26,'center');
+    txt('Ship docs your team will actually read…',44*k,H-290*k,500,28);txt('♪  kitebase · Original audio',44*k,H-235*k,500,26,'left',.85);
+    o.globalAlpha=.9;for(let i=0;i<5;i++){o.lineWidth=4*k;o.strokeRect(W*(i+.5)/5-20*k,H-90*k,40*k,40*k)}o.globalAlpha=1;
+  }else if(state.platform==='tiktok'){
+    txt('Following',W/2-30*k,118*k,600,32,'right',.7);txt('For You',W/2+30*k,118*k,800,32);o.fillRect(W/2+62*k,146*k,56*k,5*k);
+    circ(W-74*k,112*k,20*k);o.beginPath();o.moveTo(W-60*k,126*k);o.lineTo(W-46*k,140*k);o.stroke();
+    circ(W-78*k,H-1000*k,44*k,1);o.save();o.fillStyle='#FE2C55';circ(W-78*k,H-952*k,16*k,1);o.restore();
+    col(W-78*k,[[(x,y)=>heart(x,y,62*k,1),H-840*k,'48.2K'],[(x,y)=>bubble(x,y,58*k),H-690*k,'1,024'],[(x,y)=>mark(x,y,52*k),H-540*k,'3,310'],[(x,y)=>share(x,y,56*k),H-390*k,'862']]);
+    circ(W-78*k,H-250*k,36*k,1);
+    txt('@kitebase',44*k,H-420*k,700,32);txt('Ship docs your team will actually read',44*k,H-365*k,500,28);txt('#productivity #docs #saas',44*k,H-320*k,600,28);txt('♫  original sound · kitebase',44*k,H-268*k,500,26,'left',.85);
+    o.globalAlpha=.9;['Home','Friends','','Inbox','Profile'].forEach((s,i)=>{const x=W*(i+.5)/5;if(s)txt(s,x,H-60*k,600,22,'center');else{o.lineWidth=4*k;pill(x-42*k,H-92*k,84*k,54*k);txt('+',x,H-64*k,800,36,'center')}});o.globalAlpha=1;
+  }
+  o.restore();
+}
+function legend(){const PL=PLATFORMS[state.platform],el=$('legend');
+  if(state.platform==='none'){el.textContent='';return}
+  el.innerHTML=PL.grid?`<i class="k dim"></i>Shaded sides are cropped from the profile grid, which shows the centre 3:4. The layout keeps text inside it.`
+    :`<i class="k red"></i>Red areas sit under ${esc(PL.name)}’s buttons, captions and header (approximate). The layout keeps text and logo inside the dashed safe zone.`;
+  el.insertAdjacentHTML('beforeend',state.overlay?' <b>The overlay is preview only and never exported.</b>':'')}
+
+function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function contrast(a,b){const A=lum(a),B=lum(b);return(Math.max(A,B)+.05)/(Math.min(A,B)+.05)}
+function checks(t,T,v){
+  const cr=contrast(t.ink,t.bg),items=[
+    [!over,over?'Headline is too long to fit at brand sizes. Try trimming a few words.':'Headline fits at brand-approved sizes'],
+    [cr>=4.5,`Text contrast ${cr.toFixed(1)}:1, passes WCAG AA`],
+    [true,'Logo, clear space and safe margins locked'],
+    [T.fields.every(f=>String(v[f[0]]||'').length<=f[2]),'All copy within character limits']];
+  if(state.platform!=='none'){const PL=PLATFORMS[state.platform];items.push([true,`Text and logo kept clear of the ${PL.name} ${PL.grid?'profile grid crop':'buttons and captions'}`])}
+  if(T.person)items.push([!!photo,photo?'Headshot added and cropped':'No photo yet, so an initials badge is showing']);
+  $('checks').innerHTML=items.map(([ok,txt])=>`<li class="${ok?'':'bad'}">${esc(txt)}</li>`).join('');
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let raf=0;const draw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{render();save()})};
+function chips(){
+  $('tpls').innerHTML=Object.entries(TPL).map(([k,o])=>`<button class="chip" type="button" data-tpl="${k}" aria-pressed="${k===state.tpl}">${o.name}</button>`).join('');
+  $('sizes').innerHTML=Object.entries(SIZES).map(([k,o])=>`<button class="chip sz" type="button" data-size="${k}" aria-pressed="${k===state.size}">${o[2]}<small>${o[3]}</small></button>`).join('');
+  const pl=PLAT_FOR[state.size];$('platGrp').hidden=pl.length<2;
+  $('plats').innerHTML=pl.map(k=>`<button class="chip" type="button" data-plat="${k}" aria-pressed="${k===state.platform}">${PLATFORMS[k].name}</button>`).join('');
+  $('ovl').checked=state.overlay;$('ovl').disabled=state.platform==='none';
+  $('themes').innerHTML=Object.entries(THEMES).map(([k,o])=>`<button class="sw" type="button" data-theme-k="${k}" aria-label="${o.name}" title="${o.name}" aria-pressed="${k===state.theme}" style="background:${o.bg}"><i style="background:${o.kite}"></i></button>`).join('');
+}
+function fields(){
+  const T=TPL[state.tpl],v=state.vals[state.tpl];
+  $('fields').innerHTML=T.fields.map(([k,l,max,,long])=>{const val=esc(v[k]??''),n=String(v[k]??'').length;
+    const inp=long?`<textarea id="f-${k}" data-k="${k}" maxlength="${max}">${val}</textarea>`:`<input type="text" id="f-${k}" data-k="${k}" maxlength="${max}" value="${val}">`;
+    return`<div class="field"><label for="f-${k}">${l}<em id="c-${k}" class="${n>max*.9?'hot':''}">${n}/${max}</em></label>${inp}</div>`}).join('');
+  $('photoGrp').hidden=!T.person;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tpl){state.tpl=b.dataset.tpl;chips();fields();draw()}
+  else if(b.dataset.size){state.size=b.dataset.size;fixPlat();chips();draw()}
+  else if(b.dataset.plat){state.platform=b.dataset.plat;chips();draw()}
+  else if(b.dataset.themeK){state.theme=b.dataset.themeK;chips();draw()}});
+$('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const T=TPL[state.tpl],max=T.fields.find(f=>f[0]===k)[2];state.vals[state.tpl][k]=e.target.value;const c=$('c-'+k);c.textContent=`${e.target.value.length}/${max}`;c.className=e.target.value.length>max*.9?'hot':'';draw()});
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{photo=img;$('clearPhoto').hidden=false;draw()};img.src=URL.createObjectURL(f)});
+$('ovl').addEventListener('change',e=>{state.overlay=e.target.checked;draw()});
+$('clearPhoto').addEventListener('click',()=>{photo=null;$('photo').value='';$('clearPhoto').hidden=true;draw()});
+$('reset').addEventListener('click',()=>{state.vals[state.tpl]=sample(state.tpl);fields();draw()});
+let dl=null;try{window.claude?.use?.('downloads').then(n=>{dl=n}).catch(()=>{})}catch(e){}
+const showDlg=(url,name)=>{$('dimg').src=url;$('dlink').href=url;$('dlink').download=name;if($('dlg').showModal)$('dlg').showModal()};
+$('exp').addEventListener('click',()=>{render();cv.toBlob(async b=>{if(!b)return;const url=URL.createObjectURL(b),name=`kitebase-${state.tpl}-${state.size}.png`;
+  if(dl){try{await dl.save({filename:name,data:b});return}catch(e){showDlg(url,name);return}}
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  if(window.self!==window.top)showDlg(url,name)},'image/png')});
+$('dclose').addEventListener('click',()=>$('dlg').close());
+chips();fields();render();
+if(document.fonts)Promise.all(['500','700','800'].map(w=>document.fonts.load(`${w} 40px "Plus Jakarta Sans"`))).then(render,render);
+}
+</script>
+</body>
+</html>
