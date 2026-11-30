@@ -151,8 +151,8 @@
 @media (max-width:700px){.cs-perks .links{background:var(--pk-navy)}}
 
 /* Hero + summary cards sit on one navy field */
-.pk-hero{overflow:visible;min-height:0;padding:88px 49px 24px;clip-path:inset(0 -100vmax -900px)}
-.pk-hero-bg{position:absolute;z-index:-2;top:0;bottom:-800px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--pk-navy)}
+.pk-hero{overflow:visible;min-height:0;padding:88px 49px 80px}
+.pk-hero-bg{position:absolute;z-index:-2;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--pk-navy)}
 .cs-perks .cs-hero h1{color:#fff}
 .cs-perks .cs-hero :is(.cs-tags li,.cs-meta dt){color:rgba(255,255,255,.7)}
 .cs-perks .cs-hero .cs-intro{color:rgba(255,255,255,.88)}
@@ -177,14 +177,17 @@
 .pk-rule-text h3{margin:0 0 8px;font:600 22px/1.2 var(--display);letter-spacing:-.02em}
 .pk-rule-text p{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.78)}
 
-.pk-panel{width:min(1340px,100%);background:var(--pk-navy);border-radius:6px;padding:clamp(20px,6vw,80px)}
+.pk-panel{width:min(1340px,100%);padding:clamp(0px,6vw,80px) clamp(0px,4vw,80px)}
+/* The careers mockup sits on a full-bleed navy band */
+.pk-context{padding-bottom:0}
+.pk-context .pk-panel{width:100vw;max-width:none;margin:0 calc(50% - 50vw);background:var(--pk-navy);padding:clamp(24px,5vw,70px) clamp(16px,7vw,100px)}
 .pk-tiles{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
-.pk-tiles li{background:#fff;border-radius:6px;aspect-ratio:373/295;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px}
-.pk-tiles img,.pk-tiles svg{height:50%;width:auto;max-width:60%;object-fit:contain;overflow:visible;aspect-ratio:1}
+.pk-tiles li{background:#fff;border:2px solid var(--pk-lav);border-radius:8px;aspect-ratio:373/295;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px}
+.pk-tiles img,.pk-tiles svg{height:58%;width:auto;max-width:60%;object-fit:contain;overflow:visible;aspect-ratio:1}
 .pk-tiles span{font:600 18px/1.2 var(--display);letter-spacing:-.01em;color:var(--pk-navy);text-align:center}
 
 /* Careers page mockup, built live */
-.pk-browser{max-width:1140px;margin:0 auto;background:var(--cs-bg);border-radius:6px;overflow:hidden}
+.pk-browser{max-width:1240px;margin:0 auto;background:var(--cs-bg);border-radius:6px;overflow:hidden}
 .pk-bar{display:flex;align-items:center;gap:8px;padding:16px 20px;background:#fff;border-bottom:1px solid var(--pk-lav)}
 .pk-bar i{width:12px;height:12px;border-radius:50%;background:var(--pk-lav)}
 .pk-bar span{margin-left:10px;padding:7px 16px;border-radius:999px;background:var(--pk-soft);font:500 13px/1 var(--body);color:#6b6f88}
