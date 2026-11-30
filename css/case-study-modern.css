@@ -177,12 +177,12 @@
 .pk-rule-text h3{margin:0 0 8px;font:600 22px/1.2 var(--display);letter-spacing:-.02em}
 .pk-rule-text p{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.78)}
 
-.pk-panel{width:min(1340px,100%);padding:clamp(0px,6vw,80px) clamp(0px,4vw,80px)}
+.pk-panel{width:min(1340px,100%)}
 /* The careers mockup sits on a full-bleed navy band */
 .pk-context{padding-bottom:0}
 .pk-context .pk-panel{width:100vw;max-width:none;margin:0 calc(50% - 50vw);background:var(--pk-navy);padding:clamp(24px,5vw,70px) clamp(16px,7vw,100px)}
-.pk-tiles{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
-.pk-tiles li{background:#fff;border:2px solid var(--pk-lav);border-radius:8px;aspect-ratio:373/295;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px}
+.pk-tiles{list-style:none;margin:0 auto;padding:0;max-width:1340px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.pk-tiles li{background:#fff;border:2px solid var(--pk-lav);border-radius:8px;aspect-ratio:427/292;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px}
 .pk-tiles img,.pk-tiles svg{height:58%;width:auto;max-width:60%;object-fit:contain;overflow:visible;aspect-ratio:1}
 .pk-tiles li>span{font:600 18px/1.2 var(--display);letter-spacing:-.01em;color:var(--pk-navy);text-align:center}
 
