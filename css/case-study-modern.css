@@ -184,7 +184,7 @@
 .pk-tiles{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
 .pk-tiles li{background:#fff;border:2px solid var(--pk-lav);border-radius:8px;aspect-ratio:373/295;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px}
 .pk-tiles img,.pk-tiles svg{height:58%;width:auto;max-width:60%;object-fit:contain;overflow:visible;aspect-ratio:1}
-.pk-tiles span{font:600 18px/1.2 var(--display);letter-spacing:-.01em;color:var(--pk-navy);text-align:center}
+.pk-tiles li>span{font:600 18px/1.2 var(--display);letter-spacing:-.01em;color:var(--pk-navy);text-align:center}
 
 /* Careers page mockup, built live */
 .pk-browser{max-width:1240px;margin:0 auto;background:var(--cs-bg);border-radius:6px;overflow:hidden}
@@ -200,7 +200,10 @@
 .pk-cards li{background:#fff;border:2px solid var(--pk-lav);border-radius:8px;padding:28px;display:flex;flex-direction:column;align-items:center}
 .pk-cards img,.pk-cards svg{width:92px;height:92px;flex:none;object-fit:contain;overflow:visible;margin-bottom:14px}
 .pk-cards b{font:700 22px/1.2 var(--display);color:var(--pk-navy)}
-.pk-cards span{margin-top:6px;font:500 16px/1.4 var(--body);color:#4e5270}
+.pk-cards li>span{margin-top:6px;font:500 16px/1.4 var(--body);color:#4e5270}
+/* No one-word last lines in the perk cards */
+.pk-cards b,.pk-cards li>span,.pk-tiles li>span{text-wrap:balance}
+.pk-cards .nw,.pk-tiles .nw{white-space:nowrap}
 
 .cs-perks .cs-takeaways{padding:clamp(64px,7vw,104px) 50px}
 .pk-take-cards{grid-template-columns:repeat(3,minmax(0,1fr))}

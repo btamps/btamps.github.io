@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../../css/style.css">
 <link rel="stylesheet" href="../../css/case-study.css">
 <link rel="stylesheet" href="../../css/site.css?v=20261129d">
-<link rel="stylesheet" href="../../css/case-study-modern.css?v=20261129b">
+<link rel="stylesheet" href="../../css/case-study-modern.css?v=20261129c">
 <script>
   /* Case studies are art directed in their own palettes: always light */
   document.documentElement.dataset.theme='light';
@@ -152,12 +152,14 @@
     ["equity","Stock Options","Own a piece of what you help build."],
   ];
   const esc = s => s.replace(/&/g,'&amp;');
+  // Join the last two words so a line never ends with a single orphaned word (fallback for browsers without text-wrap: balance)
+  const keep = s => esc(s).replace(/ (\S+)$/, '&nbsp;$1').replace(/(\S+-\S+)/g, '<span class="nw">$1</span>');  // also keep hyphenated words (Dog-Friendly) on one line
   document.getElementById('pk-tiles').innerHTML = perks.map(([f,t]) =>
-    `<li><img data-perk="${f}" src="../../assets/perks/${f}.svg" alt="" loading="lazy"><span>${esc(t)}</span></li>`).join('');
+    `<li><img data-perk="${f}" src="../../assets/perks/${f}.svg" alt="" loading="lazy"><span>${keep(t)}</span></li>`).join('');
   // The careers mockup lists them in its own order (matches the Figma careers page)
   const cardOrder = ['401k','health','lunch','fitness','commute','laptop','time-off','pets','equity'];
   document.getElementById('pk-cards').innerHTML = cardOrder.map(k => perks.find(p => p[0] === k)).map(([f,t,d]) =>
-    `<li><img data-perk="${f}" src="../../assets/perks/${f}.svg" alt="" loading="lazy"><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+    `<li><img data-perk="${f}" src="../../assets/perks/${f}.svg" alt="" loading="lazy"><b>${keep(t)}</b><span>${keep(d)}</span></li>`).join('');
 }
 </script>
 
