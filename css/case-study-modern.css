@@ -189,14 +189,15 @@
 .pk-bar i{width:12px;height:12px;border-radius:50%;background:var(--pk-lav)}
 .pk-bar span{margin-left:10px;padding:7px 16px;border-radius:999px;background:var(--pk-soft);font:500 13px/1 var(--body);color:#6b6f88}
 .pk-page{padding:clamp(28px,5vw,60px) clamp(16px,3.5vw,40px);text-align:center}
-.pk-eyebrow{margin:0;font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--cs-accent)}
-.pk-title{margin:12px 0 10px;font:700 clamp(28px,3.4vw,44px)/1.1 var(--display);letter-spacing:-.02em;color:var(--pk-navy)}
-.pk-sub{margin:0 0 clamp(24px,3.5vw,40px);font-size:17px;color:#6b6f88}
-.pk-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:left}
-.pk-cards li{background:#fff;border:1px solid var(--pk-lav);border-radius:6px;padding:24px;display:grid;gap:6px;align-content:start}
-.pk-cards img,.pk-cards svg{width:68px;height:68px;object-fit:contain;margin-bottom:10px;overflow:visible}
-.pk-cards b{font:700 18px/1.25 var(--display);color:var(--pk-navy)}
-.pk-cards span{font-size:15px;line-height:1.5;color:#6b6f88}
+.pk-eyebrow{margin:0;font:700 14px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#de7247}
+.pk-title{margin:12px 0;font:800 clamp(28px,3.4vw,44px)/1.15 var(--display);letter-spacing:-.01em;color:var(--pk-navy)}
+.pk-sub{margin:0 0 clamp(40px,7vw,92px);font:500 18px/1.4 var(--body);color:#4e5270}
+/* Perk cards match the Figma "Perk Card" component: centered, icon over title over one line of copy */
+.pk-cards{list-style:none;margin:0 auto;padding:0;max-width:900px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;text-align:center}
+.pk-cards li{background:#fff;border:2px solid var(--pk-lav);border-radius:8px;padding:28px;display:flex;flex-direction:column;align-items:center}
+.pk-cards img,.pk-cards svg{width:92px;height:92px;flex:none;object-fit:contain;overflow:visible;margin-bottom:14px}
+.pk-cards b{font:700 22px/1.2 var(--display);color:var(--pk-navy)}
+.pk-cards span{margin-top:6px;font:500 16px/1.4 var(--body);color:#4e5270}
 
 .cs-perks .cs-takeaways{padding:clamp(64px,7vw,104px) 50px}
 .pk-take-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
