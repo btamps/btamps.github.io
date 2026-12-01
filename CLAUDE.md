@@ -26,6 +26,7 @@ Every tool page is wrapped in the site shell so it reads as part of the portfoli
 
 ## Working style
 - Billy designs in Figma first; match Figma when a frame is provided.
+- Figma: the website and tool files (Portfolio, Social Studio, Brand Asset Manager, Swipe File) all live in one folder: https://www.figma.com/files/folder/702336452. New tool files go there, not in Drafts.
 - Keep pages fast and dependency-free. Test at phone width (375px) and desktop.
 - Preview locally with `python3 -m http.server 8000` and open http://localhost:8000
 - Spell "ecommerce" without a hyphen.
