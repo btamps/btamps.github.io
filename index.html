@@ -32,6 +32,7 @@
   <div class="nav-right">
     <div class="links" id="links">
       <a href="#work">Work</a>
+      <a href="#tools">Tools</a>
       <a href="#about">About</a>
       <a href="resume/">Resume</a>
       <a href="contact/">Contact</a>
@@ -68,8 +69,13 @@
     <div class="grid" id="grid"></div>
   </section>
 
+  <section class="wrap" id="tools" aria-labelledby="tools-h">
+    <div class="rule"><h2 class="label" id="tools-h" style="margin:0;font-weight:400">02 — Tools</h2><span class="label" id="tools-count"></span></div>
+    <div class="grid" id="tools-grid"></div>
+  </section>
+
   <section class="wrap" id="about" aria-labelledby="about-h">
-    <div class="rule"><span class="label">02 — About</span></div>
+    <div class="rule"><span class="label">03 — About</span></div>
     <div class="about">
       <div class="photo"><img src="images/billy.jpg?v=4" alt="Billy Tamplin smiling" width="400" height="400" loading="lazy"></div>
       <div>
@@ -83,7 +89,7 @@
   </section>
 
   <section class="wrap" id="contact" aria-labelledby="contact-h">
-    <div class="rule"><span class="label">03 — Contact</span></div>
+    <div class="rule"><span class="label">04 — Contact</span></div>
     <h2 class="big" id="contact-h">Let’s make something people remember<em>.</em></h2>
     <div class="contact-links">
       <a href="contact/">Send a message ↗</a>
@@ -96,7 +102,7 @@
 <footer class="wrap">
   <div class="rule">
     <span class="label">© 2026 Billy Tamplin</span>
-    <span class="label"><a href="#work">Work</a> · <a href="#about">About</a> · <a href="resume/">Résumé</a> · <a href="contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span class="label"><a href="#work">Work</a> · <a href="#tools">Tools</a> · <a href="#about">About</a> · <a href="resume/">Résumé</a> · <a href="contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
 
@@ -115,11 +121,15 @@
     {title:"Cooper Icon Set", cat:"Iconography · 120+ icons", img:"cooper", href:"work/cooper-icon-set/"},
     {title:"Looker", cat:"Event landing page · Web design", img:"looker", href:"work/looker/"}
   ];
+  /* Tools: interactive pieces under tools/. Same card fields as projects. */
+  const tools = [
+    {title:"Kitebase Social Studio", cat:"On-brand social graphic generator", img:"social-studio", href:"tools/social-studio/"}
+  ];
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-  document.getElementById('grid').innerHTML = projects.map(p => `
+  const card = (p, label) => `
     <a class="card" href="${p.href || '#work'}" ${p.href ? '' : 'data-soon'}>
       <div class="meta">
-        <span class="label">Case study</span>
+        <span class="label">${label}</span>
         <h3>${p.title}${arrow}</h3>
         <span class="cat">${p.cat}</span>
       </div>
@@ -128,7 +138,9 @@
         : (p.src
           ? `<img data-src="${p.src}" src="images/${p.img}.jpg" alt="${p.title} project thumbnail" width="664" height="498">`
           : `<img src="images/${p.img}.jpg" alt="${p.title} project thumbnail" width="664" height="498" loading="lazy">`)}</div>
-    </a>`).join('');
+    </a>`;
+  document.getElementById('grid').innerHTML = projects.map(p => card(p, 'Case study')).join('');
+  document.getElementById('tools-grid').innerHTML = tools.map(p => card(p, 'Tool')).join('');
   /* Animated SVG thumbnails: swap in when the card comes into view, so the animation starts from the top */
   const anims = [...document.querySelectorAll('#grid img[data-src]')];
   if ('IntersectionObserver' in window) {
@@ -147,8 +159,9 @@
     vids.forEach(v => vo.observe(v));
   }
   document.getElementById('count').textContent = String(projects.length).padStart(2,'0') + ' projects';
+  document.getElementById('tools-count').textContent = String(tools.length).padStart(2,'0') + (tools.length === 1 ? ' tool' : ' tools');
 }
 </script>
-<script src="js/site.js?v=20261129c"></script>
+<script src="js/site.js?v=20261130a"></script>
 </body>
 </html>

@@ -20,9 +20,9 @@
 
 /* ---------- Scroll reveal for project cards ---------- */
 {
-  const grid = document.getElementById('grid');
-  if (grid) {
+  const grids = [...document.querySelectorAll('.grid')];
   /* Scroll reveal: cards fade up and unmask as they enter; a row's 2nd card follows the 1st */
+  for (const grid of grids) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('reveal');
     const cards = [...grid.querySelectorAll('.card')];
