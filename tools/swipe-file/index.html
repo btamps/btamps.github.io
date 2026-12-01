@@ -16,16 +16,19 @@
 <link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>
   /* Set theme before paint: saved choice, else OS preference */
   (function(){var t;try{t=localStorage.getItem('bt-theme')}catch(e){}
   if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="../../css/site.css?v=20261129d">
+<link rel="stylesheet" href="../../css/site.css?v=20261130b">
+<link rel="stylesheet" href="../tools.css?v=1">
 <style>
-/* Tool styles below are copied from the Swipe File on claude.ai. Keep the two in step. */
+/* Tool styles below come from the Swipe File on claude.ai (it pastes in tools.css; this page links it). Keep the two in step. */
+
+/* Shared tool tokens and controls: ../tools.css */
 
 /* VOICE simple, modern product UI; the screenshots carry the colour
    IDEA a tidy asset library (think Figma's file browser) for saved page sections
@@ -33,60 +36,35 @@
    COLOUR white, near-black ink, warm greys, one orange accent for selection and actions
    TYPE Inter throughout, 4 sizes
    LAYOUT top bar; 248px filter sidebar + grid on desktop; filters move into a drawer under 860px */
-.ss{--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#0a0a0a,#f5f5f5);--mut:light-dark(#71717a,#a1a1aa);--sub:light-dark(#f4f4f5,#18181b);--line:light-dark(#e4e4e7,#27272a);--acc:#ff5a1f;--accs:light-dark(#fff1ea,#2a160d);--danger:light-dark(#dc2626,#f87171);--r:12px}
+.ss{--bg:var(--t-bg);--ink:var(--t-ink);--mut:var(--t-muted);--sub:var(--t-sub);--line:var(--t-line);--acc:var(--t-accent);--accs:var(--t-accent-soft);--danger:var(--t-danger);--r:12px}
 .ss,.ss *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-.ss{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.ss button,.ss input,.ss select,.ss textarea{font:inherit;color:inherit}
-.ss button{cursor:pointer}
+.ss{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+.ss h1,.ss h2{font-family:var(--t-display)}
 .ss :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;height:64px;padding:0 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.sf-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em;flex:none}
+.sf-logo{display:flex;align-items:center;gap:10px;font:700 17px/1 var(--t-display);letter-spacing:-.02em;flex:none}
 .mark{display:grid;grid-template-columns:repeat(2,9px);gap:2px}.mark i{width:9px;height:9px;border-radius:2px;background:var(--ink)}.mark i:nth-child(2){background:var(--acc)}
 .search{flex:1;max-width:560px;margin:0 auto;position:relative}
 .search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--sub);padding:0 40px 0 38px;font-size:16px}
 .search input:focus{background:var(--bg)}
 .search svg{position:absolute;left:12px;top:12px;color:var(--mut)}
-.search kbd{position:absolute;right:10px;top:9px;font:12px/20px Inter;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 6px}
-.sf-btn{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.sf-btn:hover{background:var(--sub)}
-.sf-btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sf-btn.pri:hover{opacity:.88}
-.sf-btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
-.sf-btn.icon{width:40px;padding:0;justify-content:center}
-.sf-btn:disabled{opacity:.5;cursor:default}
-.sf-btn.danger{color:var(--danger);border-color:transparent;padding:0 12px}.sf-btn.danger:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.search kbd{position:absolute;right:10px;top:9px;font:12px/20px var(--t-mono);color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 6px}
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:min(880px,calc(100vh - 64px))}
 .side{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;padding:20px 12px 40px 20px;border-right:1px solid var(--line)}
 .grp{margin-bottom:22px}
-.grp h4{margin:0 0 6px;padding:0 8px;font-size:12px;font-weight:600;color:var(--mut)}
-.fr{display:flex;width:100%;align-items:center;gap:10px;height:34px;padding:0 8px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px}
-.fr:hover{background:var(--sub)}
-.fr span:not(.box){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fr i{font-style:normal;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
-.fr[aria-pressed=true]{background:var(--accs);color:var(--ink);font-weight:600}
-.fr[aria-pressed=true] i{color:var(--acc)}
-.box{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center}
-.fr[aria-pressed=true] .box{background:var(--acc);border-color:var(--acc)}
-.fr[aria-pressed=true] .box::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.grp h4.tc-label{padding:0 8px}
 .swg{display:grid;grid-template-columns:repeat(5,28px);gap:8px;padding:4px 8px}
-.swb{width:28px;height:28px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);padding:0}
-.swb:disabled{opacity:.45;cursor:default;box-shadow:none;transform:scale(.45)}
-.swb[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.tagc .tc-chip{height:30px;padding:0 12px}
 .tagc{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px}
-.pill{height:28px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:13px}
-.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ext{margin:6px 8px 0;padding:12px;border-radius:10px;background:var(--sub);font-size:13px;color:var(--mut)}
 .ext b{color:var(--ink);display:block;margin-bottom:2px}
 .ss main{padding:20px 24px 56px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
-.bar h1{margin:0;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
-.bar h1 small{font-size:15px;font-weight:500;color:var(--mut);letter-spacing:0;margin-left:8px}
+.bar h1{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.bar h1 small{font:400 12px/1 var(--t-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-left:10px}
 .bar .sp{flex:1}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-select.sf-btn{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 16px) 17px,calc(100% - 11px) 17px;background-size:5px 5px;background-repeat:no-repeat;font-size:14px}
-.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--sub);gap:2px}
-.seg button{height:34px;min-width:34px;padding:0 10px;border:0;border-radius:7px;background:none;font-size:13px;font-weight:600;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08),0 0 0 1px var(--line)}
 .act{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 16px}
 .act button{height:30px;padding:0 8px 0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .act button::after{content:"×";font-size:16px;color:var(--mut)}
@@ -107,10 +85,9 @@ select.sf-btn{appearance:none;padding-right:30px;background-image:linear-gradien
 .cm{display:flex;align-items:center;gap:8px;padding:10px 2px 0}
 .mono{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
 .cm b{flex:1;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tagk{font-size:12px;font-weight:600;color:var(--mut);background:var(--sub);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .sc .th{aspect-ratio:16/10}
 .sc button.th{border:0;padding:0;width:100%;cursor:pointer;font:inherit;color:var(--mut);display:grid;place-items:center;font-size:13px}
-.sc .cm .sf-btn{margin-left:auto}
+.sc .cm .tc-btn{margin-left:auto}
 .sc .cnt{position:absolute;left:10px;bottom:10px;background:rgb(0 0 0/.65);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px}
 .sub2{font-size:13px;color:var(--mut);padding:2px 2px 0 32px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty{border:1.5px dashed var(--line);border-radius:16px;padding:64px 24px;text-align:center}
@@ -145,8 +122,6 @@ select.sf-btn{appearance:none;padding-right:30px;background-image:linear-gradien
 .ph h2{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em;flex:1}
 .ph a{color:var(--mut);font-size:13px;text-decoration:none;overflow-wrap:anywhere}.ph a:hover{color:var(--acc)}
 .fl{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
-.in{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink);font-weight:400;width:100%}
-textarea.in{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-height:1.45}
 .pal{display:flex;flex-wrap:wrap;gap:6px}
 .pal button{height:30px;padding:0 10px 0 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .pal s{width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.1)}
@@ -182,18 +157,8 @@ textarea.in{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-h
 .theme button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08),0 0 0 1px var(--line)}
 @media(max-width:1000px){.det{grid-template-columns:minmax(0,1fr);height:auto}.stagewrap{height:60vh}.sf-stage.stack{padding:16px 56px 32px}.pane{border-left:0;border-top:1px solid var(--line)}.dlg.det{overflow-y:auto}.sf-stage img{max-height:60vh}}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;top:0;height:100%;width:min(320px,86vw);z-index:25;background:var(--bg);transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 0 100vmax transparent}.side.on{transform:none;box-shadow:0 0 0 100vmax rgb(0 0 0/.4)}.fbtn{display:inline-flex}.ss main{padding:16px 16px 56px}.search kbd{display:none}}
-@media(max-width:600px){.live{padding:0;width:32px;justify-content:center}.live span{display:none}.top{padding:0 12px;gap:8px}.theme button{width:30px}.sf-logo span{display:none}.addt{display:none}.sf-grid{gap:14px 10px;--min:150px!important}.two{grid-template-columns:minmax(0,1fr)}.scrim{padding:0}.dlg{border-radius:0;max-height:100%;height:100%}.bar h1{font-size:20px}.seg.sz{display:none}.bar .sp{display:none}.ctl{width:100%}.ctl select{flex:1}}
+@media(max-width:600px){.live{padding:0;width:32px;justify-content:center}.live span{display:none}.top{padding:0 12px;gap:8px}.theme button{width:30px}.sf-logo span{display:none}.addt{display:none}.sf-grid{gap:14px 10px;--min:150px!important}.two{grid-template-columns:minmax(0,1fr)}.scrim{padding:0}.dlg{border-radius:0;max-height:100%;height:100%}.bar h1{font-size:20px}.tc-seg.sz{display:none}.bar .sp{display:none}.ctl{width:100%}.ctl select{flex:1}}
 @media(prefers-reduced-motion:reduce){.ss *{transition:none!important}}
-
-/* SHELL: site nav, footer and theme toggle (css/site.css) wrap the tool. The tool's own styles are the
-   same as the claude.ai version, scoped to .ss; its light/dark tokens follow the site theme. */
-.tool-top .rule a{text-decoration:none}.tool-top .rule a:hover{color:var(--ink)}
-.tool-intro{padding-top:clamp(20px,2.5vw,32px);padding-bottom:clamp(24px,3vw,36px)}
-.tool-intro h1{margin:0 0 12px;font:800 clamp(40px,5.4vw,72px)/.95 var(--display);letter-spacing:-.04em}
-.tool-intro h1 em{font-style:normal;color:var(--accent)}
-.tool-intro p{margin:0;max-width:62ch;color:var(--muted)}
-.tool-frame{padding-bottom:clamp(64px,8vw,120px)}
-.tool-frame .ss{border:1px solid var(--line);border-radius:16px;overflow:clip}
 </style>
 </head>
 <body>
@@ -222,23 +187,23 @@ textarea.in{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-h
   <p>A library for the parts of websites worth learning from. Save a site, clip its sections, note what makes each one good, then find it again by board, section, colour or tag. This demo runs on sample saves from fictional brands; anything you add stays in your browser.</p>
 </header>
 
-<div class="wrap tool-frame"><div class="ss">
+<div class="tool-full"><div class="ss">
 <header class="top">
   <div class="sf-logo"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>Swipe File</span></div>
   <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search clips, notes, sites" aria-label="Search"><kbd>/</kbd></label>
-  <button class="sf-btn pri" id="addBtn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="addt">Save site</span></button>
+  <button class="tc-btn tc-btn--primary" id="addBtn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="addt">Save site</span></button>
 </header>
 <div class="app">
   <aside class="side" id="side" aria-label="Filters"></aside>
   <main>
     <div class="bar">
-      <button class="sf-btn fbtn" id="fBtn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M3 7h8M5 11h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Filters</button>
+      <button class="tc-btn fbtn" id="fBtn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M3 7h8M5 11h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Filters</button>
       <h1 id="hd">All clips</h1>
       <div class="sp"></div>
       <div class="ctl">
-        <select class="sf-btn" id="sort" aria-label="Sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="site">Site A–Z</option></select>
-        <div class="seg sz" role="group" aria-label="Card size"><button data-size="s" title="Small">S</button><button data-size="m" title="Medium">M</button><button data-size="l" title="Large">L</button></div>
-        <div class="seg" role="group" aria-label="View"><button data-view="clips">Clips</button><button data-view="sites">Sites</button></div>
+        <select class="tc-btn tc-select" id="sort" aria-label="Sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="site">Site A–Z</option></select>
+        <div class="tc-seg sz" role="group" aria-label="Card size"><button data-size="s" title="Small">S</button><button data-size="m" title="Medium">M</button><button data-size="l" title="Large">L</button></div>
+        <div class="tc-seg" role="group" aria-label="View"><button data-view="clips">Clips</button><button data-view="sites">Sites</button></div>
       </div>
     </div>
     <div class="act" id="act"></div>
@@ -249,17 +214,17 @@ textarea.in{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-h
 
 <div class="scrim" id="detail"><div class="dlg det" role="dialog" aria-modal="true" aria-label="Clip" id="dBox"></div></div>
 <div class="scrim" id="editor"><form class="dlg ed" role="dialog" aria-modal="true" aria-labelledby="eTitle" id="eForm" novalidate>
-  <div class="eh"><h2 id="eTitle">Save a site</h2><button type="button" class="sf-btn icon" id="eX" aria-label="Close">✕</button></div>
+  <div class="eh"><h2 id="eTitle">Save a site</h2><button type="button" class="tc-btn tc-btn--icon" id="eX" aria-label="Close">✕</button></div>
   <div class="eb">
-    <div class="two"><label class="fl">Web address<input class="in" id="fUrl" inputmode="url" autocomplete="off" placeholder="linear.app/pricing"></label><label class="fl">Name<input class="in" id="fTitle" autocomplete="off" placeholder="From the address if blank"></label></div>
-    <div class="two"><label class="fl">Board<input class="in" id="fBoard" list="bl" autocomplete="off" placeholder="SaaS, Portfolio refs…"></label><label class="fl">Tags<input class="in" id="fTags" autocomplete="off" placeholder="fintech, dark mode"></label></div>
-    <label class="fl">Why it's here<textarea class="in" id="fNotes" placeholder="What makes this site good"></textarea></label>
+    <div class="two"><label class="fl">Web address<input class="tc-input" id="fUrl" inputmode="url" autocomplete="off" placeholder="linear.app/pricing"></label><label class="fl">Name<input class="tc-input" id="fTitle" autocomplete="off" placeholder="From the address if blank"></label></div>
+    <div class="two"><label class="fl">Board<input class="tc-input" id="fBoard" list="bl" autocomplete="off" placeholder="SaaS, Portfolio refs…"></label><label class="fl">Tags<input class="tc-input" id="fTags" autocomplete="off" placeholder="fintech, dark mode"></label></div>
+    <label class="fl">Why it's here<textarea class="tc-input" id="fNotes" placeholder="What makes this site good"></textarea></label>
     <datalist id="bl"></datalist>
     <div class="drop" id="drop"><b>Paste a screenshot</b> (⌘V / Ctrl+V), drop images, or <label>browse<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden></label><br>In the full version, a browser extension clips sections straight from any page.</div>
     <p class="warn" id="eWarn" hidden></p>
     <div class="q" id="queue"></div>
   </div>
-  <div class="ef"><button type="button" class="sf-btn danger" id="eDel" hidden>Delete site</button><span style="flex:1"></span><button type="button" class="sf-btn" id="eCancel">Cancel</button><button type="submit" class="sf-btn pri" id="eSave">Save</button></div>
+  <div class="ef"><button type="button" class="tc-btn tc-btn--danger" id="eDel" hidden>Delete site</button><span style="flex:1"></span><button type="button" class="tc-btn" id="eCancel">Cancel</button><button type="submit" class="tc-btn tc-btn--primary" id="eSave">Save</button></div>
 </form></div>
 <div class="sf-toast" id="sf-toast" role="status"><span id="tMsg"></span><button id="tAct">Undo</button></div>
 </div></div>
@@ -314,10 +279,10 @@ function render(){
   const kc=cnt('kind',c=>[c.kind]),cc=cnt('color',fams),tc=cnt('tag',c=>tagsOf(sites.get(c.site))),bc=cnt('board',c=>[String(sites.get(c.site).board||'')]);
   const allTags=[...new Set(ss.flatMap(tagsOf))].sort();
   const allB=cs.filter(c=>pass(c,'board')).length;
-  $('#side').innerHTML=`<div class="grp"><h4>Boards</h4><button class="fr" data-board="" aria-pressed="${!st.board}"><span>All clips</span><i>${allB}</i></button>${bs.map(([b])=>`<button class="fr" data-board="${esc(b)}" aria-pressed="${b===st.board}"><span>${esc(b)}</span><i>${bc[b]||0}</i></button>`).join('')}</div>
-  <div class="grp"><h4>Section</h4>${KINDS.filter(k=>kc[k]||st.kinds.includes(k)).map(k=>`<button class="fr" data-kind="${k}" aria-pressed="${st.kinds.includes(k)}"><span class="box"></span><span>${k}</span><i>${kc[k]||0}</i></button>`).join('')||'<p class="sub2" style="padding:0 8px">Sections show up as you clip.</p>'}</div>
-  <div class="grp"><h4>Color</h4><div class="swg">${FAM.map(([f,h])=>`<button class="swb" data-color="${f}" aria-pressed="${st.color===f}" title="${f} (${cc[f]||0})" aria-label="${f}, ${cc[f]||0} clips" style="background:${h}"${cc[f]||st.color===f?'':' disabled'}></button>`).join('')}</div></div>
-  ${allTags.length?`<div class="grp"><h4>Tags</h4><div class="tagc">${allTags.map(t=>`<button class="pill" data-tag="${esc(t)}" aria-pressed="${st.tags.includes(t)}">${esc(t)}</button>`).join('')}</div></div>`:''}
+  $('#side').innerHTML=`<div class="grp"><h4 class="tc-label">Boards</h4><button class="tc-filter" data-board="" aria-pressed="${!st.board}"><span>All clips</span><i>${allB}</i></button>${bs.map(([b])=>`<button class="tc-filter" data-board="${esc(b)}" aria-pressed="${b===st.board}"><span>${esc(b)}</span><i>${bc[b]||0}</i></button>`).join('')}</div>
+  <div class="grp"><h4 class="tc-label">Section</h4>${KINDS.filter(k=>kc[k]||st.kinds.includes(k)).map(k=>`<button class="tc-filter" data-kind="${k}" aria-pressed="${st.kinds.includes(k)}"><span class="tc-check"></span><span>${k}</span><i>${kc[k]||0}</i></button>`).join('')||'<p class="sub2" style="padding:0 8px">Sections show up as you clip.</p>'}</div>
+  <div class="grp"><h4 class="tc-label">Color</h4><div class="swg">${FAM.map(([f,h])=>`<button class="tc-swatch" data-color="${f}" aria-pressed="${st.color===f}" title="${f} (${cc[f]||0})" aria-label="${f}, ${cc[f]||0} clips" style="background:${h}"${cc[f]||st.color===f?'':' disabled'}></button>`).join('')}</div></div>
+  ${allTags.length?`<div class="grp"><h4 class="tc-label">Tags</h4><div class="tagc">${allTags.map(t=>`<button class="tc-chip" data-tag="${esc(t)}" aria-pressed="${st.tags.includes(t)}">${esc(t)}</button>`).join('')}</div></div>`:''}
   <div class="ext"><b>Clip from any site</b>In the full version, a browser extension lets you drag a box around any section and it lands here.</div>`;
   $('#bl').innerHTML=bs.map(b=>`<option value="${esc(b[0])}">`).join('');
   document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===st.size));
@@ -328,36 +293,36 @@ function render(){
   $('#act').hidden=!chips.length;
   const o=$('#out');o.style.setProperty('--min',{s:'180px',m:'240px',l:'340px'}[st.size]);
   if(!db)return;
-  $('#msg').innerHTML='Demo with sample saves from fictional brands. Anything you add stays in this browser.<button class="sf-btn sm" data-act="resetDemo">Reset demo</button>';
+  $('#msg').innerHTML='Demo with sample saves from fictional brands. Anything you add stays in this browser.<button class="tc-btn tc-btn--sm" data-act="resetDemo">Reset demo</button>';
   $('#msg').hidden=!$('#msg').innerHTML;
-  if(!ss.length){$('#hd').innerHTML='All clips';o.innerHTML=`<div class="empty"><h2>Your swipe file is empty</h2><p>Screenshot a section of a site you love and paste it here, or use the extension to clip it straight from the page.</p><button class="sf-btn pri" data-act="add">Save your first site</button></div>`;return}
+  if(!ss.length){$('#hd').innerHTML='All clips';o.innerHTML=`<div class="empty"><h2>Your swipe file is empty</h2><p>Screenshot a section of a site you love and paste it here, or use the extension to clip it straight from the page.</p><button class="tc-btn tc-btn--primary" data-act="add">Save your first site</button></div>`;return}
   if(st.view==='clips'){
     list=sorted(cs.filter(c=>pass(c)));
     $('#hd').innerHTML=`${esc(st.board||'All clips')}<small>${list.length} clip${list.length===1?'':'s'}</small>`;
-    o.innerHTML=list.length?`<div class="sf-grid">${list.map(card).join('')}</div>`:`<div class="empty"><h2>No clips match</h2><p>Loosen a filter or clear them all.</p><button class="sf-btn" data-rm="all">Clear filters</button></div>`;
+    o.innerHTML=list.length?`<div class="sf-grid">${list.map(card).join('')}</div>`:`<div class="empty"><h2>No clips match</h2><p>Loosen a filter or clear them all.</p><button class="tc-btn" data-rm="all">Clear filters</button></div>`;
   }else{
     const sl=ss.filter(s=>(!st.board||String(s.board||'')===st.board)&&(!st.tags.length||st.tags.some(t=>tagsOf(s).includes(t)))&&(qHit(null,s)||cs.some(c=>c.site===s.id&&qHit(c,s)))).sort((a,b)=>st.sort==='site'?name(a).localeCompare(name(b)):st.sort==='old'?(a.created||0)-(b.created||0):(b.created||0)-(a.created||0));
     $('#hd').innerHTML=`${esc(st.board||'All sites')}<small>${sl.length} site${sl.length===1?'':'s'}</small>`;
-    o.innerHTML=sl.length?`<div class="sf-grid">${sl.map(scard).join('')}</div>`:`<div class="empty"><h2>No sites match</h2><p>Loosen a filter or clear them all.</p><button class="sf-btn" data-rm="all">Clear filters</button></div>`;
+    o.innerHTML=sl.length?`<div class="sf-grid">${sl.map(scard).join('')}</div>`:`<div class="empty"><h2>No sites match</h2><p>Loosen a filter or clear them all.</p><button class="tc-btn" data-rm="all">Clear filters</button></div>`;
   }
 }
 const liveA=(live,s)=>live?`<a class="live" href="${esc(live)}" target="_blank" rel="noopener" title="Open ${esc(host(live))}" aria-label="Visit ${esc(name(s))} (opens in a new tab)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5.5 2.5H3a.5.5 0 00-.5.5v8a.5.5 0 00.5.5h8a.5.5 0 00.5-.5V8.5M8 2.5h3.5V6M11.5 2.5L6.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Visit site</span></a>`:'';
-function card(c){const s=sites.get(c.site),u=src(c),rt=(+c.w||16)/(+c.h||10),live=href(c.url)||href(s.url);return `<div class="cardw"><button class="sf-card" data-clip="${esc(c.id)}"><span class="th${rt>2.4||rt<.8?' fit':''}">${u?`<img src="${esc(u)}" alt="${esc(c.kind)} section from ${esc(name(s))}" loading="lazy">`:''}${c.note?`<span class="ov">${esc(c.note)}</span>`:''}</span><span class="cm">${mono(s,c)}<b>${esc(name(s))}</b><span class="tagk">${esc(c.kind||'Other')}</span></span></button>${liveA(live,s)}</div>`}
+function card(c){const s=sites.get(c.site),u=src(c),rt=(+c.w||16)/(+c.h||10),live=href(c.url)||href(s.url);return `<div class="cardw"><button class="sf-card" data-clip="${esc(c.id)}"><span class="th${rt>2.4||rt<.8?' fit':''}">${u?`<img src="${esc(u)}" alt="${esc(c.kind)} section from ${esc(name(s))}" loading="lazy">`:''}${c.note?`<span class="ov">${esc(c.note)}</span>`:''}</span><span class="cm">${mono(s,c)}<b>${esc(name(s))}</b><span class="tc-badge">${esc(c.kind||'Other')}</span></span></button>${liveA(live,s)}</div>`}
 const RANK={Navigation:0,Hero:1,Footer:9};const rank=c=>RANK[c.kind]??5;
 function siteClips(id){const s=sites.get(id);const ord=Array.isArray(s?.order)?s.order:[];const ix=c=>{const i=ord.indexOf(c.id);return i<0?1e9:i};return liveClips().filter(c=>c.site===id).sort((a,b)=>ix(a)-ix(b)||rank(a)-rank(b)||(a.created||0)-(b.created||0))}
-function scard(s){const cs=siteClips(s.id);if(!cs.length)return `<div class="sf-card sc"><button class="th" data-site="${esc(s.id)}" aria-label="Add clips to ${esc(name(s))}">No clips yet. Click to add some.<span class="cnt">0 clips</span></button><span class="cm">${mono(s)}<b>${esc(name(s))}</b><button class="sf-btn sm danger" data-delsite="${esc(s.id)}">Delete</button></span><span class="sub2">${esc(host(s.url))}${s.board?' · '+esc(s.board):''}</span>${liveA(href(s.url),s)}</div>`;const c=cs[0];const u=c?src(c):'';const rt=c?(+c.w||16)/(+c.h||10):1.6;return `<div class="cardw"><button class="sf-card sc" data-site="${esc(s.id)}"><span class="th${rt>2.4||rt<.8?' fit':''}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:''}<span class="cnt">${cs.length} clip${cs.length===1?'':'s'}</span></span><span class="cm">${mono(s,c)}<b>${esc(name(s))}</b></span><span class="sub2">${esc(host(s.url))}${s.board?' · '+esc(s.board):''}</span></button>${liveA(href(s.url),s)}</div>`}
+function scard(s){const cs=siteClips(s.id);if(!cs.length)return `<div class="sf-card sc"><button class="th" data-site="${esc(s.id)}" aria-label="Add clips to ${esc(name(s))}">No clips yet. Click to add some.<span class="cnt">0 clips</span></button><span class="cm">${mono(s)}<b>${esc(name(s))}</b><button class="tc-btn tc-btn--sm tc-btn--danger" data-delsite="${esc(s.id)}">Delete</button></span><span class="sub2">${esc(host(s.url))}${s.board?' · '+esc(s.board):''}</span>${liveA(href(s.url),s)}</div>`;const c=cs[0];const u=c?src(c):'';const rt=c?(+c.w||16)/(+c.h||10):1.6;return `<div class="cardw"><button class="sf-card sc" data-site="${esc(s.id)}"><span class="th${rt>2.4||rt<.8?' fit':''}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:''}<span class="cnt">${cs.length} clip${cs.length===1?'':'s'}</span></span><span class="cm">${mono(s,c)}<b>${esc(name(s))}</b></span><span class="sub2">${esc(host(s.url))}${s.board?' · '+esc(s.board):''}</span></button>${liveA(href(s.url),s)}</div>`}
 
 let stageKey='',spyLock=0;
-function paneHTML(c,s,sib){const id=c.id,h=href(s.url);return `<div class="ph">${mono(s,c)}<div style="flex:1"><h2>${esc(name(s))}</h2>${h?`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(host(s.url))} ↗</a>`:''}</div><button class="sf-btn icon" data-act="close" aria-label="Close">✕</button></div>
+function paneHTML(c,s,sib){const id=c.id,h=href(s.url);return `<div class="ph">${mono(s,c)}<div style="flex:1"><h2>${esc(name(s))}</h2>${h?`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(host(s.url))} ↗</a>`:''}</div><button class="tc-btn tc-btn--icon" data-act="close" aria-label="Close">✕</button></div>
   ${sib.length>1?`<p class="pos">Section ${sib.findIndex(x=>x.id===id)+1} of ${sib.length} · ${esc(c.kind||'Other')}</p>`:''}
-  ${liveSites().length>1?`<label class="fl">Site<select class="in" data-cs="${esc(c.id)}">${liveSites().sort((a,b)=>name(a).localeCompare(name(b))).map(x=>`<option value="${esc(x.id)}"${x.id===c.site?' selected':''}>${esc(name(x))}</option>`).join('')}</select></label>`:''}
-  <label class="fl">Section<select class="in" data-ck="${esc(c.id)}">${KINDS.map(k=>`<option${k===c.kind?' selected':''}>${k}</option>`).join('')}</select></label>
-  <label class="fl">What to steal<textarea class="in" data-cn="${esc(c.id)}" placeholder="Spacing, the type pairing, that hover state…">${esc(c.note||'')}</textarea></label>
+  ${liveSites().length>1?`<label class="fl">Site<select class="tc-input tc-select" data-cs="${esc(c.id)}">${liveSites().sort((a,b)=>name(a).localeCompare(name(b))).map(x=>`<option value="${esc(x.id)}"${x.id===c.site?' selected':''}>${esc(name(x))}</option>`).join('')}</select></label>`:''}
+  <label class="fl">Section<select class="tc-input tc-select" data-ck="${esc(c.id)}">${KINDS.map(k=>`<option${k===c.kind?' selected':''}>${k}</option>`).join('')}</select></label>
+  <label class="fl">What to steal<textarea class="tc-input" data-cn="${esc(c.id)}" placeholder="Spacing, the type pairing, that hover state…">${esc(c.note||'')}</textarea></label>
   ${Array.isArray(c.palette)&&c.palette.length?`<div class="fl">Colors<div class="pal">${c.palette.map(hex).filter(Boolean).map(x=>`<button data-copy="${x}" title="Copy ${x}"><s style="background:${x}"></s><span>${x.toUpperCase()}</span></button>`).join('')}</div></div>`:''}
-  ${tagsOf(s).length||s.board?`<div class="fl">Filed under<div class="row">${s.board?`<span class="tagk">${esc(s.board)}</span>`:''}${tagsOf(s).map(t=>`<span class="tagk">#${esc(t)}</span>`).join('')}</div></div>`:''}
+  ${tagsOf(s).length||s.board?`<div class="fl">Filed under<div class="row">${s.board?`<span class="tc-badge">${esc(s.board)}</span>`:''}${tagsOf(s).map(t=>`<span class="tc-badge">#${esc(t)}</span>`).join('')}</div></div>`:''}
   ${s.notes?`<div class="fl">About the site<span style="font-weight:400;color:var(--ink);font-size:14px;white-space:pre-wrap">${esc(s.notes)}</span></div>`:''}
   ${sib.length>1?`<div class="fl">Clips from this site<span class="hint">Drag to reorder the page. The first clip is the site's cover.</span><div class="more">${sib.map((x,j)=>`<button data-clip="${esc(x.id)}" data-drag="${esc(x.id)}" draggable="true" aria-current="${x.id===id}" aria-label="${esc(x.kind)}${j===0?' (cover)':''}">${src(x)?`<img src="${esc(src(x))}" alt="" draggable="false">`:''}${j===0?'<span class="cv">Cover</span>':''}</button>`).join('')}</div></div>`:''}
-  <div class="row">${sib.length>1&&sib[0].id!==id?'<button class="sf-btn sm" data-act="cover">Make cover</button>':''}<button class="sf-btn sm" data-act="addClips">Add clips</button><button class="sf-btn sm" data-act="editSite">Edit site</button><button class="sf-btn sm" data-act="delClip">Delete clip</button></div>`}
+  <div class="row">${sib.length>1&&sib[0].id!==id?'<button class="tc-btn tc-btn--sm" data-act="cover">Make cover</button>':''}<button class="tc-btn tc-btn--sm" data-act="addClips">Add clips</button><button class="tc-btn tc-btn--sm" data-act="editSite">Edit site</button><button class="tc-btn tc-btn--sm" data-act="delClip">Delete clip</button></div>`}
 function savePane(){const ta=document.querySelector('#dPane [data-cn]');if(!ta)return;const c=clips.get(ta.dataset.cn),v=ta.value.trim();if(c&&v!==(c.note||'')){clips.set(c.id,{...c,note:v});db.collection('clips').doc(c.id).update({note:v}).catch(()=>{})}}
 function openClip(id,opt={}){
   const c=clips.get(id);if(!c||hidden.has(id)){closeDetail();return}
@@ -398,7 +363,7 @@ function openEditor(siteId,files){
 function closeEditor(){queue.forEach(q=>URL.revokeObjectURL(q.url));queue=[];edit=null;$('#editor').classList.remove('on')}
 function warn(t){const w=$('#eWarn');w.textContent=t;w.hidden=!t}
 function addFiles(fl){if(!assets)return;for(const f of fl){if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type))continue;if(f.size>20*1024*1024){warn('One image was over 20 MB and was skipped.');continue}queue.push({id:Math.random().toString(36).slice(2),file:f,url:URL.createObjectURL(f),kind:st.kinds[0]||'Hero',note:''})}renderQueue()}
-function renderQueue(){$('#queue').innerHTML=queue.map(q=>`<div class="qi"><img src="${esc(q.url)}" alt="New clip"><div class="row"><select class="in" data-qk="${q.id}" aria-label="Section" style="flex:1">${KINDS.map(k=>`<option${k===q.kind?' selected':''}>${k}</option>`).join('')}</select><button type="button" class="sf-btn icon" data-qdel="${q.id}" aria-label="Remove">✕</button></div><textarea class="in" data-qn="${q.id}" placeholder="What to steal" aria-label="Note">${esc(q.note)}</textarea></div>`).join('');$('#eSave').textContent=queue.length?`Save with ${queue.length} clip${queue.length>1?'s':''}`:'Save'}
+function renderQueue(){$('#queue').innerHTML=queue.map(q=>`<div class="qi"><img src="${esc(q.url)}" alt="New clip"><div class="row"><select class="tc-input tc-select" data-qk="${q.id}" aria-label="Section" style="flex:1">${KINDS.map(k=>`<option${k===q.kind?' selected':''}>${k}</option>`).join('')}</select><button type="button" class="tc-btn tc-btn--icon" data-qdel="${q.id}" aria-label="Remove">✕</button></div><textarea class="tc-input" data-qn="${q.id}" placeholder="What to steal" aria-label="Note">${esc(q.note)}</textarea></div>`).join('');$('#eSave').textContent=queue.length?`Save with ${queue.length} clip${queue.length>1?'s':''}`:'Save'}
 const loadImg=u=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});
 function palette(img){const c=document.createElement('canvas'),W=72,H=Math.max(1,Math.round(72*img.naturalHeight/img.naturalWidth));c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data,b={};
   for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=(d[i]>>4)<<8|(d[i+1]>>4)<<4|(d[i+2]>>4);(b[k]||(b[k]={n:0,r:0,g:0,b:0})).n++;b[k].r+=d[i];b[k].g+=d[i+1];b[k].b+=d[i+2]}

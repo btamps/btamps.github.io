@@ -23,34 +23,32 @@
   if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="../../css/site.css?v=20261129d">
+<link rel="stylesheet" href="../../css/site.css?v=20261130b">
+<link rel="stylesheet" href="../tools.css?v=1">
 <style>
 /* VOICE: a confident in-house tool, friendly but exact — what a marketer opens on a deadline
    IDEA: a print shop's proofing table — the proof is big, the press settings sit beside it
    PICTURE: the live social graphic itself, rendered at real export size
    COLOUR and TYPE: neutral workbench so any brand's graphic leads; Plus Jakarta Sans for the UI
    LAYOUT: proof left, tabbed settings right; stacks proof-first on narrow screens; rules band below */
-/* SHELL: the site nav, footer and theme toggle (css/site.css) wrap the tool. Everything the tool
-   styles is scoped to .ss, and its light/dark tokens follow the site theme via color-scheme. */
-.ss{
-  --bg:light-dark(#eef0f5,#0b0c12);--panel:light-dark(#fff,#15171f);--ink:light-dark(#11131a,#eef0f6);
-  --soft:light-dark(#5a5f70,#a4a9b8);--line:light-dark(#e1e4ec,#272a36);--chip:light-dark(#f4f5f9,#1d2029);
-  --act:#2f4bff;--ok:light-dark(#127a4a,#5fd39b);--warn:light-dark(#b4441f,#ff9b80)}
+/* SHELL: site nav, footer and theme toggle come from css/site.css; shared tool tokens and controls
+   (buttons, chips, tabs, inputs, swatches) from tools/tools.css. This file only lays out Social Studio. */
+.ss{--bg:var(--t-bg);--panel:var(--t-panel);--ink:var(--t-ink);--soft:var(--t-muted);--line:var(--t-line);
+  --chip:var(--t-sub);--act:var(--t-accent);--ok:var(--t-ok);--warn:var(--t-warn)}
 .ss,.ss *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-.ss{color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
-.ss button,.ss input,.ss select{font:inherit;color:inherit}
+.ss{font-size:16px;line-height:1.55}
 .band{padding:clamp(24px,3.5vw,52px) max(var(--pad),calc((100% - 1490px) / 2 + var(--pad)))}
-.tool-top .rule a{text-decoration:none}.tool-top .rule a:hover{color:var(--ink)}
+.band--full{padding-inline:clamp(16px,2vw,32px)}
 header.band{padding-top:clamp(20px,2.5vw,32px);padding-bottom:12px}
-.lock{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.lock{display:flex;align-items:center;gap:10px;margin-bottom:14px;font:700 18px/1 var(--t-display);letter-spacing:-.02em}
 .lock svg{width:28px;height:28px;flex:none}
-.ss h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance;font-weight:800;max-width:18ch}
+.ss h1{font:800 clamp(30px,4.2vw,46px)/1.05 var(--t-display);letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance;max-width:18ch}
 .lede{color:var(--soft);max-width:64ch;margin:0}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
 .note a{color:inherit}
 .studio{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:20px;align-items:start}
-.ss-stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.4vw,28px);position:sticky;top:16px}
+.ss-stage{padding:clamp(14px,2.4vw,28px);position:sticky;top:16px}
 .proof{display:grid;place-items:center;background:repeating-conic-gradient(var(--chip) 0 25%,transparent 0 50%) 0 0/22px 22px;border-radius:12px;padding:clamp(12px,2vw,24px);min-height:300px}
 .frame{position:relative;line-height:0;max-width:100%}
 #cv{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;border-radius:6px;box-shadow:0 18px 40px -18px rgba(14,18,48,.45)}
@@ -60,59 +58,38 @@ header.band{padding-top:clamp(20px,2.5vw,32px);padding-bottom:12px}
 .legend .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .legend .red{background:rgba(255,59,48,.45);outline:2px dashed #ff3b30}.legend .dim{background:rgba(10,12,26,.55)}
 .stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
-.dims{font-size:14px;color:var(--soft);font-weight:700}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:18px}
-.lbl,.grp h2{display:block;font-size:13px;font-weight:800;margin:0 0 8px;color:var(--soft)}
+.dims{font:400 12px/1.4 var(--t-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.panel{padding:18px;display:grid;gap:18px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.sel{flex:1;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-size:16px;font-weight:700}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:var(--chip)}
-.tabs button{min-height:40px;border:0;border-radius:9px;background:none;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.tabs{display:flex}
 .tabp{display:grid;gap:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
-.chip small{display:block;font-size:12px;font-weight:500;color:var(--soft);line-height:1}
-.chip.sz{padding:6px 12px;text-align:left}
-.chip.pos{width:44px;padding:0;font-size:18px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-.chip[aria-pressed=true] small{color:inherit;opacity:.75}
-.sw{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);cursor:pointer;position:relative;padding:0}
-.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.sw{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);cursor:pointer;position:relative;padding:0}
+.sw[aria-pressed=true]{box-shadow:var(--t-ring)}
 .sw i{position:absolute;right:5px;bottom:5px;width:13px;height:13px;border-radius:50%}
 .sw b{position:absolute;left:6px;top:6px;width:16px;height:4px;border-radius:2px}
 .field{display:grid;gap:4px}
-.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
-.field label em{font-style:normal;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.field label em{font:400 12px/1.6 var(--t-mono);font-style:normal;color:var(--soft)}
 .field label em.hot{color:var(--warn)}
-input[type=text],textarea{font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);resize:vertical;font-family:inherit}
-textarea{min-height:84px}
- .ss :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .up{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.up label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px dashed var(--soft);font-size:14px;font-weight:700;cursor:pointer}
 .up input{position:absolute;opacity:0;width:1px;height:1px}
-.rng{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:10px;font-size:14px;font-weight:700;min-height:44px}
-.rng input{accent-color:var(--act);width:100%}
-.linkbtn{font-size:14px;font-weight:700;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0;justify-self:start}
-.linkbtn.danger{color:var(--warn)}
+.rng{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:10px;font-size:14px;font-weight:600;min-height:40px}
+.rng input{width:100%}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .checks li{display:flex;gap:8px;align-items:flex-start}
 .checks li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 100 20 10 10 0 000-20zm-1.5 14.2L4.3 10l1.4-1.4 2.8 2.8 5.8-5.8 1.4 1.4z'/%3E%3C/svg%3E") center/contain}
 .checks li.bad::before{background:var(--warn);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 100 20 10 10 0 000-20zm1 15H9v-2h2zm0-4H9V5h2z'/%3E%3C/svg%3E") center/contain}
-.go{font-size:16px;font-weight:800;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--act);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.go:hover{background:#1f38e0}
-.ghost{font-weight:700;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
-.ghost.sm{min-height:44px;padding:0 12px;font-size:14px;border-radius:12px}
 .saved{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .saved li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--chip)}
 .saved li div{flex:1}
 .saved b{display:block;font-size:15px}
 .saved small{color:var(--soft);font-size:13px}
 .hint{font-size:13px;color:var(--soft);margin:0}
-.rules h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.rules h2{font:800 clamp(26px,3vw,34px)/1.1 var(--t-display);letter-spacing:-.02em;margin:0 0 6px}
 .rules>.ss-wrap>p{color:var(--soft);margin:0 0 22px;max-width:62ch}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ss-rule{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.ss-rule h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.ss-rule{padding:18px}
+.ss-rule h3{margin:0 0 4px;font-size:17px;font-weight:700}
 .ss-rule p{margin:0;color:var(--soft);font-size:15px}
 .ss-foot{font-size:13px;color:var(--soft);margin:0}
 dialog{border:0;border-radius:20px;padding:22px;max-width:min(94vw,860px);width:100%;background:var(--panel);color:var(--ink)}
@@ -120,21 +97,21 @@ dialog::backdrop{background:rgba(10,12,26,.6)}
 #dlg{max-width:min(92vw,640px)}
 #dlg img{display:block;max-width:100%;max-height:60vh;margin:0 auto 14px;border-radius:8px}
 #dlg p{font-size:14px;color:var(--soft);margin:0 0 14px}
-dialog h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+dialog h2{margin:0 0 4px;font:800 26px/1.1 var(--t-display);letter-spacing:-.02em}
 dialog h3{margin:0 0 8px;font-size:15px}
 .drow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
 .bgrid section{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}
-.crow{display:grid;grid-template-columns:6.5em 44px 1fr;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.crow{display:grid;grid-template-columns:6.5em 44px 1fr;gap:8px;align-items:center;font-size:14px;font-weight:600}
 .crow input[type=color]{width:44px;height:40px;padding:0;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer}
-.crow input[type=text]{padding:8px 10px;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.crow .tc-input{font:400 14px/1 var(--t-mono);text-transform:uppercase}
 .crow.sel-role{outline:2px solid var(--act);outline-offset:3px;border-radius:8px}
 .pal{display:flex;flex-wrap:wrap;gap:6px}
 .pal button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
 .lprev{display:flex;align-items:center;gap:10px}
 .lprev span{display:grid;place-items:center;width:120px;height:56px;border-radius:10px;border:1px solid var(--line);overflow:hidden}
 .lprev img{max-width:100%;max-height:100%}
-.lprev .on-dark{background:#11131a}.lprev .on-light{background:#f4f5f9}
+.lprev .on-dark{background:#151514}.lprev .on-light{background:#f6f4ef}
 .warn{color:var(--warn);font-size:14px;margin:0 0 10px;min-height:1em}
 @media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.ss-stage{position:static}#cv{max-height:60vh}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.bgrid,.rgrid{grid-template-columns:minmax(0,1fr)}dialog{padding:16px}}
@@ -168,21 +145,21 @@ dialog h3{margin:0 0 8px;font-size:15px}
   <p class="note">The sample brand, Kitebase, is fictional. Concept tool designed and built by <a href="/">Billy Tamplin</a>.</p>
 </div></header>
 
-<main class="band" style="padding-top:12px"><div class="ss-wrap studio">
-  <section class="ss-stage" aria-label="Preview">
+<main class="band band--full" style="padding-top:12px"><div class="ss-wrap studio">
+  <section class="ss-stage tc-panel" aria-label="Preview">
     <div class="proof"><div class="frame"><canvas id="cv" width="1080" height="1080" role="img" aria-label="Social graphic preview"></canvas><canvas id="ov" width="1080" height="1080" aria-hidden="true"></canvas></div></div>
     <p class="legend" id="legend"></p>
     <div class="stagebar">
       <span class="dims" id="dims">Square · 1080 × 1080 px</span>
-      <button class="go" id="exp" type="button">Download PNG</button>
+      <button class="tc-btn tc-btn--primary" id="exp" type="button">Download PNG</button>
     </div>
   </section>
 
-  <aside class="panel" aria-label="Settings">
-    <div><label class="lbl" for="brandSel">Brand</label>
-      <div class="row"><select id="brandSel" class="sel"></select><button class="ghost sm" id="brandEdit" type="button">Edit</button><button class="ghost sm" id="brandNew" type="button">New</button></div>
+  <aside class="panel tc-panel" aria-label="Settings">
+    <div><label class="tc-label" for="brandSel">Brand</label>
+      <div class="row"><select id="brandSel" class="tc-input tc-select" style="flex:1"></select><button class="tc-btn tc-btn--sm" id="brandEdit" type="button">Edit</button><button class="tc-btn tc-btn--sm" id="brandNew" type="button">New</button></div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Settings sections">
+    <div class="tabs tc-seg" role="tablist" aria-label="Settings sections">
       <button role="tab" type="button" data-tab="content" id="t-content" aria-controls="p-content">Content</button>
       <button role="tab" type="button" data-tab="layout" id="t-layout" aria-controls="p-layout">Layout</button>
       <button role="tab" type="button" data-tab="style" id="t-style" aria-controls="p-style">Style</button>
@@ -190,42 +167,42 @@ dialog h3{margin:0 0 8px;font-size:15px}
     </div>
 
     <div class="tabp" role="tabpanel" id="p-content" aria-labelledby="t-content">
-      <div class="grp"><h2>Template</h2><div class="chips" id="tpls"></div></div>
-      <div class="grp"><h2>Your words</h2><div style="display:grid;gap:12px" id="fields"></div></div>
-      <div class="grp" id="photoGrp"><h2>Photo</h2>
-        <div class="up"><label for="photo">Upload headshot</label><input id="photo" type="file" accept="image/*"><button class="linkbtn" id="clearPhoto" type="button" hidden>Remove</button></div>
+      <div class="grp"><h2 class="tc-label">Template</h2><div class="tc-chips" id="tpls"></div></div>
+      <div class="grp"><h2 class="tc-label">Your words</h2><div style="display:grid;gap:12px" id="fields"></div></div>
+      <div class="grp" id="photoGrp"><h2 class="tc-label">Photo</h2>
+        <div class="up"><label class="tc-btn tc-btn--dashed" for="photo">Upload headshot</label><input id="photo" type="file" accept="image/*"><button class="tc-btn tc-btn--link" id="clearPhoto" type="button" hidden>Remove</button></div>
       </div>
-      <button class="linkbtn" id="reset" type="button">Reset to sample text</button>
+      <button class="tc-btn tc-btn--link" id="reset" type="button">Reset to sample text</button>
     </div>
 
     <div class="tabp" role="tabpanel" id="p-layout" aria-labelledby="t-layout">
-      <div class="grp"><h2>Size</h2><div class="chips" id="sizes"></div></div>
-      <div class="grp" id="platGrp"><h2>Platform</h2><div class="chips" id="plats"></div>
+      <div class="grp"><h2 class="tc-label">Size</h2><div class="tc-chips" id="sizes"></div></div>
+      <div class="grp" id="platGrp"><h2 class="tc-label">Platform</h2><div class="tc-chips" id="plats"></div>
         <label class="rng" style="grid-template-columns:auto 1fr;margin-top:4px"><input type="checkbox" id="ovl" style="width:20px;height:20px"> Show app UI overlay</label>
       </div>
     </div>
 
     <div class="tabp" role="tabpanel" id="p-style" aria-labelledby="t-style">
-      <div class="grp"><h2>Colour theme</h2><div class="chips" id="themes"></div></div>
-      <div class="grp"><h2>Background element</h2><div class="chips" id="bgKinds"></div></div>
-      <div class="grp" id="bgPhotoGrp"><div class="up"><label for="bgPhotoIn">Upload background photo</label><input id="bgPhotoIn" type="file" accept="image/*"></div></div>
-      <div class="grp" id="bgPosGrp"><h2>Position</h2><div class="chips" id="bgPos"></div></div>
+      <div class="grp"><h2 class="tc-label">Colour theme</h2><div class="tc-chips" id="themes"></div></div>
+      <div class="grp"><h2 class="tc-label">Background element</h2><div class="tc-chips" id="bgKinds"></div></div>
+      <div class="grp" id="bgPhotoGrp"><div class="up"><label class="tc-btn tc-btn--dashed" for="bgPhotoIn">Upload background photo</label><input id="bgPhotoIn" type="file" accept="image/*"></div></div>
+      <div class="grp" id="bgPosGrp"><h2 class="tc-label">Position</h2><div class="tc-chips" id="bgPos"></div></div>
       <div class="grp" id="bgSliders">
         <label class="rng" id="bgScaleRow">Size <input type="range" id="bgScale" min="0.5" max="1.6" step="0.05"></label>
         <label class="rng"><span id="bgIntLbl">Strength</span> <input type="range" id="bgInt" min="0.2" max="1" step="0.05"></label>
       </div>
-      <button class="linkbtn" id="bgReset" type="button">Reset background for this template</button>
+      <button class="tc-btn tc-btn--link" id="bgReset" type="button">Reset background for this template</button>
     </div>
 
     <div class="tabp" role="tabpanel" id="p-saved" aria-labelledby="t-saved">
       <div class="field"><label for="saveName">Save this design</label>
-        <div class="row"><input type="text" id="saveName" placeholder="Jan webinar, story" maxlength="40" style="flex:1"><button class="ghost sm" id="saveBtn" type="button">Save</button></div>
+        <div class="row"><input type="text" class="tc-input" id="saveName" placeholder="Jan webinar, story" maxlength="40" style="flex:1"><button class="tc-btn tc-btn--sm" id="saveBtn" type="button">Save</button></div>
         <p class="hint">Keeps the brand, template, size, theme, background and words, so the team can reuse it.</p>
       </div>
       <ul class="saved" id="savedList"></ul>
     </div>
 
-    <div class="grp"><h2>Brand check</h2><ul class="checks" id="checks"></ul></div>
+    <div class="grp"><h2 class="tc-label">Brand check</h2><ul class="checks" id="checks"></ul></div>
   </aside>
 </div></main>
 
@@ -233,12 +210,12 @@ dialog h3{margin:0 0 8px;font-size:15px}
   <h2>The brand rules, built in</h2>
   <p>Every decision a designer would normally police by hand is encoded in the tool. People get creative control over their message, but not over the parts that make it the brand.</p>
   <div class="rgrid">
-    <div class="ss-rule"><h3>Bring any brand</h3><p>Import a logo, colours and fonts by hand, from a brand file, or by pulling the palette from a logo or a screenshot of the guidelines.</p></div>
-    <div class="ss-rule"><h3>Colour pairs checked for you</h3><p>Themes are built from the brand’s own colours, and every text colour is chosen and contrast-checked against its background automatically.</p></div>
-    <div class="ss-rule"><h3>Type that fits itself</h3><p>Headlines scale between set sizes to fill the space, and every field has a character limit. If a line still can’t fit, the brand check flags it.</p></div>
-    <div class="ss-rule"><h3>Swappable backgrounds</h3><p>Swap the background element per template: brand mark, circles, dot field, waves, glow or a photo, then nudge its position, size and strength.</p></div>
-    <div class="ss-rule"><h3>Platform-safe layouts</h3><p>Choose Instagram or TikTok and the layout moves clear of each app’s buttons, captions and profile-grid crop. The UI overlay shows where they sit.</p></div>
-    <div class="ss-rule"><h3>One system, four canvases</h3><p>The same content reflows for a square post, a 4:5 portrait, a vertical story or reel and a LinkedIn landscape, with no rework.</p></div>
+    <div class="ss-rule tc-panel"><h3>Bring any brand</h3><p>Import a logo, colours and fonts by hand, from a brand file, or by pulling the palette from a logo or a screenshot of the guidelines.</p></div>
+    <div class="ss-rule tc-panel"><h3>Colour pairs checked for you</h3><p>Themes are built from the brand’s own colours, and every text colour is chosen and contrast-checked against its background automatically.</p></div>
+    <div class="ss-rule tc-panel"><h3>Type that fits itself</h3><p>Headlines scale between set sizes to fill the space, and every field has a character limit. If a line still can’t fit, the brand check flags it.</p></div>
+    <div class="ss-rule tc-panel"><h3>Swappable backgrounds</h3><p>Swap the background element per template: brand mark, circles, dot field, waves, glow or a photo, then nudge its position, size and strength.</p></div>
+    <div class="ss-rule tc-panel"><h3>Platform-safe layouts</h3><p>Choose Instagram or TikTok and the layout moves clear of each app’s buttons, captions and profile-grid crop. The UI overlay shows where they sit.</p></div>
+    <div class="ss-rule tc-panel"><h3>One system, four canvases</h3><p>The same content reflows for a square post, a 4:5 portrait, a vertical story or reel and a LinkedIn landscape, with no rework.</p></div>
   </div>
 </div></section>
 
@@ -247,7 +224,7 @@ dialog h3{margin:0 0 8px;font-size:15px}
 <dialog id="dlg">
   <img id="dimg" alt="Exported graphic">
   <p>If your download doesn’t start, right-click the image (or long-press on mobile) and save it.</p>
-  <div class="drow"><a class="go" id="dlink" download="graphic.png">Download PNG</a><button class="ghost" id="dclose" type="button">Close</button></div>
+  <div class="drow"><a class="tc-btn tc-btn--primary" id="dlink" download="graphic.png">Download PNG</a><button class="tc-btn" id="dclose" type="button">Close</button></div>
 </dialog>
 
 <dialog id="bd" aria-labelledby="bdTitle">
@@ -256,28 +233,28 @@ dialog h3{margin:0 0 8px;font-size:15px}
   <div class="bgrid">
     <section><h3>Import</h3>
       <p class="hint">Start from a brand file, or pull colours from a logo or a screenshot of the brand guidelines.</p>
-      <div class="up"><label for="bJson">Import brand file (.json)</label><input id="bJson" type="file" accept=".json,application/json"></div>
-      <div class="up"><label for="bImg">Pull colours from an image</label><input id="bImg" type="file" accept="image/*"></div>
+      <div class="up"><label class="tc-btn tc-btn--dashed" for="bJson">Import brand file (.json)</label><input id="bJson" type="file" accept=".json,application/json"></div>
+      <div class="up"><label class="tc-btn tc-btn--dashed" for="bImg">Pull colours from an image</label><input id="bImg" type="file" accept="image/*"></div>
       <div class="pal" id="bPal"></div>
       <p class="hint" id="bPalHint" hidden>Colours were assigned automatically. Select a colour role, then click a swatch to change it.</p>
     </section>
     <section><h3>Name and logo</h3>
-      <div class="field"><label for="bName">Brand name</label><input type="text" id="bName" maxlength="40"></div>
-      <div class="lprev"><span class="on-light" id="bLogoPrev"></span><div class="up"><label for="bLogo">Logo for light backgrounds</label><input id="bLogo" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg"></div></div>
-      <div class="lprev"><span class="on-dark" id="bLogoDPrev"></span><div class="up"><label for="bLogoD">Logo for dark backgrounds</label><input id="bLogoD" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg"></div></div>
+      <div class="field"><label for="bName">Brand name</label><input type="text" class="tc-input" id="bName" maxlength="40"></div>
+      <div class="lprev"><span class="on-light" id="bLogoPrev"></span><div class="up"><label class="tc-btn tc-btn--dashed" for="bLogo">Logo for light backgrounds</label><input id="bLogo" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg"></div></div>
+      <div class="lprev"><span class="on-dark" id="bLogoDPrev"></span><div class="up"><label class="tc-btn tc-btn--dashed" for="bLogoD">Logo for dark backgrounds</label><input id="bLogoD" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg"></div></div>
       <p class="hint">SVG or transparent PNG works best. Without a logo, the brand name is set in the heading font.</p>
     </section>
     <section><h3>Colours</h3><div id="bColors" style="display:grid;gap:8px"></div></section>
     <section><h3>Fonts</h3>
-      <div class="field"><label for="bFontH">Heading font</label><input type="text" id="bFontH" list="gfonts" placeholder="Any Google Font, e.g. Manrope"></div>
-      <div class="up"><label for="bFontHFile">Or upload a font file</label><input id="bFontHFile" type="file" accept=".woff2,.woff,.ttf,.otf"></div>
-      <div class="field"><label for="bFontB">Body font</label><input type="text" id="bFontB" list="gfonts" placeholder="Any Google Font, e.g. Inter"></div>
-      <div class="up"><label for="bFontBFile">Or upload a font file</label><input id="bFontBFile" type="file" accept=".woff2,.woff,.ttf,.otf"></div>
+      <div class="field"><label for="bFontH">Heading font</label><input type="text" class="tc-input" id="bFontH" list="gfonts" placeholder="Any Google Font, e.g. Manrope"></div>
+      <div class="up"><label class="tc-btn tc-btn--dashed" for="bFontHFile">Or upload a font file</label><input id="bFontHFile" type="file" accept=".woff2,.woff,.ttf,.otf"></div>
+      <div class="field"><label for="bFontB">Body font</label><input type="text" class="tc-input" id="bFontB" list="gfonts" placeholder="Any Google Font, e.g. Inter"></div>
+      <div class="up"><label class="tc-btn tc-btn--dashed" for="bFontBFile">Or upload a font file</label><input id="bFontBFile" type="file" accept=".woff2,.woff,.ttf,.otf"></div>
       <datalist id="gfonts"></datalist>
     </section>
   </div>
   <p class="warn" id="bWarn"></p>
-  <div class="drow"><button type="button" class="go" id="bSave">Save brand</button><button type="button" class="ghost" id="bExport">Download brand file</button><button type="button" class="ghost" id="bCancel">Cancel</button><span style="flex:1"></span><button type="button" class="linkbtn danger" id="bDel">Delete brand</button></div>
+  <div class="drow"><button type="button" class="tc-btn tc-btn--primary" id="bSave">Save brand</button><button type="button" class="tc-btn" id="bExport">Download brand file</button><button type="button" class="tc-btn" id="bCancel">Cancel</button><span style="flex:1"></span><button type="button" class="tc-btn tc-btn--link tc-btn--danger" id="bDel">Delete brand</button></div>
 </dialog>
 
 </div><!-- /.ss -->
@@ -534,23 +511,23 @@ function ui(){
   $('brandSel').innerHTML=Object.values(brands).map(b=>`<option value="${esc(b.id)}"${b.id===state.brand?' selected':''}>${esc(b.name)}${b.builtin?' (sample)':''}</option>`).join('');
   $('brandEdit').hidden=!!B().builtin;
   document.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===state.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('p-'+b.dataset.tab).hidden=!on});
-  $('tpls').innerHTML=Object.entries(TPL).map(([k,o])=>`<button class="chip" type="button" data-tpl="${k}" aria-pressed="${k===state.tpl}">${o.name}</button>`).join('');
-  $('sizes').innerHTML=Object.entries(SIZES).map(([k,o])=>`<button class="chip sz" type="button" data-size="${k}" aria-pressed="${k===state.size}">${o[2]}<small>${o[3]}</small></button>`).join('');
+  $('tpls').innerHTML=Object.entries(TPL).map(([k,o])=>`<button class="tc-chip" type="button" data-tpl="${k}" aria-pressed="${k===state.tpl}">${o.name}</button>`).join('');
+  $('sizes').innerHTML=Object.entries(SIZES).map(([k,o])=>`<button class="tc-chip tc-chip--stack" type="button" data-size="${k}" aria-pressed="${k===state.size}">${o[2]}<small>${o[3]}</small></button>`).join('');
   const pl=PLAT_FOR[state.size];$('platGrp').hidden=pl.length<2;
-  $('plats').innerHTML=pl.map(k=>`<button class="chip" type="button" data-plat="${k}" aria-pressed="${k===state.platform}">${PLATFORMS[k].name}</button>`).join('');
+  $('plats').innerHTML=pl.map(k=>`<button class="tc-chip" type="button" data-plat="${k}" aria-pressed="${k===state.platform}">${PLATFORMS[k].name}</button>`).join('');
   $('ovl').checked=state.overlay;$('ovl').disabled=state.platform==='none';
   $('themes').innerHTML=Object.entries(TH()).map(([k,o])=>`<button class="sw" type="button" data-th="${k}" aria-label="${esc(o.name)}" title="${esc(o.name)}" aria-pressed="${k===state.theme}" style="background:${o.bg}"><b style="background:${o.ink}"></b><i style="background:${o.kite}"></i></button>`).join('');
   const g=bgOf();
-  $('bgKinds').innerHTML=BG_KINDS.map(([k,n])=>`<button class="chip" type="button" data-bg="${k}" aria-pressed="${k===g.kind}">${n}</button>`).join('');
-  $('bgPos').innerHTML=POS.map(([k,s,n])=>`<button class="chip pos" type="button" data-pos="${k}" aria-pressed="${k===g.pos}" aria-label="${n}" title="${n}">${s}</button>`).join('');
+  $('bgKinds').innerHTML=BG_KINDS.map(([k,n])=>`<button class="tc-chip" type="button" data-bg="${k}" aria-pressed="${k===g.kind}">${n}</button>`).join('');
+  $('bgPos').innerHTML=POS.map(([k,s,n])=>`<button class="tc-chip tc-chip--square" type="button" data-pos="${k}" aria-pressed="${k===g.pos}" aria-label="${n}" title="${n}">${s}</button>`).join('');
   $('bgPhotoGrp').hidden=g.kind!=='image';$('bgPosGrp').hidden=g.kind==='image'||g.kind==='none';$('bgScaleRow').hidden=g.kind==='image';$('bgSliders').hidden=g.kind==='none';
   $('bgIntLbl').textContent=g.kind==='image'?'Photo':'Strength';$('bgScale').value=g.scale;$('bgInt').value=g.int;
-  $('savedList').innerHTML=saved.length?saved.map((d,i)=>`<li><div><b>${esc(d.name)}</b><small>${esc((brands[d.brand]?.name||'Missing brand')+' · '+(TPL[d.tpl]?.name||'')+' · '+(SIZES[d.size]?.[2]||''))}</small></div><button class="ghost sm" type="button" data-load="${i}">Open</button><button class="linkbtn danger" type="button" data-del="${i}" aria-label="Delete ${esc(d.name)}">Delete</button></li>`).join(''):'<li><div><small>No saved designs yet.</small></div></li>';
+  $('savedList').innerHTML=saved.length?saved.map((d,i)=>`<li><div><b>${esc(d.name)}</b><small>${esc((brands[d.brand]?.name||'Missing brand')+' · '+(TPL[d.tpl]?.name||'')+' · '+(SIZES[d.size]?.[2]||''))}</small></div><button class="tc-btn tc-btn--sm" type="button" data-load="${i}">Open</button><button class="tc-btn tc-btn--link tc-btn--danger" type="button" data-del="${i}" aria-label="Delete ${esc(d.name)}">Delete</button></li>`).join(''):'<li><div><small>No saved designs yet.</small></div></li>';
 }
 function fields(){
   const T=TPL[state.tpl],v=state.vals[state.tpl];
   $('fields').innerHTML=T.fields.map(([k,l,max,,long])=>{const val=esc(v[k]??''),n=String(v[k]??'').length;
-    const inp=long?`<textarea id="f-${k}" data-k="${k}" maxlength="${max}">${val}</textarea>`:`<input type="text" id="f-${k}" data-k="${k}" maxlength="${max}" value="${val}">`;
+    const inp=long?`<textarea class="tc-input" id="f-${k}" data-k="${k}" maxlength="${max}">${val}</textarea>`:`<input type="text" class="tc-input" id="f-${k}" data-k="${k}" maxlength="${max}" value="${val}">`;
     return`<div class="field"><label for="f-${k}">${l}<em id="c-${k}" class="${n>max*.9?'hot':''}">${n}/${max}</em></label>${inp}</div>`}).join('');
   $('photoGrp').hidden=!T.person;
 }
@@ -612,7 +589,7 @@ function openBrand(isNew){prevBrand=state.brand;
   $('bdTitle').textContent=isNew?'New brand':'Edit '+draft.name;$('bDel').hidden=isNew;$('bWarn').textContent='';$('bPal').innerHTML='';$('bPalHint').hidden=true;
   $('bName').value=draft.name;$('bFontH').value=draft.fonts.heading||'';$('bFontB').value=draft.fonts.body||'';
   paintColors();paintLogos();$('bd').showModal();livePreview()}
-function paintColors(){$('bColors').innerHTML=ROLES.map(([k,n])=>`<div class="crow${k===selRole?' sel-role':''}" data-role="${k}"><span>${n}</span><input type="color" value="${draft.colors[k]}" data-cc="${k}" aria-label="${n} colour"><input type="text" value="${draft.colors[k]}" data-ct="${k}" maxlength="7" aria-label="${n} hex"></div>`).join('')}
+function paintColors(){$('bColors').innerHTML=ROLES.map(([k,n])=>`<div class="crow${k===selRole?' sel-role':''}" data-role="${k}"><span>${n}</span><input type="color" value="${draft.colors[k]}" data-cc="${k}" aria-label="${n} colour"><input type="text" class="tc-input" value="${draft.colors[k]}" data-ct="${k}" maxlength="7" aria-label="${n} hex"></div>`).join('')}
 function paintLogos(){$('bLogoPrev').innerHTML=draft.logo?`<img src="${esc(draft.logo)}" alt="Logo">`:'';$('bLogoDPrev').innerHTML=draft.logoDark?`<img src="${esc(draft.logoDark)}" alt="Logo on dark">`:''}
 function livePreview(){if(!draft)return;delete logoImgs[draft.id];brands[draft.id]={...draft,name:draft.name||'New brand'};state.brand=draft.id;fixTheme();applyBrand();ui();draw()}
 $('bColors').addEventListener('input',e=>{const k=e.target.dataset.cc||e.target.dataset.ct;if(!k)return;let v=e.target.value.trim();if(!v.startsWith('#'))v='#'+v;if(!isHex(v))return;draft.colors[k]=v.toUpperCase();

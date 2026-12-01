@@ -223,3 +223,12 @@ textarea.ct-input{resize:vertical;min-height:160px}
   .status i{animation:none}
   *{transition:none!important}
 }
+
+/* Tool pages (tools/<tool>/): "All tools" row, short intro, then the tool itself full width.
+   The tool's own UI lives in .ss and uses tools/tools.css. */
+.tool-top .rule a{text-decoration:none}.tool-top .rule a:hover{color:var(--ink)}
+.tool-intro{padding-top:clamp(20px,2.5vw,32px);padding-bottom:clamp(24px,3vw,36px)}
+.tool-intro h1{margin:0 0 12px;font:800 clamp(40px,5.4vw,72px)/.95 var(--display);letter-spacing:-.04em}
+.tool-intro h1 em{font-style:normal;color:var(--accent)}
+.tool-intro p{margin:0;max-width:62ch;color:var(--muted)}
+.tool-full{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(64px,8vw,120px)}

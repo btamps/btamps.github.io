@@ -1,0 +1,101 @@
+/* TOOLS UI: shared tokens and controls for every tool in tools/.
+   Portfolio palette and type (same values as css/site.css), applied inside a tool's .ss wrapper.
+   Light/dark come from light-dark(), so they follow whatever color-scheme the page sets.
+   Tools that run outside this site (the claude.ai Swipe File) paste this file in verbatim:
+   when you change it here, paste it there too. Needs the Figtree, DM Mono and
+   Bricolage Grotesque Google fonts. */
+
+.ss{
+  --t-bg:light-dark(#F6F4EF,#0E0E0D);
+  --t-panel:light-dark(#FFFFFF,#161615);
+  --t-sub:light-dark(#ECE9E2,#1F1F1D);
+  --t-ink:light-dark(#151514,#F3F1EC);
+  --t-muted:light-dark(#6E6B65,#8E8B84);
+  --t-line:light-dark(#D9D5CC,#2B2A28);
+  --t-accent:light-dark(#F2602F,#FF7A4D);
+  --t-accent-soft:light-dark(#FCE7DE,#2C1810);
+  --t-accent-ink:light-dark(#B23C12,#FF9A75);
+  --t-ok:light-dark(#18794E,#4CC38A);
+  --t-warn:light-dark(#B4441F,#FF9B80);
+  --t-danger:light-dark(#B42318,#F97066);
+  --t-font:"Figtree",system-ui,-apple-system,sans-serif;
+  --t-mono:"DM Mono",ui-monospace,monospace;
+  --t-display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --t-r:10px;--t-h:40px;--t-h-sm:32px;
+  --t-ring:0 0 0 2px var(--t-panel),0 0 0 4px var(--t-accent);
+  font-family:var(--t-font);color:var(--t-ink);-webkit-font-smoothing:antialiased
+}
+/* Form elements take the tool's type and colour. :where() keeps this at zero weight so the
+   control classes below always win over it. */
+.ss :where(button,input,select,textarea){font:inherit;color:inherit}
+.ss :where(button){cursor:pointer}
+.ss :focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
+
+/* Group labels: mono caps, like the site's section labels */
+.tc-label{display:block;margin:0 0 8px;font:400 11px/1.4 var(--t-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted)}
+
+/* Buttons */
+.tc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--t-h);padding:0 16px;border-radius:var(--t-r);border:1px solid var(--t-line);background:var(--t-panel);color:var(--t-ink);font:600 14px/1 var(--t-font);white-space:nowrap;cursor:pointer;text-decoration:none;transition:border-color .15s,background-color .15s,opacity .15s}
+.tc-btn:hover{border-color:var(--t-ink)}
+.tc-btn:disabled{opacity:.5;cursor:default}
+.tc-btn:disabled:hover{border-color:var(--t-line)}
+.tc-btn--primary{background:var(--t-ink);color:var(--t-bg);border-color:var(--t-ink)}
+.tc-btn--primary:hover{opacity:.86}
+.tc-btn--sm{height:var(--t-h-sm);padding:0 12px;font-size:13px;border-radius:8px}
+.tc-btn--icon{width:var(--t-h);padding:0}
+.tc-btn--dashed{border-style:dashed;border-color:var(--t-muted);background:none}
+.tc-btn--link{justify-self:start;height:auto;min-height:32px;padding:0;border:0;background:none;color:var(--t-muted);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tc-btn--link:hover{color:var(--t-ink)}
+.tc-btn--danger{color:var(--t-danger);border-color:transparent;background:none}
+.tc-btn--danger:hover{border-color:transparent;background:color-mix(in srgb,var(--t-danger) 10%,transparent)}
+.tc-btn--link.tc-btn--danger:hover{background:none;color:var(--t-danger)}
+
+/* Chips: single-choice or toggle options (aria-pressed) */
+.tc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tc-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--t-line);background:var(--t-panel);color:var(--t-ink);font:500 13px/1 var(--t-font);white-space:nowrap;cursor:pointer;transition:border-color .15s,background-color .15s}
+.tc-chip:hover{border-color:var(--t-ink)}
+.tc-chip[aria-pressed=true]{background:var(--t-ink);color:var(--t-bg);border-color:var(--t-ink)}
+.tc-chip--stack{flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:8px 14px;border-radius:14px}
+.tc-chip--stack small{font:400 11px/1 var(--t-mono);letter-spacing:.02em;color:var(--t-muted)}
+.tc-chip[aria-pressed=true] small{color:inherit;opacity:.75}
+.tc-chip--square{width:34px;padding:0;font-size:16px}
+
+/* Segmented control: views, sizes and tabs (aria-pressed or aria-selected) */
+.tc-seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--t-r);background:var(--t-sub)}
+.tc-seg>button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:34px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--t-muted);font:600 13px/1 var(--t-font);cursor:pointer}
+.tc-seg>button:hover{color:var(--t-ink)}
+.tc-seg>button[aria-pressed=true],.tc-seg>button[aria-selected=true]{background:var(--t-panel);color:var(--t-ink);box-shadow:0 1px 2px rgb(0 0 0/.08),0 0 0 1px var(--t-line)}
+
+/* Filter rows: a checkbox or radio-style list with counts (aria-pressed) */
+.tc-filter{display:flex;width:100%;align-items:center;gap:10px;height:34px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--t-ink);text-align:left;font:400 14px/1 var(--t-font);cursor:pointer}
+.tc-filter:hover{background:var(--t-sub)}
+.tc-filter>span:not(.tc-check){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-filter>i{font:400 12px/1 var(--t-mono);font-style:normal;color:var(--t-muted);font-variant-numeric:tabular-nums}
+.tc-filter[aria-pressed=true]{background:var(--t-accent-soft);font-weight:600}
+.tc-filter[aria-pressed=true]>i{color:var(--t-accent-ink)}
+.tc-check{width:16px;height:16px;flex:none;display:grid;place-items:center;border-radius:4px;border:1.5px solid var(--t-line);background:var(--t-panel)}
+.tc-filter[aria-pressed=true] .tc-check{background:var(--t-accent);border-color:var(--t-accent)}
+.tc-filter[aria-pressed=true] .tc-check::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+
+/* Text inputs, textareas and selects */
+.tc-input{width:100%;height:var(--t-h);padding:0 12px;border-radius:var(--t-r);border:1px solid var(--t-line);background:var(--t-panel);color:var(--t-ink);font:400 16px/1.3 var(--t-font)}
+.tc-input:hover{border-color:color-mix(in srgb,var(--t-ink) 40%,var(--t-line))}
+textarea.tc-input{height:auto;min-height:88px;padding:10px 12px;line-height:1.45;resize:vertical}
+.tc-select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--t-muted) 50%),linear-gradient(135deg,var(--t-muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+
+/* Colour swatches (aria-pressed) */
+.tc-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.tc-swatch{width:28px;height:28px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t-ink) 14%,transparent)}
+.tc-swatch[aria-pressed=true]{box-shadow:var(--t-ring)}
+.tc-swatch:disabled{opacity:.35;cursor:default;box-shadow:none;transform:scale(.5)}
+
+/* Sliders */
+.ss input[type=range]{accent-color:var(--t-accent)}
+
+/* Small read-only tags and badges */
+.tc-badge{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--t-sub);color:var(--t-muted);font:400 11px/1.5 var(--t-mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+
+/* Raised panels */
+.tc-panel{background:var(--t-panel);border:1px solid var(--t-line);border-radius:16px}
+
+@media(prefers-reduced-motion:reduce){.ss .tc-btn,.ss .tc-chip{transition:none}}
