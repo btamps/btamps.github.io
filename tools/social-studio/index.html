@@ -3,36 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Social Studio</title>
+<title>Social Studio | Billy Tamplin, Brand & Marketing Designer</title>
+<meta name="description" content="Social Studio: a self-serve tool for on-brand social graphics. Pick a template, write your words and download a PNG. Designed and built by Billy Tamplin.">
+<link rel="canonical" href="https://billytamplin.com/tools/social-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Billy Tamplin">
+<meta property="og:title" content="Social Studio | Billy Tamplin, Brand & Marketing Designer">
+<meta property="og:description" content="A self-serve tool for on-brand social graphics. Pick a template, write your words and download a PNG.">
+<meta property="og:url" content="https://billytamplin.com/tools/social-studio/">
+<meta property="og:image" content="https://billytamplin.com/images/social-studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before paint: saved choice, else OS preference */
+  (function(){var t;try{t=localStorage.getItem('bt-theme')}catch(e){}
+  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t;})();
+</script>
+<link rel="stylesheet" href="../../css/site.css?v=20261129d">
 <style>
 /* VOICE: a confident in-house tool, friendly but exact — what a marketer opens on a deadline
    IDEA: a print shop's proofing table — the proof is big, the press settings sit beside it
    PICTURE: the live social graphic itself, rendered at real export size
    COLOUR and TYPE: neutral workbench so any brand's graphic leads; Plus Jakarta Sans for the UI
    LAYOUT: proof left, tabbed settings right; stacks proof-first on narrow screens; rules band below */
-:root{color-scheme:light dark;
+/* SHELL: the site nav, footer and theme toggle (css/site.css) wrap the tool. Everything the tool
+   styles is scoped to .ss, and its light/dark tokens follow the site theme via color-scheme. */
+.ss{
   --bg:light-dark(#eef0f5,#0b0c12);--panel:light-dark(#fff,#15171f);--ink:light-dark(#11131a,#eef0f6);
   --soft:light-dark(#5a5f70,#a4a9b8);--line:light-dark(#e1e4ec,#272a36);--chip:light-dark(#f4f5f9,#1d2029);
   --act:#2f4bff;--ok:light-dark(#127a4a,#5fd39b);--warn:light-dark(#b4441f,#ff9b80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+.ss,.ss *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;color:inherit}
-.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header.band{padding-bottom:12px}
+.ss{color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.ss button,.ss input,.ss select{font:inherit;color:inherit}
+.band{padding:clamp(24px,3.5vw,52px) max(var(--pad),calc((100% - 1490px) / 2 + var(--pad)))}
+.tool-top .rule a{text-decoration:none}.tool-top .rule a:hover{color:var(--ink)}
+header.band{padding-top:clamp(20px,2.5vw,32px);padding-bottom:12px}
 .lock{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;font-size:18px;letter-spacing:-.02em}
 .lock svg{width:28px;height:28px;flex:none}
-h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance;font-weight:800;max-width:18ch}
+.ss h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance;font-weight:800;max-width:18ch}
 .lede{color:var(--soft);max-width:64ch;margin:0}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
 .note a{color:inherit}
 .studio{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:20px;align-items:start}
-.stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.4vw,28px);position:sticky;top:16px}
+.ss-stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.4vw,28px);position:sticky;top:16px}
 .proof{display:grid;place-items:center;background:repeating-conic-gradient(var(--chip) 0 25%,transparent 0 50%) 0 0/22px 22px;border-radius:12px;padding:clamp(12px,2vw,24px);min-height:300px}
 .frame{position:relative;line-height:0;max-width:100%}
 #cv{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;border-radius:6px;box-shadow:0 18px 40px -18px rgba(14,18,48,.45)}
@@ -68,7 +86,7 @@ h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.03em;margi
 .field label em.hot{color:var(--warn)}
 input[type=text],textarea{font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);resize:vertical;font-family:inherit}
 textarea{min-height:84px}
-:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+ .ss :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .up{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .up label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px dashed var(--soft);font-size:14px;font-weight:700;cursor:pointer}
 .up input{position:absolute;opacity:0;width:1px;height:1px}
@@ -91,12 +109,12 @@ textarea{min-height:84px}
 .saved small{color:var(--soft);font-size:13px}
 .hint{font-size:13px;color:var(--soft);margin:0}
 .rules h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
-.rules>.wrap>p{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.rules>.ss-wrap>p{color:var(--soft);margin:0 0 22px;max-width:62ch}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.rule{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.rule h3{margin:0 0 4px;font-size:17px;font-weight:800}
-.rule p{margin:0;color:var(--soft);font-size:15px}
-footer{font-size:13px;color:var(--soft)}
+.ss-rule{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ss-rule h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.ss-rule p{margin:0;color:var(--soft);font-size:15px}
+.ss-foot{font-size:13px;color:var(--soft);margin:0}
 dialog{border:0;border-radius:20px;padding:22px;max-width:min(94vw,860px);width:100%;background:var(--panel);color:var(--ink)}
 dialog::backdrop{background:rgba(10,12,26,.6)}
 #dlg{max-width:min(92vw,640px)}
@@ -118,20 +136,40 @@ dialog h3{margin:0 0 8px;font-size:15px}
 .lprev img{max-width:100%;max-height:100%}
 .lprev .on-dark{background:#11131a}.lprev .on-light{background:#f4f5f9}
 .warn{color:var(--warn);font-size:14px;margin:0 0 10px;min-height:1em}
-@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.stage{position:static}#cv{max-height:60vh}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.ss-stage{position:static}#cv{max-height:60vh}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.bgrid,.rgrid{grid-template-columns:minmax(0,1fr)}dialog{padding:16px}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="../../" aria-label="Billy Tamplin, home">Billy Tamplin<i></i></a>
+  <div class="nav-right">
+    <div class="links" id="links">
+      <a href="../../#work">Work</a>
+      <a href="../" aria-current="page">Tools</a>
+      <a href="../../#about">About</a>
+      <a href="../../resume/">Resume</a>
+      <a href="../../contact/">Contact</a>
+      <button class="iconbtn" id="theme" type="button" aria-label="Toggle dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+    <button class="iconbtn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="wrap tool-top"><div class="rule"><a class="label" href="../">← All tools</a><span class="label">Tool · Concept</span></div></div>
+
+<div class="ss">
+<header class="band"><div class="ss-wrap">
   <div class="lock"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="16" height="20" rx="4" fill="#2f4bff"/><rect x="11" y="7" width="16" height="20" rx="4" fill="#ff6b4a"/></svg>Social Studio</div>
   <h1>On-brand social graphics in under a minute</h1>
   <p class="lede">Pick a template, write your words and download a PNG. Bring any brand: import its logo, colours and fonts, and every layout, theme and background follows its rules, so anyone on the team can ship without waiting on design.</p>
   <p class="note">The sample brand, Kitebase, is fictional. Concept tool designed and built by <a href="/">Billy Tamplin</a>.</p>
 </div></header>
 
-<main class="band" style="padding-top:12px"><div class="wrap studio">
-  <section class="stage" aria-label="Preview">
+<main class="band" style="padding-top:12px"><div class="ss-wrap studio">
+  <section class="ss-stage" aria-label="Preview">
     <div class="proof"><div class="frame"><canvas id="cv" width="1080" height="1080" role="img" aria-label="Social graphic preview"></canvas><canvas id="ov" width="1080" height="1080" aria-hidden="true"></canvas></div></div>
     <p class="legend" id="legend"></p>
     <div class="stagebar">
@@ -191,20 +229,20 @@ dialog h3{margin:0 0 8px;font-size:15px}
   </aside>
 </div></main>
 
-<section class="band rules"><div class="wrap">
+<section class="band rules"><div class="ss-wrap">
   <h2>The brand rules, built in</h2>
   <p>Every decision a designer would normally police by hand is encoded in the tool. People get creative control over their message, but not over the parts that make it the brand.</p>
   <div class="rgrid">
-    <div class="rule"><h3>Bring any brand</h3><p>Import a logo, colours and fonts by hand, from a brand file, or by pulling the palette from a logo or a screenshot of the guidelines.</p></div>
-    <div class="rule"><h3>Colour pairs checked for you</h3><p>Themes are built from the brand’s own colours, and every text colour is chosen and contrast-checked against its background automatically.</p></div>
-    <div class="rule"><h3>Type that fits itself</h3><p>Headlines scale between set sizes to fill the space, and every field has a character limit. If a line still can’t fit, the brand check flags it.</p></div>
-    <div class="rule"><h3>Swappable backgrounds</h3><p>Swap the background element per template: brand mark, circles, dot field, waves, glow or a photo, then nudge its position, size and strength.</p></div>
-    <div class="rule"><h3>Platform-safe layouts</h3><p>Choose Instagram or TikTok and the layout moves clear of each app’s buttons, captions and profile-grid crop. The UI overlay shows where they sit.</p></div>
-    <div class="rule"><h3>One system, four canvases</h3><p>The same content reflows for a square post, a 4:5 portrait, a vertical story or reel and a LinkedIn landscape, with no rework.</p></div>
+    <div class="ss-rule"><h3>Bring any brand</h3><p>Import a logo, colours and fonts by hand, from a brand file, or by pulling the palette from a logo or a screenshot of the guidelines.</p></div>
+    <div class="ss-rule"><h3>Colour pairs checked for you</h3><p>Themes are built from the brand’s own colours, and every text colour is chosen and contrast-checked against its background automatically.</p></div>
+    <div class="ss-rule"><h3>Type that fits itself</h3><p>Headlines scale between set sizes to fill the space, and every field has a character limit. If a line still can’t fit, the brand check flags it.</p></div>
+    <div class="ss-rule"><h3>Swappable backgrounds</h3><p>Swap the background element per template: brand mark, circles, dot field, waves, glow or a photo, then nudge its position, size and strength.</p></div>
+    <div class="ss-rule"><h3>Platform-safe layouts</h3><p>Choose Instagram or TikTok and the layout moves clear of each app’s buttons, captions and profile-grid crop. The UI overlay shows where they sit.</p></div>
+    <div class="ss-rule"><h3>One system, four canvases</h3><p>The same content reflows for a square post, a 4:5 portrait, a vertical story or reel and a LinkedIn landscape, with no rework.</p></div>
   </div>
 </div></section>
 
-<footer class="band" style="padding-top:0"><div class="wrap">Kitebase, its people, quotes and figures are sample content for a fictional brand. © Billy Tamplin</div></footer>
+<div class="band" style="padding-top:0"><p class="ss-foot">Kitebase, its people, quotes and figures are sample content for a fictional brand.</p></div>
 
 <dialog id="dlg">
   <img id="dimg" alt="Exported graphic">
@@ -241,6 +279,15 @@ dialog h3{margin:0 0 8px;font-size:15px}
   <p class="warn" id="bWarn"></p>
   <div class="drow"><button type="button" class="go" id="bSave">Save brand</button><button type="button" class="ghost" id="bExport">Download brand file</button><button type="button" class="ghost" id="bCancel">Cancel</button><span style="flex:1"></span><button type="button" class="linkbtn danger" id="bDel">Delete brand</button></div>
 </dialog>
+
+</div><!-- /.ss -->
+
+<footer class="wrap">
+  <div class="rule">
+    <span class="label">© 2026 Billy Tamplin</span>
+    <span class="label"><a href="../../#work">Work</a> · <a href="../">Tools</a> · <a href="../../#about">About</a> · <a href="../../resume/">Résumé</a> · <a href="../../contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
 
 <script>
 {
@@ -614,5 +661,6 @@ applyBrand();ui();fields();render();
 if(document.fonts)document.fonts.load('800 40px "Plus Jakarta Sans"').then(render,render);
 }
 </script>
+<script src="../../js/site.js?v=20261130a"></script>
 </body>
 </html>
