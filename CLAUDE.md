@@ -21,11 +21,11 @@ Static site (plain HTML, CSS, JS — no build step) hosted on GitHub Pages from 
 Every tool page is wrapped in the site shell so it reads as part of the portfolio:
 - `css/site.css`, then `tools/tools.css` (`../tools.css`), then the tool's own `<style>`; `js/site.js` at the end. Theme pre-paint script, site nav with **Tools** marked `aria-current="page"` and the dark mode toggle, site footer.
 - Under the nav: a `.wrap.tool-top` row (`← All tools` link and a `Tool · Concept/Demo` label), then a short intro (`.wrap.tool-intro`, or the tool's own header).
-- **The tool itself runs the full width of the browser window**: Swipe File sits in `.tool-full`; Social Studio's studio band uses `.band--full` (16–32px gutters). Text-only sections (intros, notes) keep the site's `.wrap` margins. Layout rules for this live in `site.css` ("Tool pages").
+- **The tool itself runs the full width of the browser window**: each tool sits in a `.tool-full` band (white in light mode, hairlines top and bottom); Social Studio's studio row also uses `.band--full` (16–32px gutters). Text-only sections (intros, notes) keep the site's `.wrap` margins. Layout rules for this live in `site.css` ("Tool pages").
 - All tool markup sits inside `<div class="ss">` (dialogs included).
 
 ### Shared tool styles (`tools/tools.css`)
-All tools share one look for filters and controls, based on the portfolio (Figtree, DM Mono labels, Bricolage headings, site colours, orange accent):
+All tools share one look for filters and controls, based on the portfolio (Figtree, DM Mono labels, Bricolage headings, orange accent). In light mode tools sit on **white** with neutral greys, not the site's cream; dark mode matches the site:
 - Tokens on `.ss` (`--t-bg`, `--t-panel`, `--t-sub`, `--t-ink`, `--t-muted`, `--t-line`, `--t-accent`, …) use `light-dark()`, so they follow the site theme. A tool maps its own variable names onto these.
 - Controls: `tc-label`, `tc-btn` (+ `--primary`, `--sm`, `--icon`, `--link`, `--dashed`, `--danger`), `tc-chips`/`tc-chip` (+ `--stack`, `--square`), `tc-seg` (aria-pressed or aria-selected), `tc-filter` + `tc-check`, `tc-input`, `tc-select`, `tc-swatches`/`tc-swatch`, `tc-badge`, `tc-panel`. Use these in new tools instead of writing control styles; add new shared controls to `tools.css`.
 - Don't style bare `.ss button` / `.ss input` in a tool: it outranks the `tc-` classes. `tools.css` already resets form elements with `:where()`.

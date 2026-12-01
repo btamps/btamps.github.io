@@ -1,17 +1,18 @@
 /* TOOLS UI: shared tokens and controls for every tool in tools/.
-   Portfolio palette and type (same values as css/site.css), applied inside a tool's .ss wrapper.
+   Portfolio type and accent, applied inside a tool's .ss wrapper. In light mode tools sit on white
+   with neutral greys (not the site's cream); dark mode matches the site.
    Light/dark come from light-dark(), so they follow whatever color-scheme the page sets.
    Tools that run outside this site (the claude.ai Swipe File) paste this file in verbatim:
    when you change it here, paste it there too. Needs the Figtree, DM Mono and
    Bricolage Grotesque Google fonts. */
 
 .ss{
-  --t-bg:light-dark(#F6F4EF,#0E0E0D);
+  --t-bg:light-dark(#FFFFFF,#0E0E0D);
   --t-panel:light-dark(#FFFFFF,#161615);
-  --t-sub:light-dark(#ECE9E2,#1F1F1D);
+  --t-sub:light-dark(#F2F2F1,#1F1F1D);
   --t-ink:light-dark(#151514,#F3F1EC);
-  --t-muted:light-dark(#6E6B65,#8E8B84);
-  --t-line:light-dark(#D9D5CC,#2B2A28);
+  --t-muted:light-dark(#6B6B68,#8E8B84);
+  --t-line:light-dark(#E3E3E0,#2B2A28);
   --t-accent:light-dark(#F2602F,#FF7A4D);
   --t-accent-soft:light-dark(#FCE7DE,#2C1810);
   --t-accent-ink:light-dark(#B23C12,#FF9A75);
@@ -23,7 +24,7 @@
   --t-display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
   --t-r:10px;--t-h:40px;--t-h-sm:32px;
   --t-ring:0 0 0 2px var(--t-panel),0 0 0 4px var(--t-accent);
-  font-family:var(--t-font);color:var(--t-ink);-webkit-font-smoothing:antialiased
+  background:var(--t-bg);font-family:var(--t-font);color:var(--t-ink);-webkit-font-smoothing:antialiased
 }
 /* Form elements take the tool's type and colour. :where() keeps this at zero weight so the
    control classes below always win over it. */

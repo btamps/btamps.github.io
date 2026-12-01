@@ -232,3 +232,4 @@ textarea.ct-input{resize:vertical;min-height:160px}
 .tool-intro h1 em{font-style:normal;color:var(--accent)}
 .tool-intro p{margin:0;max-width:62ch;color:var(--muted)}
 .tool-full{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(64px,8vw,120px)}
+.tool-top+.tool-full{margin-top:clamp(16px,2vw,24px)}
