@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kitebase Social Studio</title>
+<title>Social Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -11,26 +11,27 @@
 /* VOICE: a confident in-house tool, friendly but exact — what a marketer opens on a deadline
    IDEA: a print shop's proofing table — the proof is big, the press settings sit beside it
    PICTURE: the live social graphic itself, rendered at real export size
-   COLOUR and TYPE: the fictional Kitebase brand — cobalt, coral kite, navy ink; Plus Jakarta Sans
-   LAYOUT: proof left, settings right; stacks proof-first on narrow screens; rules band below */
+   COLOUR and TYPE: neutral workbench so any brand's graphic leads; Plus Jakarta Sans for the UI
+   LAYOUT: proof left, tabbed settings right; stacks proof-first on narrow screens; rules band below */
 :root{color-scheme:light dark;
-  --bg:light-dark(#eef0f7,#0a0c1a);--panel:light-dark(#fff,#141831);--ink:light-dark(#0e1230,#eef0ff);
-  --soft:light-dark(#555b7a,#a9b0d4);--line:light-dark(#dfe3f0,#262c52);--chip:light-dark(#f3f5fc,#1c2142);
-  --cobalt:#2f4bff;--coral:#ff6b4a;--navy:#0e1230;--ok:light-dark(#127a4a,#5fd39b);--warn:light-dark(#b4441f,#ff9b80)}
+  --bg:light-dark(#eef0f5,#0b0c12);--panel:light-dark(#fff,#15171f);--ink:light-dark(#11131a,#eef0f6);
+  --soft:light-dark(#5a5f70,#a4a9b8);--line:light-dark(#e1e4ec,#272a36);--chip:light-dark(#f4f5f9,#1d2029);
+  --act:#2f4bff;--ok:light-dark(#127a4a,#5fd39b);--warn:light-dark(#b4441f,#ff9b80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
 .band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{padding-bottom:12px}
-.lock{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.lock svg{width:34px;height:40px;flex:none}
-.lock b{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.lock span{font-size:14px;color:var(--soft);font-weight:700;border-left:1px solid var(--line);padding-left:12px}
+.lock{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.lock svg{width:28px;height:28px;flex:none}
 h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance;font-weight:800;max-width:18ch}
-.lede{color:var(--soft);max-width:62ch;margin:0}
+.lede{color:var(--soft);max-width:64ch;margin:0}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
-.studio{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.note a{color:inherit}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:20px;align-items:start}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.4vw,28px);position:sticky;top:16px}
 .proof{display:grid;place-items:center;background:repeating-conic-gradient(var(--chip) 0 25%,transparent 0 50%) 0 0/22px 22px;border-radius:12px;padding:clamp(12px,2vw,24px);min-height:300px}
 .frame{position:relative;line-height:0;max-width:100%}
@@ -40,67 +41,93 @@ h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.03em;margi
 .legend b{font-weight:700;color:var(--ink)}
 .legend .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .legend .red{background:rgba(255,59,48,.45);outline:2px dashed #ff3b30}.legend .dim{background:rgba(10,12,26,.55)}
-.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px}
-.tog input{width:20px;height:20px;accent-color:var(--cobalt)}
 .stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
 .dims{font-size:14px;color:var(--soft);font-weight:700}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:20px}
-.grp h2{font-size:13px;font-weight:800;margin:0 0 8px;color:var(--soft)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:18px}
+.lbl,.grp h2{display:block;font-size:13px;font-weight:800;margin:0 0 8px;color:var(--soft)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sel{flex:1;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-size:16px;font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:var(--chip)}
+.tabs button{min-height:40px;border:0;border-radius:9px;background:none;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.tabp{display:grid;gap:18px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chip{font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
 .chip small{display:block;font-size:12px;font-weight:500;color:var(--soft);line-height:1}
 .chip.sz{padding:6px 12px;text-align:left}
+.chip.pos{width:44px;padding:0;font-size:18px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .chip[aria-pressed=true] small{color:inherit;opacity:.75}
 .sw{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);cursor:pointer;position:relative;padding:0}
 .sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
-.sw i{position:absolute;right:5px;bottom:5px;width:13px;height:13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.sw i{position:absolute;right:5px;bottom:5px;width:13px;height:13px;border-radius:50%}
+.sw b{position:absolute;left:6px;top:6px;width:16px;height:4px;border-radius:2px}
 .field{display:grid;gap:4px}
 .field label{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
 .field label em{font-style:normal;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
 .field label em.hot{color:var(--warn)}
-input[type=text],textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);resize:vertical}
+input[type=text],textarea{font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);resize:vertical;font-family:inherit}
 textarea{min-height:84px}
-:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .up{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .up label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px dashed var(--soft);font-size:14px;font-weight:700;cursor:pointer}
 .up input{position:absolute;opacity:0;width:1px;height:1px}
-.linkbtn{font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+.rng{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:10px;font-size:14px;font-weight:700;min-height:44px}
+.rng input{accent-color:var(--act);width:100%}
+.linkbtn{font-size:14px;font-weight:700;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0;justify-self:start}
+.linkbtn.danger{color:var(--warn)}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .checks li{display:flex;gap:8px;align-items:flex-start}
 .checks li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 100 20 10 10 0 000-20zm-1.5 14.2L4.3 10l1.4-1.4 2.8 2.8 5.8-5.8 1.4 1.4z'/%3E%3C/svg%3E") center/contain}
 .checks li.bad::before{background:var(--warn);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 100 20 10 10 0 000-20zm1 15H9v-2h2zm0-4H9V5h2z'/%3E%3C/svg%3E") center/contain}
-.go{font:inherit;font-size:16px;font-weight:800;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--cobalt);color:#fff;cursor:pointer}
+.go{font-size:16px;font-weight:800;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--act);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .go:hover{background:#1f38e0}
+.ghost{font-weight:700;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.ghost.sm{min-height:44px;padding:0 12px;font-size:14px;border-radius:12px}
+.saved{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.saved li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--chip)}
+.saved li div{flex:1}
+.saved b{display:block;font-size:15px}
+.saved small{color:var(--soft);font-size:13px}
+.hint{font-size:13px;color:var(--soft);margin:0}
 .rules h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
-.rules>p{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.rules>.wrap>p{color:var(--soft);margin:0 0 22px;max-width:62ch}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 .rule{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
 .rule h3{margin:0 0 4px;font-size:17px;font-weight:800}
 .rule p{margin:0;color:var(--soft);font-size:15px}
 footer{font-size:13px;color:var(--soft)}
-dialog{border:0;border-radius:20px;padding:20px;max-width:min(92vw,640px);background:var(--panel);color:var(--ink)}
+dialog{border:0;border-radius:20px;padding:22px;max-width:min(94vw,860px);width:100%;background:var(--panel);color:var(--ink)}
 dialog::backdrop{background:rgba(10,12,26,.6)}
-dialog img{display:block;max-width:100%;max-height:60vh;margin:0 auto 14px;border-radius:8px}
-dialog p{font-size:14px;color:var(--soft);margin:0 0 14px}
-.drow{display:flex;gap:10px;flex-wrap:wrap}
-.drow a{display:inline-flex;align-items:center;text-decoration:none}
-.ghost{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
-@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.stage{position:static}canvas{max-height:60vh}}
-@media(prefers-reduced-motion:no-preference){canvas{transition:opacity .2s}}
+#dlg{max-width:min(92vw,640px)}
+#dlg img{display:block;max-width:100%;max-height:60vh;margin:0 auto 14px;border-radius:8px}
+#dlg p{font-size:14px;color:var(--soft);margin:0 0 14px}
+dialog h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+dialog h3{margin:0 0 8px;font-size:15px}
+.drow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+.bgrid section{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}
+.crow{display:grid;grid-template-columns:6.5em 44px 1fr;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.crow input[type=color]{width:44px;height:40px;padding:0;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer}
+.crow input[type=text]{padding:8px 10px;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.crow.sel-role{outline:2px solid var(--act);outline-offset:3px;border-radius:8px}
+.pal{display:flex;flex-wrap:wrap;gap:6px}
+.pal button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.lprev{display:flex;align-items:center;gap:10px}
+.lprev span{display:grid;place-items:center;width:120px;height:56px;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.lprev img{max-width:100%;max-height:100%}
+.lprev .on-dark{background:#11131a}.lprev .on-light{background:#f4f5f9}
+.warn{color:var(--warn);font-size:14px;margin:0 0 10px;min-height:1em}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.stage{position:static}#cv{max-height:60vh}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.bgrid,.rgrid{grid-template-columns:minmax(0,1fr)}dialog{padding:16px}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="lock">
-    <svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1 33 15 17 39 1 15Z" fill="#2f4bff"/><path d="M17 1v38M1 15h32" stroke="#fff" stroke-width="1.6"/><path d="M17 1 33 15H17Z" fill="#ff6b4a"/></svg>
-    <b>kitebase</b><span>Social Studio</span>
-  </div>
+  <div class="lock"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="16" height="20" rx="4" fill="#2f4bff"/><rect x="11" y="7" width="16" height="20" rx="4" fill="#ff6b4a"/></svg>Social Studio</div>
   <h1>On-brand social graphics in under a minute</h1>
-  <p class="lede">Pick a template, write your words and download a PNG. Layout, colour, type and logo placement follow the Kitebase brand rules automatically, so anyone on the team can ship without waiting on design.</p>
-  <p class="note">Kitebase is a fictional brand. Concept tool designed and built by <a href="/" style="color:inherit">Billy Tamplin</a>.</p>
+  <p class="lede">Pick a template, write your words and download a PNG. Bring any brand: import its logo, colours and fonts, and every layout, theme and background follows its rules, so anyone on the team can ship without waiting on design.</p>
+  <p class="note">The sample brand, Kitebase, is fictional. Concept tool designed and built by <a href="/">Billy Tamplin</a>.</p>
 </div></header>
 
 <main class="band" style="padding-top:12px"><div class="wrap studio">
@@ -114,31 +141,66 @@ dialog p{font-size:14px;color:var(--soft);margin:0 0 14px}
   </section>
 
   <aside class="panel" aria-label="Settings">
-    <div class="grp"><h2>Template</h2><div class="chips" id="tpls"></div></div>
-    <div class="grp"><h2>Size</h2><div class="chips" id="sizes"></div></div>
-    <div class="grp" id="platGrp"><h2>Platform</h2><div class="chips" id="plats"></div>
-      <label class="tog"><input type="checkbox" id="ovl"> Show app UI overlay</label>
+    <div><label class="lbl" for="brandSel">Brand</label>
+      <div class="row"><select id="brandSel" class="sel"></select><button class="ghost sm" id="brandEdit" type="button">Edit</button><button class="ghost sm" id="brandNew" type="button">New</button></div>
     </div>
-    <div class="grp"><h2>Colour theme</h2><div class="chips" id="themes"></div></div>
-    <div class="grp"><h2>Your words</h2><div style="display:grid;gap:12px" id="fields"></div></div>
-    <div class="grp" id="photoGrp"><h2>Photo</h2>
-      <div class="up"><label for="photo">Upload headshot</label><input id="photo" type="file" accept="image/*"><button class="linkbtn" id="clearPhoto" type="button" hidden>Remove</button></div>
+    <div class="tabs" role="tablist" aria-label="Settings sections">
+      <button role="tab" type="button" data-tab="content" id="t-content" aria-controls="p-content">Content</button>
+      <button role="tab" type="button" data-tab="layout" id="t-layout" aria-controls="p-layout">Layout</button>
+      <button role="tab" type="button" data-tab="style" id="t-style" aria-controls="p-style">Style</button>
+      <button role="tab" type="button" data-tab="saved" id="t-saved" aria-controls="p-saved">Saved</button>
     </div>
+
+    <div class="tabp" role="tabpanel" id="p-content" aria-labelledby="t-content">
+      <div class="grp"><h2>Template</h2><div class="chips" id="tpls"></div></div>
+      <div class="grp"><h2>Your words</h2><div style="display:grid;gap:12px" id="fields"></div></div>
+      <div class="grp" id="photoGrp"><h2>Photo</h2>
+        <div class="up"><label for="photo">Upload headshot</label><input id="photo" type="file" accept="image/*"><button class="linkbtn" id="clearPhoto" type="button" hidden>Remove</button></div>
+      </div>
+      <button class="linkbtn" id="reset" type="button">Reset to sample text</button>
+    </div>
+
+    <div class="tabp" role="tabpanel" id="p-layout" aria-labelledby="t-layout">
+      <div class="grp"><h2>Size</h2><div class="chips" id="sizes"></div></div>
+      <div class="grp" id="platGrp"><h2>Platform</h2><div class="chips" id="plats"></div>
+        <label class="rng" style="grid-template-columns:auto 1fr;margin-top:4px"><input type="checkbox" id="ovl" style="width:20px;height:20px"> Show app UI overlay</label>
+      </div>
+    </div>
+
+    <div class="tabp" role="tabpanel" id="p-style" aria-labelledby="t-style">
+      <div class="grp"><h2>Colour theme</h2><div class="chips" id="themes"></div></div>
+      <div class="grp"><h2>Background element</h2><div class="chips" id="bgKinds"></div></div>
+      <div class="grp" id="bgPhotoGrp"><div class="up"><label for="bgPhotoIn">Upload background photo</label><input id="bgPhotoIn" type="file" accept="image/*"></div></div>
+      <div class="grp" id="bgPosGrp"><h2>Position</h2><div class="chips" id="bgPos"></div></div>
+      <div class="grp" id="bgSliders">
+        <label class="rng" id="bgScaleRow">Size <input type="range" id="bgScale" min="0.5" max="1.6" step="0.05"></label>
+        <label class="rng"><span id="bgIntLbl">Strength</span> <input type="range" id="bgInt" min="0.2" max="1" step="0.05"></label>
+      </div>
+      <button class="linkbtn" id="bgReset" type="button">Reset background for this template</button>
+    </div>
+
+    <div class="tabp" role="tabpanel" id="p-saved" aria-labelledby="t-saved">
+      <div class="field"><label for="saveName">Save this design</label>
+        <div class="row"><input type="text" id="saveName" placeholder="Jan webinar, story" maxlength="40" style="flex:1"><button class="ghost sm" id="saveBtn" type="button">Save</button></div>
+        <p class="hint">Keeps the brand, template, size, theme, background and words, so the team can reuse it.</p>
+      </div>
+      <ul class="saved" id="savedList"></ul>
+    </div>
+
     <div class="grp"><h2>Brand check</h2><ul class="checks" id="checks"></ul></div>
-    <button class="linkbtn" id="reset" type="button" style="justify-self:start">Reset to sample text</button>
   </aside>
 </div></main>
 
 <section class="band rules"><div class="wrap">
   <h2>The brand rules, built in</h2>
-  <p>Every decision a designer would normally police by hand is encoded in the tool. People get creative control over their message, but not over the parts that make it Kitebase.</p>
+  <p>Every decision a designer would normally police by hand is encoded in the tool. People get creative control over their message, but not over the parts that make it the brand.</p>
   <div class="rgrid">
-    <div class="rule"><h3>Type that fits itself</h3><p>Headlines scale between brand-approved sizes to fill the space, and every field has a character limit. If a line still can't fit, the brand check flags it.</p></div>
-    <div class="rule"><h3>Only approved colour pairs</h3><p>Four themes, each tested for contrast. There's no colour picker, so off-brand or unreadable combinations can't happen.</p></div>
-    <div class="rule"><h3>Locked logo and margins</h3><p>The logo position and clear space scale with every size. Safe margins keep text away from platform crop zones.</p></div>
-    <div class="rule"><h3>Platform-safe layouts</h3><p>Choose Instagram or TikTok and the layout moves clear of each app’s buttons, captions and profile-grid crop. Turn on the UI overlay to see exactly where they sit.</p></div>
-    <div class="rule"><h3>Photos handled for you</h3><p>Headshots are cropped to a circle, centred and framed in brand colour. Without a photo, an initials badge stands in.</p></div>
-    <div class="rule"><h3>One system, four canvases</h3><p>The same content reflows for a square post, a 4:5 Instagram portrait, a vertical story or reel, and a LinkedIn landscape, with no rework.</p></div>
+    <div class="rule"><h3>Bring any brand</h3><p>Import a logo, colours and fonts by hand, from a brand file, or by pulling the palette from a logo or a screenshot of the guidelines.</p></div>
+    <div class="rule"><h3>Colour pairs checked for you</h3><p>Themes are built from the brand’s own colours, and every text colour is chosen and contrast-checked against its background automatically.</p></div>
+    <div class="rule"><h3>Type that fits itself</h3><p>Headlines scale between set sizes to fill the space, and every field has a character limit. If a line still can’t fit, the brand check flags it.</p></div>
+    <div class="rule"><h3>Swappable backgrounds</h3><p>Swap the background element per template: brand mark, circles, dot field, waves, glow or a photo, then nudge its position, size and strength.</p></div>
+    <div class="rule"><h3>Platform-safe layouts</h3><p>Choose Instagram or TikTok and the layout moves clear of each app’s buttons, captions and profile-grid crop. The UI overlay shows where they sit.</p></div>
+    <div class="rule"><h3>One system, four canvases</h3><p>The same content reflows for a square post, a 4:5 portrait, a vertical story or reel and a LinkedIn landscape, with no rework.</p></div>
   </div>
 </div></section>
 
@@ -146,28 +208,53 @@ dialog p{font-size:14px;color:var(--soft);margin:0 0 14px}
 
 <dialog id="dlg">
   <img id="dimg" alt="Exported graphic">
-  <p>If your download doesn't start, right-click the image (or long-press on mobile) and save it.</p>
-  <div class="drow"><a class="go" id="dlink" download="kitebase.png">Download PNG</a><button class="ghost" id="dclose" type="button">Close</button></div>
+  <p>If your download doesn’t start, right-click the image (or long-press on mobile) and save it.</p>
+  <div class="drow"><a class="go" id="dlink" download="graphic.png">Download PNG</a><button class="ghost" id="dclose" type="button">Close</button></div>
+</dialog>
+
+<dialog id="bd" aria-labelledby="bdTitle">
+  <h2 id="bdTitle">New brand</h2>
+  <p class="hint">Changes apply to the preview as you go. Saved brands stay in this browser.</p>
+  <div class="bgrid">
+    <section><h3>Import</h3>
+      <p class="hint">Start from a brand file, or pull colours from a logo or a screenshot of the brand guidelines.</p>
+      <div class="up"><label for="bJson">Import brand file (.json)</label><input id="bJson" type="file" accept=".json,application/json"></div>
+      <div class="up"><label for="bImg">Pull colours from an image</label><input id="bImg" type="file" accept="image/*"></div>
+      <div class="pal" id="bPal"></div>
+      <p class="hint" id="bPalHint" hidden>Colours were assigned automatically. Select a colour role, then click a swatch to change it.</p>
+    </section>
+    <section><h3>Name and logo</h3>
+      <div class="field"><label for="bName">Brand name</label><input type="text" id="bName" maxlength="40"></div>
+      <div class="lprev"><span class="on-light" id="bLogoPrev"></span><div class="up"><label for="bLogo">Logo for light backgrounds</label><input id="bLogo" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg"></div></div>
+      <div class="lprev"><span class="on-dark" id="bLogoDPrev"></span><div class="up"><label for="bLogoD">Logo for dark backgrounds</label><input id="bLogoD" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg"></div></div>
+      <p class="hint">SVG or transparent PNG works best. Without a logo, the brand name is set in the heading font.</p>
+    </section>
+    <section><h3>Colours</h3><div id="bColors" style="display:grid;gap:8px"></div></section>
+    <section><h3>Fonts</h3>
+      <div class="field"><label for="bFontH">Heading font</label><input type="text" id="bFontH" list="gfonts" placeholder="Any Google Font, e.g. Manrope"></div>
+      <div class="up"><label for="bFontHFile">Or upload a font file</label><input id="bFontHFile" type="file" accept=".woff2,.woff,.ttf,.otf"></div>
+      <div class="field"><label for="bFontB">Body font</label><input type="text" id="bFontB" list="gfonts" placeholder="Any Google Font, e.g. Inter"></div>
+      <div class="up"><label for="bFontBFile">Or upload a font file</label><input id="bFontBFile" type="file" accept=".woff2,.woff,.ttf,.otf"></div>
+      <datalist id="gfonts"></datalist>
+    </section>
+  </div>
+  <p class="warn" id="bWarn"></p>
+  <div class="drow"><button type="button" class="go" id="bSave">Save brand</button><button type="button" class="ghost" id="bExport">Download brand file</button><button type="button" class="ghost" id="bCancel">Cancel</button><span style="flex:1"></span><button type="button" class="linkbtn danger" id="bDel">Delete brand</button></div>
 </dialog>
 
 <script>
 {
-const FONT='"Plus Jakarta Sans", system-ui, sans-serif';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SIZES={square:[1080,1080,'Square','1080 × 1080'],portrait:[1080,1350,'Portrait','1080 × 1350'],story:[1080,1920,'Story / Reel','1080 × 1920'],land:[1200,627,'LinkedIn','1200 × 627']};
 /* Safe zones on a 1080-wide canvas: [top, bottom, left, right] in px. Approximate, from each app's current layout. */
-const PLATFORMS={
-  igfeed:{name:'Instagram feed',grid:true},
-  igstory:{name:'Instagram Story',safe:[250,340,60,60]},
-  reels:{name:'Instagram Reels',safe:[220,450,60,180]},
-  tiktok:{name:'TikTok',safe:[160,480,60,180]},
-  none:{name:'No platform'}
-};
+const PLATFORMS={igfeed:{name:'Instagram feed',grid:true},igstory:{name:'Instagram Story',safe:[250,340,60,60]},reels:{name:'Instagram Reels',safe:[220,450,60,180]},tiktok:{name:'TikTok',safe:[160,480,60,180]},none:{name:'No platform'}};
 const PLAT_FOR={square:['igfeed','none'],portrait:['igfeed','none'],story:['igstory','reels','tiktok','none'],land:['none']};
-const THEMES={
-  cobalt:{name:'Cobalt',bg:'#2F4BFF',ink:'#FFFFFF',soft:'rgba(255,255,255,.84)',shape:'#4360FF',kite:'#FF6B4A',pill:'#FF6B4A',pillInk:'#0E1230',cta:'#FFFFFF',ctaInk:'#2F4BFF',meta:'#FFFFFF',ph:'#5770FF',phInk:'#FFFFFF'},
-  paper:{name:'Paper',bg:'#F4F6FF',ink:'#0E1230',soft:'#454B6B',shape:'#E2E8FF',kite:'#FF6B4A',pill:'#2F4BFF',pillInk:'#FFFFFF',cta:'#0E1230',ctaInk:'#FFFFFF',meta:'#2F4BFF',ph:'#C9D3FF',phInk:'#0E1230'},
-  night:{name:'Night',bg:'#0E1230',ink:'#FFFFFF',soft:'#B5BCDD',shape:'#181F55',kite:'#FF6B4A',pill:'#FF6B4A',pillInk:'#0E1230',cta:'#FFFFFF',ctaInk:'#0E1230',meta:'#9DB0FF',ph:'#2A3277',phInk:'#FFFFFF'},
-  coral:{name:'Coral',bg:'#FF6B4A',ink:'#0E1230',soft:'rgba(14,18,48,.8)',shape:'#FF8264',kite:'#2F4BFF',pill:'#0E1230',pillInk:'#FFFFFF',cta:'#0E1230',ctaInk:'#FFFFFF',meta:'#0E1230',ph:'#FF9A82',phInk:'#0E1230'}
+const KB_THEMES={
+  cobalt:{name:'Cobalt',bg:'#2F4BFF',ink:'#FFFFFF',soft:'rgba(255,255,255,.84)',kite:'#FF6B4A',pill:'#FF6B4A',pillInk:'#0E1230',cta:'#FFFFFF',ctaInk:'#2F4BFF',meta:'#FFFFFF',ph:'#5770FF',phInk:'#FFFFFF'},
+  paper:{name:'Paper',bg:'#F4F6FF',ink:'#0E1230',soft:'#454B6B',kite:'#FF6B4A',pill:'#2F4BFF',pillInk:'#FFFFFF',cta:'#0E1230',ctaInk:'#FFFFFF',meta:'#2F4BFF',ph:'#C9D3FF',phInk:'#0E1230'},
+  night:{name:'Night',bg:'#0E1230',ink:'#FFFFFF',soft:'#B5BCDD',kite:'#FF6B4A',pill:'#FF6B4A',pillInk:'#0E1230',cta:'#FFFFFF',ctaInk:'#0E1230',meta:'#9DB0FF',ph:'#2A3277',phInk:'#FFFFFF'},
+  coral:{name:'Coral',bg:'#FF6B4A',ink:'#0E1230',soft:'rgba(14,18,48,.8)',kite:'#2F4BFF',pill:'#0E1230',pillInk:'#FFFFFF',cta:'#0E1230',ctaInk:'#FFFFFF',meta:'#0E1230',ph:'#FF9A82',phInk:'#0E1230'}
 };
 const TPL={
   webinar:{name:'Webinar',person:true,blocks:['pill:eyebrow','head:head','meta:when','|','person'],fields:[
@@ -181,55 +268,133 @@ const TPL={
   stat:{name:'Big number',blocks:['pill:eyebrow','big:big','sub:sub','|','small:small'],fields:[
     ['eyebrow','Label',22,'By the numbers'],['big','Number',7,'4.2M'],['sub','What it means',90,'questions answered from team docs on Kitebase last month',1],['small','Source line',48,'Source: Kitebase usage data, Dec 2026']]}
 };
+const BG_KINDS=[['mark','Brand mark'],['circles','Circles'],['dots','Dot field'],['waves','Waves'],['glow','Glow'],['image','Photo'],['none','None']];
+const POS=[['tl','↖','Top left'],['tr','↗','Top right'],['c','●','Centre'],['bl','↙','Bottom left'],['br','↘','Bottom right']];
+const ROLES=[['primary','Primary'],['secondary','Secondary'],['accent','Accent'],['dark','Dark'],['light','Light']];
+const GFONTS=['Inter','Manrope','DM Sans','Plus Jakarta Sans','Poppins','Montserrat','Space Grotesk','Work Sans','Outfit','Sora','Figtree','Rubik','Archivo','Lato','Roboto','Open Sans','Nunito','Raleway','Barlow','IBM Plex Sans','Source Sans 3','Playfair Display','Fraunces','Lora','Merriweather','DM Serif Display'];
+$('gfonts').innerHTML=GFONTS.map(f=>`<option value="${f}">`).join('');
+const KITEBASE={id:'kitebase',builtin:true,name:'Kitebase',fonts:{heading:'Plus Jakarta Sans',body:'Plus Jakarta Sans'},colors:{primary:'#2F4BFF',secondary:'#9DB0FF',accent:'#FF6B4A',dark:'#0E1230',light:'#F4F6FF'}};
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let brands={kitebase:KITEBASE};for(const b of store.get('ssBrands',[]))if(b&&b.id&&b.id!=='kitebase')brands[b.id]=b;
+let saved=store.get('ssSaved',[]);if(!Array.isArray(saved))saved=[];
 const sample=k=>Object.fromEntries(TPL[k].fields.map(f=>[f[0],f[3]]));
-let state={tpl:'webinar',size:'square',theme:'cobalt',platform:'igfeed',overlay:true,vals:Object.fromEntries(Object.keys(TPL).map(k=>[k,sample(k)]))};
-try{const s=JSON.parse(localStorage.getItem('kbStudio')||'null');if(s&&TPL[s.tpl]&&SIZES[s.size]&&THEMES[s.theme]){state.tpl=s.tpl;state.size=s.size;state.theme=s.theme;if(PLATFORMS[s.platform])state.platform=s.platform;if(typeof s.overlay==='boolean')state.overlay=s.overlay;for(const k in TPL)Object.assign(state.vals[k],s.vals?.[k]||{})}}catch(e){}
+const defBg=()=>({kind:'mark',pos:'tr',scale:1,int:.6});
+let state={brand:'kitebase',tpl:'webinar',size:'square',theme:'cobalt',platform:'igfeed',overlay:true,tab:'content',vals:Object.fromEntries(Object.keys(TPL).map(k=>[k,sample(k)])),bg:{}};
+{const s=store.get('ssStudio',null);if(s&&TPL[s.tpl]&&SIZES[s.size]){for(const k of['tpl','size','theme','platform','tab'])if(typeof s[k]==='string')state[k]=s[k];if(brands[s.brand])state.brand=s.brand;if(typeof s.overlay==='boolean')state.overlay=s.overlay;for(const k in TPL)Object.assign(state.vals[k],s.vals?.[k]||{});if(s.bg&&typeof s.bg==='object')state.bg=s.bg}}
+const save=()=>store.set('ssStudio',state);
+const B=()=>brands[state.brand]||KITEBASE;
+const bgOf=()=>state.bg[state.tpl]||(state.bg[state.tpl]=defBg());
 const fixPlat=()=>{if(!PLAT_FOR[state.size].includes(state.platform))state.platform=PLAT_FOR[state.size][0]};fixPlat();
-const save=()=>{try{localStorage.setItem('kbStudio',JSON.stringify(state))}catch(e){}};
-let photo=null,over=false;
-const $=id=>document.getElementById(id);
+let photo=null,photoURL='',bgPhoto=null,bgPhotoURL='',over=false;
 const cv=$('cv'),ctx=cv.getContext('2d'),ov=$('ov'),octx=ov.getContext('2d');
 
-function setF(w,s){ctx.font=`${w} ${s}px ${FONT}`;if('letterSpacing' in ctx)ctx.letterSpacing=w>=700?`${(-0.025*s).toFixed(2)}px`:'0px'}
+/* ---------- colour helpers ---------- */
+const isHex=h=>typeof h==='string'&&/^#[0-9a-f]{6}$/i.test(h);
+const h2r=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+const r2h=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('').toUpperCase();
+const mix=(a,b,t)=>{const A=h2r(a),C=h2r(b);return r2h(A.map((v,i)=>v+(C[i]-v)*t))};
+const rgba=(h,a)=>{const[r,g,b]=h2r(h);return`rgba(${r},${g},${b},${a})`};
+function lum(h){return h2r(h).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
+function contrast(a,b){const A=lum(a),C=lum(b);return(Math.max(A,C)+.05)/(Math.min(A,C)+.05)}
+const best=(bg,c)=>c.reduce((a,x)=>contrast(x,bg)>contrast(a,bg)?x:a);
+function themesFor(b){if(b.builtin)return KB_THEMES;const c=b.colors,out={};
+  const make=(name,bg)=>{const ink=[c.light,c.dark].find(x=>contrast(x,bg)>=4.5&&contrast(x,bg)>=contrast(c.light===x?c.dark:c.light,bg))||best(bg,[c.light,c.dark,'#FFFFFF','#111111']);
+    const acc=[c.accent,c.secondary,c.primary].find(x=>x.toUpperCase()!==bg.toUpperCase()&&contrast(x,bg)>=1.8)||ink;
+    return{name,bg,ink,soft:rgba(ink,.82),kite:acc,pill:acc,pillInk:best(acc,[c.dark,c.light,'#FFFFFF','#111111']),cta:ink,ctaInk:bg,meta:contrast(acc,bg)>=4.5?acc:ink,ph:mix(bg,ink,.2),phInk:ink}};
+  out.primary=make('Primary',c.primary);out.dark=make('Dark',c.dark);out.light=make('Light',c.light);
+  if(contrast(c.accent,best(c.accent,[c.dark,c.light,'#FFFFFF','#111111']))>=4.5)out.accent=make('Accent',c.accent);
+  return out}
+const TH=()=>themesFor(B());
+const fixTheme=()=>{const t=TH();if(!t[state.theme])state.theme=Object.keys(t)[0]};fixTheme();
+
+/* ---------- fonts and logos ---------- */
+let FH='"Plus Jakarta Sans", system-ui, sans-serif',FB=FH;
+const loadedFonts=new Set(['Plus Jakarta Sans']);
+const safeFont=n=>typeof n==='string'&&/^[A-Za-z0-9 ]{1,40}$/.test(n.trim());
+function fontsReady(n){Promise.all(['400','700','800'].map(w=>document.fonts.load(`${w} 40px "${n}"`))).then(draw,draw)}
+function ensureFont(n){if(!safeFont(n)||loadedFonts.has(n))return;loadedFonts.add(n);const fam=n.trim().replace(/ /g,'+'),add=href=>{const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l);return l};
+  const l=add(`https://fonts.googleapis.com/css2?family=${fam}:wght@400;500;700;800&display=swap`);l.onload=()=>fontsReady(n);l.onerror=()=>{const l2=add(`https://fonts.googleapis.com/css2?family=${fam}&display=swap`);l2.onload=()=>fontsReady(n)}}
+function regFontFile(fam,url){if(loadedFonts.has(fam)||typeof url!=='string'||!url.startsWith('data:'))return;loadedFonts.add(fam);try{new FontFace(fam,`url(${url})`).load().then(f=>{document.fonts.add(f);draw()}).catch(()=>{})}catch(e){}}
+const logoImgs={};
+function imgFrom(url,cb){if(typeof url!=='string'||!url.startsWith('data:image/'))return null;const i=new Image();i.onload=()=>cb&&cb();i.src=url;return i}
+function applyBrand(){const b=B(),f=b.fonts||{};
+  for(const r of['heading','body']){if(b.fontFiles?.[r])regFontFile(f[r],b.fontFiles[r]);else ensureFont(f[r])}
+  FH=`"${f.heading||'Plus Jakarta Sans'}", system-ui, sans-serif`;FB=`"${f.body||f.heading||'Plus Jakarta Sans'}", system-ui, sans-serif`;
+  if(!b.builtin&&!logoImgs[b.id])logoImgs[b.id]={light:imgFrom(b.logo,draw),dark:imgFrom(b.logoDark,draw)}}
+
+/* ---------- canvas helpers ---------- */
+function setF(w,s){ctx.font=`${w} ${s}px ${w>=700?FH:FB}`;if('letterSpacing' in ctx)ctx.letterSpacing=w>=700?`${(-0.02*s).toFixed(2)}px`:'0px'}
 function wrap(s,mw){const out=[];for(const para of String(s).split('\n')){let line='';for(const w of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+w:w;if(line&&ctx.measureText(t).width>mw){out.push(line);line=w}else line=t}if(line)out.push(line)}return out}
 function fit(s,w,mx,mn,lh,mw,mh){let sz=mx,L;for(;;){setF(w,sz);L=wrap(s,mw);const ok=L.length*sz*lh<=mh&&L.every(l=>ctx.measureText(l).width<=mw);if(ok)return{sz,L,over:false};if(sz<=mn)return{sz,L,over:true};sz=Math.max(mn,sz-mx*.04)}}
 function clip(s,mw){if(ctx.measureText(s).width<=mw)return s;while(s&&ctx.measureText(s+'…').width>mw)s=s.slice(0,-1);return s+'…'}
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
 function kite(cx,cy,w,h,fill,spar,sw){const top=cy-h*.35,bot=cy+h*.65;ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx+w/2,cy);ctx.lineTo(cx,bot);ctx.lineTo(cx-w/2,cy);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=spar;ctx.lineWidth=sw;ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx,bot);ctx.moveTo(cx-w/2,cy);ctx.lineTo(cx+w/2,cy);ctx.stroke();return bot}
-function logo(x,y,u,t){const w=4.4*u,h=5.4*u,cx=x+w/2,cy=y+h*.35;kite(cx,cy,w,h,t.kite,t.bg,.35*u);ctx.fillStyle=t.ink;setF(800,3.7*u);ctx.textBaseline='middle';ctx.fillText('kitebase',x+w+1.6*u,y+h*.42)}
+function cover(img,x,y,w,h){const s=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*s,ih=img.naturalHeight*s;ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}
+function tinted(img,w,h,col){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return c}
+const okImg=i=>i&&i.complete&&i.naturalWidth>0;
+function logoPick(t){const L=logoImgs[B().id]||{},dark=lum(t.bg)<.35;return dark?(okImg(L.dark)?L.dark:okImg(L.light)?L.light:null):(okImg(L.light)?L.light:okImg(L.dark)?L.dark:null)}
+function logo(x,y,u,t){const b=B();
+  if(b.builtin){const w=4.4*u,h=5.4*u;kite(x+w/2,y+h*.35,w,h,t.kite,t.bg,.35*u);ctx.fillStyle=t.ink;setF(800,3.7*u);ctx.textBaseline='middle';ctx.fillText('kitebase',x+w+1.6*u,y+h*.42);return}
+  const img=logoPick(t),h=5.4*u;
+  if(img){let w=img.naturalWidth*h/img.naturalHeight,hh=h;if(w>32*u){w=32*u;hh=img.naturalHeight*w/img.naturalWidth}ctx.drawImage(img,x,y+(h-hh)/2,w,hh)}
+  else{ctx.fillStyle=t.ink;setF(800,4*u);ctx.textBaseline='middle';ctx.fillText(b.name,x,y+h/2)}}
+
+/* ---------- background elements ---------- */
 function decor(W,H,u,t,land){
-  const story=H>W*1.3;
-  const kw=land?W*.3:W*(story?.5:.42),cx=land?W*.82:W*.8,cy=land?H*.42:H*(story?.24:.3);
-  const bot=kite(cx,cy,kw,kw*1.33,t.shape,t.bg,.5*u);
-  const ex=W+2*u,ey=land?H+2*u:bot+(H-bot)*.32;
-  const P=[[cx,bot],[cx-kw*.15,bot+(ey-bot)*.5],[ex-kw*.35,ey-(ey-bot)*.2],[ex,ey]];
-  ctx.strokeStyle=t.shape;ctx.lineWidth=.6*u;ctx.beginPath();ctx.moveTo(...P[0]);ctx.bezierCurveTo(...P[1],...P[2],...P[3]);ctx.stroke();
-  const bz=(a,k)=>(1-k)**3*P[0][a]+3*(1-k)**2*k*P[1][a]+3*(1-k)*k*k*P[2][a]+k**3*P[3][a];
-  ctx.fillStyle=t.kite;for(const k of[.22,.45,.68]){const x=bz(0,k),y=bz(1,k),b=1.8*u;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-b,y-b*.7);ctx.lineTo(x-b,y+b*.7);ctx.closePath();ctx.moveTo(x,y);ctx.lineTo(x+b,y-b*.7);ctx.lineTo(x+b,y+b*.7);ctx.closePath();ctx.fill()}
+  const g=bgOf();if(g.kind==='none')return;
+  if(g.kind==='image'){if(!okImg(bgPhoto))return;cover(bgPhoto,0,0,W,H);ctx.fillStyle=rgba(t.bg,Math.max(.35,.92-g.int*.6));ctx.fillRect(0,0,W,H);return}
+  const story=H>W*1.3,shape=mix(t.bg,t.ink,.05+.11*g.int),strong=mix(t.bg,t.ink,.1+.2*g.int);
+  const AX={tl:[.18,.22],tr:[.8,.3],c:[.5,.5],bl:[.2,.78],br:[.8,.76]}[g.pos]||[.8,.3];
+  let ax=AX[0]*W,ay=AX[1]*H;if(land){ax=W*(g.pos==='c'?.55:g.pos.endsWith('l')?.12:.83);ay=H*(g.pos==='c'?.5:g.pos.startsWith('t')?.3:.72)}
+  if(story&&g.pos!=='c')ay=H*(g.pos.startsWith('t')?.24:.7);
+  const S=(land?H*.95:W*(story?.5:.42))*g.scale;
+  if(g.kind==='mark'){
+    if(B().builtin){const kw=S*.72,bot=kite(ax,ay,kw,kw*1.33,shape,t.bg,.5*u),right=ax>W*.4,ex=right?W+2*u:-2*u,ey=Math.min(H+2*u,bot+(H-bot)*.4);
+      const P=[[ax,bot],[ax+(right?-1:1)*kw*.15,bot+(ey-bot)*.5],[ex+(right?-1:1)*kw*.35,ey-(ey-bot)*.2],[ex,ey]];
+      ctx.strokeStyle=shape;ctx.lineWidth=.6*u;ctx.beginPath();ctx.moveTo(...P[0]);ctx.bezierCurveTo(...P[1],...P[2],...P[3]);ctx.stroke();
+      const bz=(a,k)=>(1-k)**3*P[0][a]+3*(1-k)**2*k*P[1][a]+3*(1-k)*k*k*P[2][a]+k**3*P[3][a];
+      ctx.fillStyle=t.kite;for(const k of[.22,.45,.68]){const x=bz(0,k),y=bz(1,k),b=1.8*u;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-b,y-b*.7);ctx.lineTo(x-b,y+b*.7);ctx.closePath();ctx.moveTo(x,y);ctx.lineTo(x+b,y-b*.7);ctx.lineTo(x+b,y+b*.7);ctx.closePath();ctx.fill()}
+    }else{const img=logoPick(t);
+      if(img){let w=S*1.25,h=img.naturalHeight*w/img.naturalWidth;if(h>S*1.25){h=S*1.25;w=img.naturalWidth*h/img.naturalHeight}ctx.drawImage(tinted(img,w,h,shape),ax-w/2,ay-h/2,w,h)}
+      else{ctx.fillStyle=shape;setF(800,S*1.3);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((B().name||'?').trim().charAt(0).toUpperCase(),ax,ay);ctx.textAlign='left'}}
+  }else if(g.kind==='circles'){
+    ctx.fillStyle=shape;ctx.beginPath();ctx.arc(ax,ay,S*.55,0,7);ctx.fill();
+    ctx.fillStyle=strong;ctx.beginPath();ctx.arc(ax-S*.38,ay+S*.42,S*.3,0,7);ctx.fill();
+    ctx.fillStyle=t.kite;ctx.beginPath();ctx.arc(ax+S*.46,ay-S*.38,S*.08,0,7);ctx.fill();
+  }else if(g.kind==='dots'){
+    const step=3.4*u*g.scale,R=S*1.05;ctx.fillStyle=strong;
+    for(let y=ay-R;y<=ay+R;y+=step)for(let x=ax-R;x<=ax+R;x+=step){const d=Math.hypot(x-ax,y-ay)/R;if(d<1){ctx.beginPath();ctx.arc(x,y,.62*u*g.scale*Math.sqrt(1-d)+.1*u,0,7);ctx.fill()}}
+    ctx.fillStyle=t.kite;ctx.beginPath();ctx.arc(ax,ay,1.3*u*g.scale,0,7);ctx.fill();
+  }else if(g.kind==='waves'){
+    const amp=S*.09,len=S*.9,gap=S*.13;ctx.lineCap='round';
+    for(let i=0;i<5;i++){ctx.strokeStyle=i===2?t.kite:shape;ctx.lineWidth=i===2?.7*u:2.4*u*g.scale;ctx.beginPath();const y0=ay+(i-2)*gap;for(let x=-2*u;x<=W+2*u;x+=6){const y=y0+Math.sin((x-ax)/len*Math.PI*2)*amp;x<=-2*u+1?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
+  }else if(g.kind==='glow'){
+    const g1=ctx.createRadialGradient(ax,ay,0,ax,ay,S*1.1);g1.addColorStop(0,rgba(t.kite,.55*g.int));g1.addColorStop(1,rgba(t.kite,0));ctx.fillStyle=g1;ctx.fillRect(0,0,W,H);
+    const bx=W-ax,by=H-ay,g2=ctx.createRadialGradient(bx,by,0,bx,by,S*.8);g2.addColorStop(0,rgba(t.ink,.16*g.int));g2.addColorStop(1,rgba(t.ink,0));ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+  }
 }
 function face(cx,cy,r,name,t,u){
   ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.fillStyle=t.ph;ctx.fill();ctx.clip();
-  if(photo){const s=Math.max(2*r/photo.width,2*r/photo.height),w=photo.width*s,h=photo.height*s;ctx.drawImage(photo,cx-w/2,cy-h/2,w,h)}
+  if(okImg(photo))cover(photo,cx-r,cy-r,2*r,2*r);
   else{const ini=String(name||'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');ctx.fillStyle=t.phInk;setF(800,r*.8);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ini,cx,cy+r*.04);ctx.textAlign='left'}
   ctx.restore();ctx.strokeStyle=t.kite;ctx.lineWidth=.6*u;ctx.beginPath();ctx.arc(cx,cy,r+.9*u,0,Math.PI*2);ctx.stroke();
 }
 
+/* ---------- render ---------- */
 function render(){
-  const [W,H,label,dim]=SIZES[state.size],t=THEMES[state.theme],T=TPL[state.tpl],v=state.vals[state.tpl];
-  cv.width=W;cv.height=H;const PL=PLATFORMS[state.platform];$('dims').textContent=`${label} · ${dim} px${state.platform!=='none'?' · '+PL.name:''}`;
+  const [W,H,label,dim]=SIZES[state.size],t=TH()[state.theme],T=TPL[state.tpl],v=state.vals[state.tpl],PL=PLATFORMS[state.platform];
+  cv.width=W;cv.height=H;$('dims').textContent=`${label} · ${dim} px${state.platform!=='none'?' · '+PL.name:''}`;
   const land=W>H*1.4,story=H>W*1.3,u=land?H/88:Math.min(W,H)/100,p0=7.5*u,g=3.4*u;
-  /* Platform-safe insets: keep text and logo clear of app UI and crops */
   let sT=0,sB=0,sL=0,sR=0;
-  if(PL.safe){const k=W/1080;[sT,sB,sL,sR]=PL.safe.map((v,i)=>v*k+(i<2?3*u:2*u))}
+  if(PL.safe){const k=W/1080;[sT,sB,sL,sR]=PL.safe.map((x,i)=>x*k+(i<2?3*u:2*u))}
   if(PL.grid){const side=Math.max(0,(W-H*.75)/2);if(side>0)sL=sR=side+3*u}
-  const p=Math.max(p0,sL),pT=Math.max(p0,sT),pB=Math.max(p0,sB),pR=Math.max(p0,sR);
-  const cw=land?W*.62-p:W-p-pR;
+  const p=Math.max(p0,sL),pT=Math.max(p0,sT),pB=Math.max(p0,sB),pR=Math.max(p0,sR),cw=land?W*.62-p:W-p-pR;
   ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);decor(W,H,u,t,land);logo(p,pT,u,t);
   const make=spec=>{const[type,key]=spec.split(':'),s=String(v[key]??'').trim();
     if(type==='pill'){if(!s)return null;const fs=2.7*u;setF(700,fs);const w=ctx.measureText(s).width+fs*1.9,h=fs*2.2;return{h,draw:y=>{ctx.fillStyle=t.pill;rr(p,y,w,h,h/2);ctx.fill();ctx.fillStyle=t.pillInk;setF(700,fs);ctx.textBaseline='middle';ctx.fillText(s,p+fs*.95,y+h/2+fs*.04)}}}
     if(type==='sub'){if(!s)return null;const fs=3.6*u,lh=1.35;setF(500,fs);const L=wrap(s,cw).slice(0,4);return{h:L.length*fs*lh,draw:y=>{ctx.fillStyle=t.soft;setF(500,fs);ctx.textBaseline='top';L.forEach((l,i)=>ctx.fillText(l,p,y+i*fs*lh))}}}
     if(type==='meta'||type==='small'){if(!s)return null;const fs=type==='meta'?3.4*u:2.5*u,wt=type==='meta'?700:500;return{h:fs*1.3,draw:y=>{ctx.fillStyle=type==='meta'?t.meta:t.soft;setF(wt,fs);ctx.textBaseline='top';ctx.fillText(clip(s,cw),p,y)}}}
-    if(type==='cta'){if(!s)return null;const fs=3.1*u;setF(800,fs);const label=s+'  →',w=ctx.measureText(label).width+fs*2.2,h=fs*2.6;return{h,draw:y=>{ctx.fillStyle=t.cta;rr(p,y,w,h,h/2);ctx.fill();ctx.fillStyle=t.ctaInk;setF(800,fs);ctx.textBaseline='middle';ctx.fillText(label,p+fs*1.1,y+h/2+fs*.04)}}}
+    if(type==='cta'){if(!s)return null;const fs=3.1*u;setF(800,fs);const lb=s+'  →',w=ctx.measureText(lb).width+fs*2.2,h=fs*2.6;return{h,draw:y=>{ctx.fillStyle=t.cta;rr(p,y,w,h,h/2);ctx.fill();ctx.fillStyle=t.ctaInk;setF(800,fs);ctx.textBaseline='middle';ctx.fillText(lb,p+fs*1.1,y+h/2+fs*.04)}}}
     if(type==='person'){const r=6.2*u;return{h:2*r+1.8*u,draw:y=>{const cx=p+r+.9*u,cy=y+r+.9*u;face(cx,cy,r,v.name,t,u);const x=cx+r+4*u,mw=cw-(x-p);ctx.textBaseline='alphabetic';ctx.fillStyle=t.ink;setF(800,3.4*u);ctx.fillText(clip(String(v.name||''),mw),x,cy-.4*u);ctx.fillStyle=t.soft;setF(500,2.8*u);ctx.fillText(clip(String(v.role||''),mw),x,cy+3.5*u)}}}
     const cfg={head:[800,11*(story?1.35:1),4.6,1.06],quote:[700,7*(story?1.4:1),3.6,1.22],big:[800,30,12,1]}[type];
     return{flex:true,cfg,s,type};
@@ -247,25 +412,19 @@ function render(){
   }
   let y=y0;for(const b of topB){b.draw(y);y+=b.h+g}
   y=yEnd-botH;for(const b of botB){b.draw(y);y+=b.h+g}
-  checks(t,T,v);
-  drawOverlay(W,H);legend();
+  checks(t,T,v);drawOverlay(W,H);legend();
 }
 
-/* ---------- Platform UI overlay: preview only, drawn on its own canvas, never exported ---------- */
+/* ---------- platform UI overlay: preview only, own canvas, never exported ---------- */
 function drawOverlay(W,H){
   ov.width=W;ov.height=H;const o=octx;o.clearRect(0,0,W,H);
   const PL=PLATFORMS[state.platform];if(!state.overlay||state.platform==='none')return;
-  const k=W/1080,F=(w,s)=>{o.font=`${w} ${s*k}px ${FONT}`};
+  const k=W/1080,F=(w,s)=>{o.font=`${w} ${s*k}px "Plus Jakarta Sans", system-ui, sans-serif`};
   const dash=(x,y,w,h)=>{o.save();o.setLineDash([14*k,10*k]);o.strokeStyle='#FF3B30';o.lineWidth=3*k;o.strokeRect(x,y,w,h);o.restore()};
-  if(PL.grid){
-    const side=(W-H*.75)/2;
-    if(side>0){o.fillStyle='rgba(10,12,26,.55)';o.fillRect(0,0,side,H);o.fillRect(W-side,0,side,H);dash(side,0,W-2*side,H)}
-    return;
-  }
-  const [t,b,l,r]=PL.safe.map(v=>v*k);
+  if(PL.grid){const side=(W-H*.75)/2;if(side>0){o.fillStyle='rgba(10,12,26,.55)';o.fillRect(0,0,side,H);o.fillRect(W-side,0,side,H);dash(side,0,W-2*side,H)}return}
+  const [t,b,l,r]=PL.safe.map(x=>x*k);
   o.fillStyle='rgba(255,59,48,.16)';o.fillRect(0,0,W,t);o.fillRect(0,H-b,W,b);o.fillRect(0,t,l,H-t-b);o.fillRect(W-r,t,r,H-t-b);
   dash(l,t,W-l-r,H-t-b);
-  /* mock app UI in white */
   o.save();o.fillStyle='#fff';o.strokeStyle='#fff';o.lineWidth=5*k;o.lineCap='round';o.lineJoin='round';o.shadowColor='rgba(0,0,0,.4)';o.shadowBlur=10*k;o.textBaseline='middle';
   const txt=(s,x,y,w=600,sz=28,a='left',al=1)=>{o.globalAlpha=al;F(w,sz);o.textAlign=a;o.fillText(s,x,y);o.textAlign='left';o.globalAlpha=1};
   const circ=(x,y,rr,fill)=>{o.beginPath();o.arc(x,y,rr,0,Math.PI*2);fill?o.fill():o.stroke()};
@@ -276,10 +435,11 @@ function drawOverlay(W,H){
   const share=(x,y,s)=>{o.beginPath();o.moveTo(x+s*.45,y-s*.05);o.lineTo(x,y-s*.45);o.lineTo(x,y-s*.2);o.quadraticCurveTo(x-s*.5,y-s*.15,x-s*.45,y+s*.4);o.quadraticCurveTo(x-s*.2,y+s*.1,x,y+s*.12);o.lineTo(x,y+s*.35);o.closePath();o.stroke()};
   const dots=(x,y)=>{for(const d of[-18,0,18])circ(x+d*k,y,5*k,1)};
   const pill=(x,y,w,h)=>{o.beginPath();o.roundRect?o.roundRect(x,y,w,h,h/2):o.rect(x,y,w,h);o.stroke()};
-  const col=(x,items)=>items.forEach(([fn,y,label])=>{fn(x,y);if(label)txt(label,x,y+62*k,600,24,'center')});
+  const col=(x,items)=>items.forEach(([fn,y,lb])=>{fn(x,y);if(lb)txt(lb,x,y+62*k,600,24,'center')});
+  const handle='@'+(B().name||'brand').toLowerCase().replace(/[^a-z0-9]+/g,'');
   if(state.platform==='igstory'){
     o.globalAlpha=.5;o.fillRect(24*k,24*k,W-48*k,6*k);o.globalAlpha=1;o.fillRect(24*k,24*k,(W-48*k)*.45,6*k);
-    circ(70*k,104*k,34*k,1);txt('kitebase',122*k,104*k,700,30);txt('2h',262*k,104*k,500,28,'left',.75);
+    circ(70*k,104*k,34*k,1);txt(handle.slice(1),122*k,104*k,700,30);
     o.beginPath();o.moveTo(W-80*k,84*k);o.lineTo(W-40*k,124*k);o.moveTo(W-40*k,84*k);o.lineTo(W-80*k,124*k);o.stroke();dots(W-160*k,104*k);
     o.lineWidth=3*k;pill(30*k,H-150*k,W-250*k,92*k);o.lineWidth=5*k;txt('Send message',72*k,H-104*k,500,30,'left',.85);
     heart(W-165*k,H-100*k,52*k);plane(W-70*k,H-104*k,52*k);
@@ -287,8 +447,8 @@ function drawOverlay(W,H){
     txt('Reels',44*k,110*k,800,46);o.lineWidth=4*k;pill(W-110*k,88*k,62*k,46*k);circ(W-79*k,111*k,12*k);o.lineWidth=5*k;
     col(W-78*k,[[(x,y)=>heart(x,y,58*k),H-900*k,'12.4K'],[(x,y)=>bubble(x,y,58*k),H-750*k,'318'],[(x,y)=>plane(x,y,54*k),H-600*k,'1,204'],[(x,y)=>dots(x,y),H-470*k,'']]);
     o.lineWidth=3*k;o.strokeRect(W-106*k,H-390*k,56*k,56*k);o.lineWidth=5*k;
-    circ(72*k,H-360*k,30*k,1);txt('kitebase',118*k,H-360*k,700,30);o.lineWidth=3*k;pill(262*k,H-386*k,118*k,52*k);o.lineWidth=5*k;txt('Follow',321*k,H-359*k,600,26,'center');
-    txt('Ship docs your team will actually read…',44*k,H-290*k,500,28);txt('♪  kitebase · Original audio',44*k,H-235*k,500,26,'left',.85);
+    circ(72*k,H-360*k,30*k,1);txt(handle.slice(1),118*k,H-360*k,700,30);o.lineWidth=3*k;pill(300*k,H-386*k,118*k,52*k);o.lineWidth=5*k;txt('Follow',359*k,H-359*k,600,26,'center');
+    txt('Caption text sits here and runs to two lines…',44*k,H-290*k,500,28);txt('♪  Original audio',44*k,H-235*k,500,26,'left',.85);
     o.globalAlpha=.9;for(let i=0;i<5;i++){o.lineWidth=4*k;o.strokeRect(W*(i+.5)/5-20*k,H-90*k,40*k,40*k)}o.globalAlpha=1;
   }else if(state.platform==='tiktok'){
     txt('Following',W/2-30*k,118*k,600,32,'right',.7);txt('For You',W/2+30*k,118*k,800,32);o.fillRect(W/2+62*k,146*k,56*k,5*k);
@@ -296,39 +456,49 @@ function drawOverlay(W,H){
     circ(W-78*k,H-1000*k,44*k,1);o.save();o.fillStyle='#FE2C55';circ(W-78*k,H-952*k,16*k,1);o.restore();
     col(W-78*k,[[(x,y)=>heart(x,y,62*k,1),H-840*k,'48.2K'],[(x,y)=>bubble(x,y,58*k),H-690*k,'1,024'],[(x,y)=>mark(x,y,52*k),H-540*k,'3,310'],[(x,y)=>share(x,y,56*k),H-390*k,'862']]);
     circ(W-78*k,H-250*k,36*k,1);
-    txt('@kitebase',44*k,H-420*k,700,32);txt('Ship docs your team will actually read',44*k,H-365*k,500,28);txt('#productivity #docs #saas',44*k,H-320*k,600,28);txt('♫  original sound · kitebase',44*k,H-268*k,500,26,'left',.85);
+    txt(handle,44*k,H-420*k,700,32);txt('Caption text sits here and can run long',44*k,H-365*k,500,28);txt('#hashtags #go #here',44*k,H-320*k,600,28);txt('♫  original sound',44*k,H-268*k,500,26,'left',.85);
     o.globalAlpha=.9;['Home','Friends','','Inbox','Profile'].forEach((s,i)=>{const x=W*(i+.5)/5;if(s)txt(s,x,H-60*k,600,22,'center');else{o.lineWidth=4*k;pill(x-42*k,H-92*k,84*k,54*k);txt('+',x,H-64*k,800,36,'center')}});o.globalAlpha=1;
   }
   o.restore();
 }
 function legend(){const PL=PLATFORMS[state.platform],el=$('legend');
   if(state.platform==='none'){el.textContent='';return}
-  el.innerHTML=PL.grid?`<i class="k dim"></i>Shaded sides are cropped from the profile grid, which shows the centre 3:4. The layout keeps text inside it.`
-    :`<i class="k red"></i>Red areas sit under ${esc(PL.name)}’s buttons, captions and header (approximate). The layout keeps text and logo inside the dashed safe zone.`;
-  el.insertAdjacentHTML('beforeend',state.overlay?' <b>The overlay is preview only and never exported.</b>':'')}
+  el.innerHTML=(PL.grid?`<i class="k dim"></i>Shaded sides are cropped from the profile grid, which shows the centre 3:4. The layout keeps text inside it.`
+    :`<i class="k red"></i>Red areas sit under ${esc(PL.name)}’s buttons, captions and header (approximate). Text and logo stay inside the dashed safe zone.`)+(state.overlay?' <b>The overlay is preview only and never exported.</b>':'')}
 
-function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
-function contrast(a,b){const A=lum(a),B=lum(b);return(Math.max(A,B)+.05)/(Math.min(A,B)+.05)}
 function checks(t,T,v){
   const cr=contrast(t.ink,t.bg),items=[
     [!over,over?'Headline is too long to fit at brand sizes. Try trimming a few words.':'Headline fits at brand-approved sizes'],
-    [cr>=4.5,`Text contrast ${cr.toFixed(1)}:1, passes WCAG AA`],
-    [true,'Logo, clear space and safe margins locked'],
+    [cr>=4.5,`Text contrast ${(Math.floor(cr*10)/10).toFixed(1)}:1, ${cr>=4.5?'passes':'fails'} WCAG AA`],
     [T.fields.every(f=>String(v[f[0]]||'').length<=f[2]),'All copy within character limits']];
   if(state.platform!=='none'){const PL=PLATFORMS[state.platform];items.push([true,`Text and logo kept clear of the ${PL.name} ${PL.grid?'profile grid crop':'buttons and captions'}`])}
-  if(T.person)items.push([!!photo,photo?'Headshot added and cropped':'No photo yet, so an initials badge is showing']);
+  const b=B();if(!b.builtin){const L=logoImgs[b.id]||{},dark=lum(t.bg)<.35;
+    if(!L.light&&!L.dark)items.push([false,'No logo yet, so the brand name is shown in the heading font']);
+    else if(dark&&!L.dark)items.push([false,'This dark theme uses the light-background logo. Add a logo for dark backgrounds.']);
+    else if(!dark&&!L.light)items.push([false,'This light theme uses the dark-background logo. Add a logo for light backgrounds.'])}
+  if(bgOf().kind==='image'&&!okImg(bgPhoto))items.push([false,'Photo background chosen but no photo uploaded yet']);
+  if(T.person)items.push([okImg(photo),okImg(photo)?'Headshot added and cropped':'No photo yet, so an initials badge is showing']);
   $('checks').innerHTML=items.map(([ok,txt])=>`<li class="${ok?'':'bad'}">${esc(txt)}</li>`).join('');
 }
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ---------- panel UI ---------- */
 let raf=0;const draw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{render();save()})};
-function chips(){
+function ui(){
+  $('brandSel').innerHTML=Object.values(brands).map(b=>`<option value="${esc(b.id)}"${b.id===state.brand?' selected':''}>${esc(b.name)}${b.builtin?' (sample)':''}</option>`).join('');
+  $('brandEdit').hidden=!!B().builtin;
+  document.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===state.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('p-'+b.dataset.tab).hidden=!on});
   $('tpls').innerHTML=Object.entries(TPL).map(([k,o])=>`<button class="chip" type="button" data-tpl="${k}" aria-pressed="${k===state.tpl}">${o.name}</button>`).join('');
   $('sizes').innerHTML=Object.entries(SIZES).map(([k,o])=>`<button class="chip sz" type="button" data-size="${k}" aria-pressed="${k===state.size}">${o[2]}<small>${o[3]}</small></button>`).join('');
   const pl=PLAT_FOR[state.size];$('platGrp').hidden=pl.length<2;
   $('plats').innerHTML=pl.map(k=>`<button class="chip" type="button" data-plat="${k}" aria-pressed="${k===state.platform}">${PLATFORMS[k].name}</button>`).join('');
   $('ovl').checked=state.overlay;$('ovl').disabled=state.platform==='none';
-  $('themes').innerHTML=Object.entries(THEMES).map(([k,o])=>`<button class="sw" type="button" data-theme-k="${k}" aria-label="${o.name}" title="${o.name}" aria-pressed="${k===state.theme}" style="background:${o.bg}"><i style="background:${o.kite}"></i></button>`).join('');
+  $('themes').innerHTML=Object.entries(TH()).map(([k,o])=>`<button class="sw" type="button" data-th="${k}" aria-label="${esc(o.name)}" title="${esc(o.name)}" aria-pressed="${k===state.theme}" style="background:${o.bg}"><b style="background:${o.ink}"></b><i style="background:${o.kite}"></i></button>`).join('');
+  const g=bgOf();
+  $('bgKinds').innerHTML=BG_KINDS.map(([k,n])=>`<button class="chip" type="button" data-bg="${k}" aria-pressed="${k===g.kind}">${n}</button>`).join('');
+  $('bgPos').innerHTML=POS.map(([k,s,n])=>`<button class="chip pos" type="button" data-pos="${k}" aria-pressed="${k===g.pos}" aria-label="${n}" title="${n}">${s}</button>`).join('');
+  $('bgPhotoGrp').hidden=g.kind!=='image';$('bgPosGrp').hidden=g.kind==='image'||g.kind==='none';$('bgScaleRow').hidden=g.kind==='image';$('bgSliders').hidden=g.kind==='none';
+  $('bgIntLbl').textContent=g.kind==='image'?'Photo':'Strength';$('bgScale').value=g.scale;$('bgInt').value=g.int;
+  $('savedList').innerHTML=saved.length?saved.map((d,i)=>`<li><div><b>${esc(d.name)}</b><small>${esc((brands[d.brand]?.name||'Missing brand')+' · '+(TPL[d.tpl]?.name||'')+' · '+(SIZES[d.size]?.[2]||''))}</small></div><button class="ghost sm" type="button" data-load="${i}">Open</button><button class="linkbtn danger" type="button" data-del="${i}" aria-label="Delete ${esc(d.name)}">Delete</button></li>`).join(''):'<li><div><small>No saved designs yet.</small></div></li>';
 }
 function fields(){
   const T=TPL[state.tpl],v=state.vals[state.tpl];
@@ -337,25 +507,111 @@ function fields(){
     return`<div class="field"><label for="f-${k}">${l}<em id="c-${k}" class="${n>max*.9?'hot':''}">${n}/${max}</em></label>${inp}</div>`}).join('');
   $('photoGrp').hidden=!T.person;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.tpl){state.tpl=b.dataset.tpl;chips();fields();draw()}
-  else if(b.dataset.size){state.size=b.dataset.size;fixPlat();chips();draw()}
-  else if(b.dataset.plat){state.platform=b.dataset.plat;chips();draw()}
-  else if(b.dataset.themeK){state.theme=b.dataset.themeK;chips();draw()}});
-$('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const T=TPL[state.tpl],max=T.fields.find(f=>f[0]===k)[2];state.vals[state.tpl][k]=e.target.value;const c=$('c-'+k);c.textContent=`${e.target.value.length}/${max}`;c.className=e.target.value.length>max*.9?'hot':'';draw()});
-$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{photo=img;$('clearPhoto').hidden=false;draw()};img.src=URL.createObjectURL(f)});
+const refresh=()=>{ui();fields();draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#bd'))return;const d=b.dataset;
+  if(d.tab){state.tab=d.tab;ui();save()}
+  else if(d.tpl){state.tpl=d.tpl;refresh()}
+  else if(d.size){state.size=d.size;fixPlat();ui();draw()}
+  else if(d.plat){state.platform=d.plat;ui();draw()}
+  else if(d.th){state.theme=d.th;ui();draw()}
+  else if(d.bg){bgOf().kind=d.bg;ui();draw()}
+  else if(d.pos){bgOf().pos=d.pos;ui();draw()}
+  else if(d.load){loadDesign(+d.load)}
+  else if(d.del){saved.splice(+d.del,1);store.set('ssSaved',saved);ui()}});
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const t=[...document.querySelectorAll('[role=tab]')],i=t.findIndex(x=>x.dataset.tab===state.tab),n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];state.tab=n.dataset.tab;ui();n.focus()});
+$('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const max=TPL[state.tpl].fields.find(f=>f[0]===k)[2];state.vals[state.tpl][k]=e.target.value;const c=$('c-'+k);c.textContent=`${e.target.value.length}/${max}`;c.className=e.target.value.length>max*.9?'hot':'';draw()});
 $('ovl').addEventListener('change',e=>{state.overlay=e.target.checked;draw()});
-$('clearPhoto').addEventListener('click',()=>{photo=null;$('photo').value='';$('clearPhoto').hidden=true;draw()});
+$('bgScale').addEventListener('input',e=>{bgOf().scale=+e.target.value;draw()});
+$('bgInt').addEventListener('input',e=>{bgOf().int=+e.target.value;draw()});
+$('bgReset').addEventListener('click',()=>{state.bg[state.tpl]=defBg();ui();draw()});
+$('brandSel').addEventListener('change',e=>{state.brand=e.target.value;fixTheme();applyBrand();ui();draw()});
 $('reset').addEventListener('click',()=>{state.vals[state.tpl]=sample(state.tpl);fields();draw()});
+const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+function shrink(img,max){const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
+async function loadPhoto(f,max){const url=await readURL(f);return new Promise(res=>{const i=new Image();i.onload=()=>{const small=shrink(i,max);const j=new Image();j.onload=()=>res([j,small]);j.src=small};i.src=url})}
+$('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;[photo,photoURL]=await loadPhoto(f,800);$('clearPhoto').hidden=false;draw()});
+$('clearPhoto').addEventListener('click',()=>{photo=null;photoURL='';$('photo').value='';$('clearPhoto').hidden=true;draw()});
+$('bgPhotoIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;[bgPhoto,bgPhotoURL]=await loadPhoto(f,1920);draw()});
+
+/* ---------- saved designs ---------- */
+$('saveBtn').addEventListener('click',()=>{const name=$('saveName').value.trim()||`${TPL[state.tpl].name}, ${SIZES[state.size][2]}`;
+  const d={name,brand:state.brand,tpl:state.tpl,size:state.size,theme:state.theme,platform:state.platform,bg:JSON.parse(JSON.stringify(bgOf())),vals:{...state.vals[state.tpl]},photo:photoURL||'',bgPhoto:bgOpt()};
+  saved.unshift(d);if(!store.set('ssSaved',saved)){d.photo='';d.bgPhoto='';if(!store.set('ssSaved',saved)){saved.shift();alertBand('Couldn’t save: this browser’s storage is full.');return}}
+  $('saveName').value='';ui()});
+const bgOpt=()=>bgOf().kind==='image'?bgPhotoURL:'';
+function alertBand(m){$('legend').textContent=m}
+function loadDesign(i){const d=saved[i];if(!d)return;if(!brands[d.brand]){alertBand('That design’s brand was deleted.');return}
+  Object.assign(state,{brand:d.brand,tpl:d.tpl,size:d.size,theme:d.theme,platform:d.platform,tab:'content'});state.bg[d.tpl]={...defBg(),...d.bg};state.vals[d.tpl]={...sample(d.tpl),...d.vals};
+  fixPlat();fixTheme();applyBrand();
+  const im=(url,set)=>{if(!url){set(null,'');return}const j=new Image();j.onload=draw;j.src=url;set(j,url)};
+  im(d.photo,(a,b)=>{photo=a;photoURL=b;$('clearPhoto').hidden=!a});if(d.bgPhoto)im(d.bgPhoto,(a,b)=>{bgPhoto=a;bgPhotoURL=b});
+  refresh()}
+
+/* ---------- export ---------- */
 let dl=null;try{window.claude?.use?.('downloads').then(n=>{dl=n}).catch(()=>{})}catch(e){}
-const showDlg=(url,name)=>{$('dimg').src=url;$('dlink').href=url;$('dlink').download=name;if($('dlg').showModal)$('dlg').showModal()};
-$('exp').addEventListener('click',()=>{render();cv.toBlob(async b=>{if(!b)return;const url=URL.createObjectURL(b),name=`kitebase-${state.tpl}-${state.size}.png`;
-  if(dl){try{await dl.save({filename:name,data:b});return}catch(e){showDlg(url,name);return}}
-  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  if(window.self!==window.top)showDlg(url,name)},'image/png')});
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'brand';
+async function saveFile(blob,name,showImg){const url=URL.createObjectURL(blob);
+  if(dl){try{await dl.save({filename:name,data:blob});return}catch(e){}}
+  if(window.self===window.top){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();return}
+  if(showImg){$('dimg').src=url;$('dlink').href=url;$('dlink').download=name;$('dlg').showModal?.()}}
+$('exp').addEventListener('click',()=>{render();cv.toBlob(b=>{if(b)saveFile(b,`${slug(B().name)}-${state.tpl}-${state.size}.png`,true)},'image/png')});
 $('dclose').addEventListener('click',()=>$('dlg').close());
-chips();fields();render();
-if(document.fonts)Promise.all(['500','700','800'].map(w=>document.fonts.load(`${w} 40px "Plus Jakarta Sans"`))).then(render,render);
+
+/* ---------- brand editor ---------- */
+let draft=null,selRole='primary',prevBrand=null;
+function openBrand(isNew){prevBrand=state.brand;
+  const src=isNew?{...KITEBASE,builtin:false,id:'b'+Date.now().toString(36),name:'',logo:'',logoDark:'',colors:{...KITEBASE.colors},fonts:{heading:'Inter',body:'Inter'},fontFiles:{}}:JSON.parse(JSON.stringify(B()));
+  draft={...src,builtin:false,fontFiles:src.fontFiles||{}};
+  $('bdTitle').textContent=isNew?'New brand':'Edit '+draft.name;$('bDel').hidden=isNew;$('bWarn').textContent='';$('bPal').innerHTML='';$('bPalHint').hidden=true;
+  $('bName').value=draft.name;$('bFontH').value=draft.fonts.heading||'';$('bFontB').value=draft.fonts.body||'';
+  paintColors();paintLogos();$('bd').showModal();livePreview()}
+function paintColors(){$('bColors').innerHTML=ROLES.map(([k,n])=>`<div class="crow${k===selRole?' sel-role':''}" data-role="${k}"><span>${n}</span><input type="color" value="${draft.colors[k]}" data-cc="${k}" aria-label="${n} colour"><input type="text" value="${draft.colors[k]}" data-ct="${k}" maxlength="7" aria-label="${n} hex"></div>`).join('')}
+function paintLogos(){$('bLogoPrev').innerHTML=draft.logo?`<img src="${esc(draft.logo)}" alt="Logo">`:'';$('bLogoDPrev').innerHTML=draft.logoDark?`<img src="${esc(draft.logoDark)}" alt="Logo on dark">`:''}
+function livePreview(){if(!draft)return;delete logoImgs[draft.id];brands[draft.id]={...draft,name:draft.name||'New brand'};state.brand=draft.id;fixTheme();applyBrand();ui();draw()}
+$('bColors').addEventListener('input',e=>{const k=e.target.dataset.cc||e.target.dataset.ct;if(!k)return;let v=e.target.value.trim();if(!v.startsWith('#'))v='#'+v;if(!isHex(v))return;draft.colors[k]=v.toUpperCase();
+  const other=e.target.dataset.cc?`[data-ct="${k}"]`:`[data-cc="${k}"]`;$('bColors').querySelector(other).value=v.toUpperCase();livePreview()});
+$('bColors').addEventListener('focusin',e=>{const r=e.target.closest('.crow');if(r){selRole=r.dataset.role;$('bColors').querySelectorAll('.crow').forEach(x=>x.classList.toggle('sel-role',x===r))}});
+$('bColors').addEventListener('click',e=>{const r=e.target.closest('.crow');if(r){selRole=r.dataset.role;$('bColors').querySelectorAll('.crow').forEach(x=>x.classList.toggle('sel-role',x===r))}});
+$('bName').addEventListener('input',e=>{draft.name=e.target.value;livePreview()});
+for(const[id,role]of[['bFontH','heading'],['bFontB','body']])$(id).addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!safeFont(v)){$('bWarn').textContent='Font names can use letters, numbers and spaces only.';return}$('bWarn').textContent='';draft.fonts[role]=v||'Inter';delete draft.fontFiles[role];livePreview()});
+for(const[id,role,field]of[['bFontHFile','heading','bFontH'],['bFontBFile','body','bFontB']])$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1.5e6){$('bWarn').textContent='That font file is over 1.5 MB. Try a .woff2 version.';return}
+  const fam=('Brand '+f.name.replace(/\.[^.]+$/,'')).replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().slice(0,40);draft.fonts[role]=fam;draft.fontFiles[role]=await readURL(f);$(field).value=fam;livePreview()});
+for(const[id,key]of[['bLogo','logo'],['bLogoD','logoDark']])$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1e6){$('bWarn').textContent='Logo files need to be under 1 MB.';return}draft[key]=await readURL(f);paintLogos();livePreview();if(!draft.logoDark||!draft.logo)extractFrom(draft[key])});
+function palette(img){const c=document.createElement('canvas'),W=96,H=Math.max(1,Math.round(96*img.naturalHeight/img.naturalWidth));c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data,b={};
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=(d[i]>>4)<<8|(d[i+1]>>4)<<4|(d[i+2]>>4);(b[k]||(b[k]={n:0,r:0,g:0,b:0})).n++;b[k].r+=d[i];b[k].g+=d[i+1];b[k].b+=d[i+2]}
+  const all=Object.values(b).map(v=>({c:[v.r/v.n,v.g/v.n,v.b/v.n],n:v.n})).sort((a,z)=>z.n-a.n),out=[];
+  for(const v of all){if(out.length>=8)break;if(!out.some(o=>Math.hypot(o[0]-v.c[0],o[1]-v.c[1],o[2]-v.c[2])<44))out.push(v.c)}
+  return out.map(r2h)}
+const sat=h=>{const[r,g,b]=h2r(h).map(x=>x/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mx===0?0:(mx-mn)/mx};
+function assign(cols){if(!cols.length)return;const byL=[...cols].sort((a,b)=>lum(a)-lum(b)),c=draft.colors;
+  c.dark=lum(byL[0])<.08?byL[0]:'#111111';c.light=lum(byL[byL.length-1])>.75?byL[byL.length-1]:'#FFFFFF';
+  const vivid=cols.filter(x=>x!==c.dark&&x!==c.light&&sat(x)>.25).sort((a,b)=>sat(b)-sat(a));
+  if(vivid[0])c.primary=vivid[0];if(vivid[1])c.accent=vivid[1];if(vivid[2])c.secondary=vivid[2];else if(vivid[0])c.secondary=mix(vivid[0],c.light,.55)}
+function extractFrom(url){const i=new Image();i.onload=()=>{const cols=palette(i);$('bPal').innerHTML=cols.map(h=>`<button type="button" data-sw="${h}" style="background:${h}" aria-label="Use ${h}" title="${h}"></button>`).join('');$('bPalHint').hidden=!cols.length;assign(cols);paintColors();livePreview()};i.src=url}
+$('bImg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;extractFrom(await readURL(f));e.target.value=''});
+$('bPal').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b)return;draft.colors[selRole]=b.dataset.sw;paintColors();livePreview()});
+$('bJson').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());
+  if(typeof j.name==='string')draft.name=j.name.slice(0,40);
+  if(Array.isArray(j.colors)){assign(j.colors.filter(isHex).map(x=>x.toUpperCase()))}else if(j.colors&&typeof j.colors==='object')for(const[k]of ROLES)if(isHex(j.colors[k]))draft.colors[k]=j.colors[k].toUpperCase();
+  if(j.fonts)for(const r of['heading','body'])if(safeFont(j.fonts[r]))draft.fonts[r]=j.fonts[r].trim();
+  if(j.fontFiles)for(const r of['heading','body'])if(typeof j.fontFiles[r]==='string'&&j.fontFiles[r].startsWith('data:'))draft.fontFiles[r]=j.fontFiles[r];
+  for(const k of['logo','logoDark'])if(typeof j[k]==='string'&&j[k].startsWith('data:image/'))draft[k]=j[k];
+  $('bName').value=draft.name;$('bFontH').value=draft.fonts.heading;$('bFontB').value=draft.fonts.body;$('bWarn').textContent='';paintColors();paintLogos();livePreview()}
+  catch(er){$('bWarn').textContent='That file isn’t a brand file this tool can read.'}});
+$('bExport').addEventListener('click',()=>{const{builtin,id,...rest}=draft;saveFile(new Blob([JSON.stringify({format:'social-studio-brand@1',...rest},null,2)],{type:'application/json'}),`${slug(draft.name)}-brand.json`)});
+const persistBrands=()=>store.set('ssBrands',Object.values(brands).filter(b=>!b.builtin));
+$('bSave').addEventListener('click',()=>{if(!draft.name.trim()){$('bWarn').textContent='Give the brand a name.';$('bName').focus();return}
+  brands[draft.id]={...draft,name:draft.name.trim()};if(!persistBrands()){$('bWarn').textContent='Saved for this visit, but this browser’s storage is full, so it won’t be kept. Try smaller logo or font files.'}
+  draft=null;$('bd').close();state.brand=Object.keys(brands).find(k=>k===state.brand)||'kitebase';ui();draw()});
+function cancelBrand(){if(!draft)return;const existed=store.get('ssBrands',[]).find(b=>b.id===draft.id);if(existed)brands[draft.id]=existed;else delete brands[draft.id];delete logoImgs[draft.id];draft=null;state.brand=brands[prevBrand]?prevBrand:'kitebase';fixTheme();applyBrand();ui();draw()}
+$('bCancel').addEventListener('click',()=>{cancelBrand();$('bd').close()});
+$('bd').addEventListener('cancel',()=>cancelBrand());
+$('bDel').addEventListener('click',()=>{const id=draft.id;draft=null;delete brands[id];delete logoImgs[id];persistBrands();$('bd').close();state.brand='kitebase';fixTheme();applyBrand();ui();draw()});
+$('brandNew').addEventListener('click',()=>openBrand(true));
+$('brandEdit').addEventListener('click',()=>openBrand(false));
+
+applyBrand();ui();fields();render();
+if(document.fonts)document.fonts.load('800 40px "Plus Jakarta Sans"').then(render,render);
 }
 </script>
 </body>
