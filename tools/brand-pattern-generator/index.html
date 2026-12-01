@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Pattern Generator | Billy Tamplin, Brand & Marketing Designer</title>
+<meta name="description" content="Brand Pattern Generator: on-brand backgrounds for posts, slides, banners and email headers, built from a brand's colours and shapes. Designed and built by Billy Tamplin.">
+<link rel="canonical" href="https://billytamplin.com/tools/brand-pattern-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Billy Tamplin">
+<meta property="og:title" content="Brand Pattern Generator | Billy Tamplin, Brand & Marketing Designer">
+<meta property="og:description" content="On-brand backgrounds for posts, slides, banners and email headers, built from a brand's colours and shapes.">
+<meta property="og:url" content="https://billytamplin.com/tools/brand-pattern-generator/">
+<meta property="og:image" content="https://billytamplin.com/images/brand-pattern-generator.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before paint: saved choice, else OS preference */
+  (function(){var t;try{t=localStorage.getItem('bt-theme')}catch(e){}
+  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t;})();
+</script>
+<link rel="stylesheet" href="../../css/site.css?v=20261130c">
+<link rel="stylesheet" href="../tools.css?v=2">
+<style>
+/* BRAND PATTERN GENERATOR. Layout only: tokens and controls come from tools/tools.css, the patterns
+   themselves from tools/patterns.js. Figma: https://www.figma.com/design/Ha9ys9kG5K1ZN9xWP9zjMh (page "Tool UI").
+   Preview left, settings right; on phones the settings collapse into one row per group. */
+.ss,.ss *{box-sizing:border-box;min-width:0}
+.ss [hidden]{display:none!important}
+.ss{font-size:16px;line-height:1.5}
+.bp-studio{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start;padding:clamp(16px,2vw,32px)}
+.bp-stage{padding:16px;display:grid;gap:14px;position:sticky;top:16px}
+.bp-top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bp-sizes{overflow-x:auto;scrollbar-width:none;max-width:100%}
+.bp-sizes::-webkit-scrollbar{display:none}
+.bp-sizes>button{flex:none}
+.bp-proof{display:grid;place-items:center;background:var(--t-sub);border-radius:12px;padding:clamp(14px,3vw,36px);min-height:320px}
+.bp-frame{position:relative;line-height:0;width:100%;display:flex;justify-content:center}
+.bp-art{position:relative;line-height:0;max-width:100%}
+.bp-art svg{display:block;width:100%;height:auto;max-height:62vh;border-radius:4px;box-shadow:0 18px 40px -22px rgba(14,18,48,.5)}
+.bp-guide{position:absolute;border:1.5px dashed rgba(255,255,255,.85);border-radius:4px;background:rgba(255,255,255,.06);pointer-events:none}
+.bp-guide.on-light{border-color:rgba(21,21,20,.55);background:rgba(21,21,20,.03)}
+.bp-guide span{position:absolute;left:-1.5px;top:calc(100% + 6px);padding:4px 8px;border-radius:4px;background:rgba(255,255,255,.92);color:#151514;font:400 10px/1.2 var(--t-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.bp-guide.is-centre span{left:50%;transform:translateX(-50%)}
+.bp-guide.is-low span{top:auto;bottom:calc(100% + 6px)}
+.bp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bp-dims{font:400 12px/1.4 var(--t-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted)}
+.bp-acts{display:flex;gap:8px;flex-wrap:wrap}
+.bp-acts .tc-select{width:auto;font-size:14px}
+.bp-others{display:grid;gap:8px}
+.bp-others .tc-label{margin:0}
+.bp-thumbs{display:flex;gap:12px;align-items:flex-end;overflow-x:auto;padding:4px 4px 2px}
+.bp-thumb{flex:none;display:grid;gap:6px;justify-items:start;padding:0;border:0;background:none;font:600 12px/1.2 var(--t-font);color:var(--t-ink);cursor:pointer}
+.bp-thumb svg{display:block;height:var(--h,96px);width:auto;border-radius:6px;transition:box-shadow .15s}
+.bp-thumb:hover svg,.bp-thumb:focus-visible svg{box-shadow:var(--t-ring)}
+.bp-hint{font-size:13px;color:var(--t-muted);margin:0}
+/* Settings */
+.bp-panel{padding:8px 20px}
+.bp-grp{border-bottom:1px solid var(--t-line)}
+.bp-grp:last-child{border-bottom:0}
+.bp-grp>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 10px;cursor:default}
+.bp-grp>summary::-webkit-details-marker{display:none}
+.bp-grp>summary .tc-label{margin:0}
+.bp-sum{display:none;font-size:13px;color:var(--t-muted);margin-left:auto;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-chev{display:none;width:14px;height:14px;flex:none;transition:transform .15s}
+.bp-grp[open]>summary .bp-chev{transform:rotate(180deg)}
+.bp-body{display:grid;gap:12px;padding-bottom:18px}
+.bp-count{font:400 11px/1.4 var(--t-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted)}
+.bp-row{display:flex;gap:8px;align-items:center}
+.bp-row .tc-select{flex:1}
+.bp-places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bp-place{display:grid;justify-items:center;gap:6px;padding:6px 4px 8px;border:1px solid var(--t-line);border-radius:10px;background:var(--t-panel);color:var(--t-muted);font:600 12px/1 var(--t-font);cursor:pointer}
+.bp-place svg{width:100%;max-width:54px;height:auto;border-radius:5px;color:color-mix(in srgb,var(--t-ink) 45%,transparent)}
+.bp-place:hover{border-color:var(--t-ink)}
+.bp-place[aria-pressed=true]{border-color:var(--t-ink);box-shadow:inset 0 0 0 1px var(--t-ink);color:var(--t-ink)}
+.bp-place[aria-pressed=true] svg{color:var(--t-ink)}
+.bp-shapes{gap:4px}
+.bp-shapes svg{width:16px;height:16px}
+.bp-crow{display:grid;grid-template-columns:6.5em 1fr;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.bp-rng{display:grid;grid-template-columns:6.5em 1fr 3.4em;align-items:center;gap:10px;font-size:14px;font-weight:600;min-height:32px}
+.bp-rng input{width:100%}
+.bp-rng output{font:400 12px/1 var(--t-mono);color:var(--t-muted);text-align:right}
+.bp-ovhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 10px}
+.bp-ovhead .tc-label{margin:0}
+.bp-switch{position:relative;width:36px;height:20px;flex:none;border:0;border-radius:99px;background:var(--t-line);padding:0;cursor:pointer;transition:background-color .15s}
+.bp-switch::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.25);transition:transform .15s}
+.bp-switch[aria-checked=true]{background:var(--t-ink)}
+.bp-switch[aria-checked=true]::after{transform:translateX(16px)}
+.bp-fade{display:flex;width:100%}
+/* Rules band */
+.bp-rules{padding-top:clamp(40px,5vw,72px)}
+.bp-rules h2{font:800 clamp(26px,3vw,34px)/1.1 var(--t-display);letter-spacing:-.02em;margin:0 0 8px}
+.bp-rules>p{color:var(--t-muted);margin:0 0 22px;max-width:62ch}
+.bp-rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bp-rule{padding:18px}
+.bp-rule h3{margin:0 0 4px;font-size:17px;font-weight:700}
+.bp-rule p{margin:0;color:var(--t-muted);font-size:15px}
+/* Brand dialog */
+dialog.bp-dlg{border:0;border-radius:20px;padding:22px;max-width:min(94vw,520px);width:100%;background:var(--t-panel);color:var(--t-ink)}
+dialog.bp-dlg::backdrop{background:rgba(10,12,26,.6)}
+.bp-dlg h2{margin:0 0 4px;font:800 26px/1.1 var(--t-display);letter-spacing:-.02em}
+.bp-dlg form{display:grid;gap:14px;margin-top:14px}
+.bp-field{display:grid;gap:4px;font-size:14px;font-weight:600}
+.bp-colrow{display:grid;grid-template-columns:6.5em 44px 1fr;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.bp-colrow input[type=color]{width:44px;height:40px;padding:0;border:1px solid var(--t-line);border-radius:10px;background:none;cursor:pointer}
+.bp-colrow .tc-input{font:400 14px/1 var(--t-mono);text-transform:uppercase}
+.bp-up{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bp-up input{position:absolute;opacity:0;width:1px;height:1px}
+.bp-warn{color:var(--t-warn);font-size:14px;margin:0;min-height:1em}
+.bp-drow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .bp-studio{grid-template-columns:minmax(0,1fr)}
+  .bp-stage{position:static}
+  .bp-rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Phones and small tablets: each settings group collapses to one row with a summary */
+  .bp-grp>summary{cursor:pointer;padding:16px 0}
+  .bp-grp[open]>summary{padding-bottom:10px}
+  .bp-grp:not([open]) .bp-sum{display:block}
+  .bp-grp:not([open]) .bp-count{display:none}
+  .bp-chev{display:block}
+}
+@media(max-width:640px){
+  .bp-studio{padding:16px}
+  .bp-stage{padding:12px}
+  .bp-top{flex-wrap:nowrap}
+  .bp-top .tc-btn span{display:none}
+  .bp-proof{min-height:0;padding:12px}
+  .bp-acts{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .bp-acts .tc-select{grid-column:1/-1;width:100%}
+  .bp-rgrid{grid-template-columns:minmax(0,1fr)}
+  .bp-panel{padding:4px 16px}
+}
+@media(prefers-reduced-motion:reduce){.bp-switch,.bp-switch::after,.bp-chev,.bp-thumb svg{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="../../" aria-label="Billy Tamplin, home">Billy Tamplin<i></i></a>
+  <div class="nav-right">
+    <div class="links" id="links">
+      <a href="../../#work">Work</a>
+      <a href="../" aria-current="page">Tools</a>
+      <a href="../../#about">About</a>
+      <a href="../../resume/">Resume</a>
+      <a href="../../contact/">Contact</a>
+      <button class="iconbtn" id="theme" type="button" aria-label="Toggle dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+    <button class="iconbtn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="wrap tool-top"><div class="rule"><a class="label" href="../">← All tools</a><span class="label">Tool · Concept</span></div></div>
+
+<header class="wrap tool-intro">
+  <h1>Brand Pattern Generator<em>.</em></h1>
+  <p>Make on-brand backgrounds for posts, slides, banners and email headers from a brand’s colours and shapes. Add your headline, pick a layout that leaves room for it, shuffle until it feels right, then download a PNG or SVG.</p>
+  <p style="margin-top:10px;font-size:14px">Works with the same brand files as <a href="../social-studio/">Social Studio</a>. The sample brand, Kitebase, is fictional.</p>
+</header>
+
+<div class="tool-full"><div class="ss">
+<main class="bp-studio">
+  <section class="bp-stage tc-panel" aria-label="Preview">
+    <div class="bp-top">
+      <div class="tc-seg bp-sizes" id="sizes" role="group" aria-label="Canvas size"></div>
+      <button class="tc-btn tc-btn--sm" id="shuffle" type="button" title="Shuffle (S)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="5.5" r="1.1" fill="currentColor"/><circle cx="10.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/></svg><span>Shuffle</span></button>
+    </div>
+    <div class="bp-proof"><div class="bp-frame"><div class="bp-art" id="art"></div></div></div>
+    <div class="bp-bar">
+      <span class="bp-dims" id="dims"></span>
+      <div class="bp-acts">
+        <select class="tc-input tc-select" id="scale" aria-label="Export size"></select>
+        <button class="tc-btn" id="dlSvg" type="button">Download SVG</button>
+        <button class="tc-btn tc-btn--primary" id="dlPng" type="button">Download PNG</button>
+      </div>
+    </div>
+    <div class="bp-others">
+      <h2 class="tc-label">Other sizes · click to switch</h2>
+      <div class="bp-thumbs" id="thumbs"></div>
+    </div>
+  </section>
+
+  <aside class="bp-panel tc-panel" aria-label="Settings">
+    <details class="bp-grp" data-g="brand" open>
+      <summary><span class="tc-label">Brand</span><span class="bp-sum" id="sumBrand"></span><svg class="bp-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="bp-body">
+        <div class="bp-row"><select id="brandSel" class="tc-input tc-select" aria-label="Brand"></select><button class="tc-btn tc-btn--sm" id="brandEdit" type="button">Edit</button><button class="tc-btn tc-btn--sm" id="brandNew" type="button">New</button></div>
+      </div>
+    </details>
+    <details class="bp-grp" data-g="text" open>
+      <summary><span class="tc-label">Text</span><span class="bp-sum" id="sumText"></span><svg class="bp-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="bp-body">
+        <label class="bp-field">Label <input type="text" class="tc-input" id="tLabel" maxlength="32" placeholder="Optional, e.g. Live webinar"></label>
+        <label class="bp-field">Headline <textarea class="tc-input" id="tHead" maxlength="90" rows="2" placeholder="Optional, e.g. Ship docs your team will actually read"></textarea></label>
+        <p class="bp-hint">Set in the brand’s heading font and sized to fit the text space. Leave both empty for a pattern only.</p>
+      </div>
+    </details>
+    <details class="bp-grp" data-g="place" open>
+      <summary><span class="tc-label">Placement</span><span class="bp-sum" id="sumPlace"></span><svg class="bp-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="bp-body">
+        <div class="bp-places" id="places" role="group" aria-label="Placement"></div>
+        <p class="bp-hint">Text sits where the pattern isn’t. Shuffle also flips the side.</p>
+      </div>
+    </details>
+    <details class="bp-grp" data-g="shapes" open>
+      <summary><span class="tc-label">Shapes</span><span class="bp-count" id="shapeCount"></span><span class="bp-sum" id="sumShapes"></span><svg class="bp-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="bp-body">
+        <div class="tc-chips bp-shapes" id="shapes" role="group" aria-label="Shapes"></div>
+        <p class="bp-hint">Circle, arch, quarter round, drop, square, pill and split circle. The last one is the brand’s logo mark.</p>
+      </div>
+    </details>
+    <details class="bp-grp" data-g="fills" open>
+      <summary><span class="tc-label">Fills</span><span class="bp-sum" id="sumFills"></span><svg class="bp-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="bp-body">
+        <div class="tc-chips" id="fills" role="group" aria-label="Fills"></div>
+        <p class="bp-hint">Each shape gets one of the fills you switch on. Split circles mix two.</p>
+      </div>
+    </details>
+    <details class="bp-grp" data-g="colours" open>
+      <summary><span class="tc-label">Colours</span><span class="bp-sum" id="sumCols"></span><svg class="bp-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="bp-body">
+        <div class="tc-seg" id="mode" role="group" aria-label="Colour mode" style="display:flex"><button type="button" data-mode="tonal">Tonal</button><button type="button" data-mode="full">Full palette</button></div>
+        <div class="bp-crow"><span>Background</span><div class="tc-swatches" id="bgSw" role="group" aria-label="Background colour"></div></div>
+        <div class="bp-crow"><span id="shLbl">Shapes</span><div class="tc-swatches" id="shSw" role="group" aria-label="Shape colours"></div></div>
+      </div>
+    </details>
+    <details class="bp-grp" data-g="adjust" open>
+      <summary><span class="tc-label">Adjust</span><span class="bp-sum" id="sumAdj"></span><svg class="bp-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="bp-body">
+        <label class="bp-rng">Scale <input type="range" id="sc" min="0" max="3" step="1"><output id="scO"></output></label>
+        <label class="bp-rng">Density <input type="range" id="de" min="0.5" max="1" step="0.05"><output id="deO"></output></label>
+        <label class="bp-rng">Big shapes <input type="range" id="bi" min="0" max="1" step="0.25"><output id="biO"></output></label>
+        <label class="bp-rng">Edge <input type="range" id="ed" min="0" max="1" step="0.25"><output id="edO"></output></label>
+      </div>
+    </details>
+    <div class="bp-grp" data-g="overlap">
+      <div class="bp-ovhead"><span class="tc-label" id="ovLbl">Overlap text</span><button class="bp-switch" id="ov" type="button" role="switch" aria-checked="false" aria-labelledby="ovLbl"></button></div>
+      <div class="bp-body">
+        <p class="bp-hint">Let the pattern run under the text. Shapes fade into the background where they meet it.</p>
+        <div id="ovOpts" hidden style="display:grid;gap:12px">
+          <div class="tc-seg bp-fade" id="fade" role="group" aria-label="Fade"></div>
+          <label class="bp-rng">Strength <input type="range" id="st" min="0.3" max="1" step="0.05"><output id="stO"></output></label>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section class="wrap bp-rules">
+  <h2>Built from the brand, every time</h2>
+  <p>Patterns only use the shapes, colours and marks the brand allows, so people can play with layout and still end up with something that looks like the brand.</p>
+  <div class="bp-rgrid">
+    <div class="bp-rule tc-panel"><h3>Room for your words</h3><p>Every layout keeps a clear space for a headline. Let the pattern overlap and the shapes fade out under the text.</p></div>
+    <div class="bp-rule tc-panel"><h3>One brand file, two tools</h3><p>Brands use Social Studio’s format. Set up colours once, or import a brand file, and use them in both tools.</p></div>
+    <div class="bp-rule tc-panel"><h3>Built on a grid</h3><p>Shapes sit on a grid of cells and bleed off the edges, so every layout looks placed on purpose, never scattered.</p></div>
+    <div class="bp-rule tc-panel"><h3>Shuffle within the rules</h3><p>Shuffle changes placement, turns and colour, but only from the shapes and colours you’ve switched on, so every result stays on brand.</p></div>
+    <div class="bp-rule tc-panel"><h3>Any canvas</h3><p>Post, portrait, story, slide, banner or email header. Cells keep their size, so the pattern keeps its scale on every format.</p></div>
+    <div class="bp-rule tc-panel"><h3>PNG or SVG</h3><p>PNG for slides, socials and email. SVG keeps every shape as a clean vector, ready to open and edit in Figma or Illustrator.</p></div>
+  </div>
+</section>
+
+<dialog class="bp-dlg" id="bd" aria-labelledby="bdTitle">
+  <h2 id="bdTitle">New brand</h2>
+  <p class="bp-hint">Saved brands stay in this browser and show up in Social Studio too.</p>
+  <form method="dialog" id="bForm">
+    <div class="bp-up"><label class="tc-btn tc-btn--dashed" for="bJson">Import brand file (.json)</label><input id="bJson" type="file" accept=".json,application/json"></div>
+    <label class="bp-field">Brand name<input type="text" class="tc-input" id="bName" maxlength="40"></label>
+    <div id="bColors" style="display:grid;gap:8px"></div>
+    <p class="bp-warn" id="bWarn" role="status"></p>
+    <div class="bp-drow"><button type="button" class="tc-btn tc-btn--primary" id="bSave">Save brand</button><button type="button" class="tc-btn" id="bExport">Download brand file</button><button type="button" class="tc-btn" id="bCancel">Cancel</button><span style="flex:1"></span><button type="button" class="tc-btn tc-btn--link tc-btn--danger" id="bDel">Delete</button></div>
+  </form>
+</dialog>
+</div></div><!-- /.ss /.tool-full -->
+
+<footer class="wrap">
+  <div class="rule">
+    <span class="label">© 2026 Billy Tamplin</span>
+    <span class="label"><a href="../../#work">Work</a> · <a href="../">Tools</a> · <a href="../../#about">About</a> · <a href="../../resume/">Résumé</a> · <a href="../../contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script src="../patterns.js?v=2"></script>
+<script>
+{
+const P = window.Patterns, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- data ---------- */
+const SIZES = {
+  post:     {label:'Post 1:1',         W:1080, H:1080},
+  portrait: {label:'Portrait 4:5',     W:1080, H:1350},
+  story:    {label:'Story 9:16',       W:1080, H:1920},
+  slide:    {label:'Slide 16:9',       W:1920, H:1080},
+  banner:   {label:'Banner 3:1',       W:1500, H:500},
+  email:    {label:'Email header 2:1', W:1200, H:600}
+};
+const PLACES = [['full','Full'],['side','Side'],['corner','Corner'],['bottom','Bottom'],['open','Open']];
+const SHAPE_NAMES = {circle:'Circle',arch:'Arch',quarter:'Quarter round',drop:'Drop',square:'Square',pill:'Pill',split:'Split circle',mark:'Logo mark'};
+const FILL_NAMES = {solid:'Solid',outline:'Outline',stripes:'Stripes',rings:'Rings',dots:'Dots'};
+const FADES = [['top','Top'],['side','Side'],['bottom','Bottom'],['centre','Centre'],['none','None']];
+const ROLES = [['primary','Primary'],['secondary','Secondary'],['accent','Accent'],['dark','Dark'],['light','Light']];
+const SCALE = [['S',90],['M',135],['L',180],['XL',270]]; // cell size in px at export size: same on every canvas
+const BIG = ['None','Few','Some','More','Lots'], EDGE = ['Sharp','Crisp','Soft','Softer','Loose'];
+const KITEBASE = {id:'kitebase',builtin:true,name:'Kitebase',fonts:{heading:'Plus Jakarta Sans',body:'Plus Jakarta Sans'},colors:{primary:'#2F4BFF',secondary:'#9DB0FF',accent:'#FF6B4A',dark:'#0E1230',light:'#F4F6FF'}};
+
+/* ---------- storage: brands are shared with Social Studio (same key, same format) ---------- */
+const store = {get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const isHex = h => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h);
+let brands = {kitebase:KITEBASE};
+const loadBrands = () => { brands = {kitebase:KITEBASE}; for (const b of store.get('ssBrands', [])) if (b && b.id && b.id !== 'kitebase' && b.colors) brands[b.id] = b; };
+loadBrands();
+const DEF = {brand:'kitebase', size:'slide', place:'side', flip:false, seed:33, shapes:['circle','arch','quarter','drop','square','pill','split'], fills:['solid','outline','rings'],
+  mode:'full', bg:'dark', tint:'primary', cols:['primary','secondary','accent'], scale:2, density:.95, big:.5, edge:.5, overlap:false, fade:"side", strength:.9, exp:1,
+  label:'Live webinar', head:'Ship docs your team will actually read'};
+let S = {...DEF, ...store.get('bpgState', {})};
+if (!SIZES[S.size]) S.size = DEF.size;
+for (const k of ['label','head']) if (typeof S[k] !== 'string') S[k] = '';
+if (!brands[S.brand]) S.brand = 'kitebase';
+const save = () => store.set('bpgState', S);
+const B = () => brands[S.brand] || KITEBASE;
+
+/* ---------- colours ---------- */
+function colours() {
+  const c = B().colors, bg = c[S.bg] || c.dark;
+  let cols;
+  if (S.mode === 'tonal') {
+    const base = c[S.tint] || c.primary;
+    cols = [P.mix(base, '#FFFFFF', .82), P.mix(base, '#FFFFFF', .45), base, P.mix(base, c.dark, .4)];
+  } else cols = S.cols.map(r => c[r]).filter(Boolean);
+  cols = [...new Set(cols)].filter(x => P.contrast(x, bg) > 1.15); // a shape the same colour as the background would vanish
+  if (!cols.length) cols = [P.lum(bg) > .4 ? c.dark : c.light];
+  return {bg, cols};
+}
+
+/* ---------- render ---------- */
+const hasText = () => !!(S.label.trim() || S.head.trim());
+function opts(size, id) {
+  const z = SIZES[size], {bg, cols} = colours(), b = B();
+  const mark = b.builtin ? {kind:'kite'} : (typeof b.logo === 'string' && b.logo.startsWith('data:image/') ? {kind:'image', href: P.lum(bg) < .35 && b.logoDark ? b.logoDark : b.logo} : null);
+  return {W:z.W, H:z.H, id, seed:S.seed, place:S.place, flip:S.flip, cell:SCALE[S.scale][1], density:S.density, big:S.big, edge:S.edge,
+    shapes:S.shapes, fills:S.fills, bg, cols, mark,
+    // Full placement puts shapes under the text, so with text it always fades behind it
+    overlap: S.overlap ? {on:true, fade:S.fade, strength:S.strength} : S.place === 'full' && hasText() ? {on:true, fade:'top', strength:S.strength} : {on:false}};
+}
+/* ---------- text: brand heading font, sized to fit the layout's text space ---------- */
+const loadedFonts = new Set();
+function ensureFont(fam, file) {
+  if (!fam || loadedFonts.has(fam) || !/^[A-Za-z0-9 ]{1,40}$/.test(fam)) return; loadedFonts.add(fam);
+  if (typeof file === 'string' && file.startsWith('data:')) { try { new FontFace(fam, `url(${file})`).load().then(f => { document.fonts.add(f); draw(); }).catch(() => {}); } catch (e) {} return; }
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${fam.trim().replace(/ /g, '+')}:wght@700;800&display=swap`;
+  l.onload = () => document.fonts.load(`800 40px "${fam}"`).then(draw, draw); document.head.appendChild(l);
+}
+const fontsOf = () => { const b = B(), f = b.fonts || {}; const head = f.heading || 'Plus Jakarta Sans', body = f.body || head;
+  if (!b.builtin) { ensureFont(head, b.fontFiles?.heading); ensureFont(body, b.fontFiles?.body); } return {head, body}; };
+const mctx = document.createElement('canvas').getContext('2d');
+const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function wrapLines(s, maxW) { const out = []; for (const para of String(s).split('\n')) { let line = ''; for (const w of para.split(/\s+/).filter(Boolean)) { const t = line ? line + ' ' + w : w; if (line && mctx.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; } if (line) out.push(line); } return out; }
+function textColours(bg) {
+  const c = B().colors, cands = [c.light, c.dark, '#FFFFFF', '#111111'];
+  const ink = cands.find(x => P.contrast(x, bg) >= 4.5) || cands.sort((a, b) => P.contrast(b, bg) - P.contrast(a, bg))[0];
+  const eye = [c.accent, c.secondary, c.primary].find(x => P.contrast(x, bg) >= 3) || ink;
+  return {ink, eye};
+}
+// Lays out the label and headline inside the text space. Returns draw-ready lines (baselines in px).
+function layoutText(t, W, H, bg) {
+  const label = S.label.trim(), head = S.head.trim(); if (!label && !head) return null;
+  const {head: hf, body: bf} = fontsOf(), {ink, eye} = textColours(bg), m = Math.min(W, H);
+  const max = Math.min(t.h * .5, m * .13), min = m * .035; let hs = max, lines = [];
+  for (;;) {
+    mctx.font = `800 ${hs}px "${hf}", system-ui, sans-serif`;
+    lines = head ? wrapLines(head, t.w) : [];
+    const es = Math.max(12, hs * .36), eb = label ? es * 1.2 + hs * .3 : 0;
+    const ok = eb + lines.length * hs * 1.05 <= t.h && lines.every(l => mctx.measureText(l).width <= t.w);
+    if (ok || hs <= min) break; hs = Math.max(min, hs * .95);
+  }
+  const es = Math.max(12, hs * .36), eb = label ? es * 1.2 + hs * .3 : 0, total = eb + lines.length * hs * 1.05;
+  const top = t.align === 'center' ? t.y + (t.h - total) / 2 : t.y + t.h / 2 > H * .6 ? t.y + t.h - total : t.y;
+  const x = t.align === 'center' ? t.x + t.w / 2 : t.align === 'right' ? t.x + t.w : t.x, anchor = {left:'start', right:'end', center:'middle'}[t.align];
+  const out = [];
+  if (label) out.push({text:label, x, y:top + es * .95, size:es, weight:700, font:bf, color:eye});
+  lines.forEach((l, i) => out.push({text:l, x, y:top + eb + hs * (.86 + i * 1.05), size:hs, weight:800, font:hf, color:ink, track:-.02}));
+  return {items:out, anchor};
+}
+const textSvg = L => !L ? '' : `<g>${L.items.map(i => `<text x="${+i.x.toFixed(1)}" y="${+i.y.toFixed(1)}" font-family="'${xml(i.font)}', system-ui, sans-serif" font-size="${+i.size.toFixed(1)}" font-weight="${i.weight}" fill="${i.color}" text-anchor="${L.anchor}"${i.track ? ` letter-spacing="${+(i.track * i.size).toFixed(2)}"` : ''}>${xml(i.text)}</text>`).join('')}</g>`;
+function withText(size, id) { const o = opts(size, id), r = P.simpleShapes(o), z = SIZES[size], L = layoutText(r.text, z.W, z.H, o.bg); return {o, r, L, svg: L ? r.svg.replace(/<\/svg>$/, textSvg(L) + '</svg>') : r.svg}; }
+
+let current = null;
+function draw() {
+  const {o, r, L, svg} = withText(S.size, 'bp'), z = SIZES[S.size];
+  current = {svg, pattern:r.svg, L, W:z.W, H:z.H};
+  const t = r.text, light = P.lum(o.bg) > .45;
+  const cls = 'bp-guide' + (light ? ' on-light' : '') + (t.align === 'center' ? ' is-centre' : '') + (t.y + t.h > z.H * .8 ? ' is-low' : '');
+  $('art').innerHTML = svg + (L ? '' : `<div class="${cls}" style="left:${t.x / z.W * 100}%;top:${t.y / z.H * 100}%;width:${t.w / z.W * 100}%;height:${t.h / z.H * 100}%" aria-hidden="true"><span>Text space · not exported</span></div>`);
+  const svgEl = $('art').querySelector('svg');
+  svgEl.setAttribute('role', 'img');
+  svgEl.setAttribute('aria-label', `Pattern preview, ${z.label}, ${PLACES.find(p => p[0] === S.place)[1].toLowerCase()} placement`);
+  // keep tall canvases inside the viewport: width follows the max height
+  $('art').style.width = `min(100%, calc(62vh * ${z.W / z.H}))`;
+  $('dims').textContent = `Simple shapes · ${PLACES.find(p => p[0] === S.place)[1]} · Seed ${S.seed}`;
+  thumbs();
+  save();
+}
+function thumbs() {
+  $('thumbs').innerHTML = Object.entries(SIZES).filter(([k]) => k !== S.size).map(([k, z]) => {
+    const h = Math.round(Math.max(56, Math.min(120, 96 * Math.sqrt(z.H / z.W))));
+    return `<button class="bp-thumb" type="button" data-size="${k}" style="--h:${h}px" aria-label="Switch to ${z.label}">${withText(k, 't' + k).svg}<span>${z.label}</span></button>`;
+  }).join('');
+}
+
+/* ---------- controls ---------- */
+const pressed = (el, on) => el.setAttribute('aria-pressed', on ? 'true' : 'false');
+function placeIcon(k) {
+  const test = {full:()=>1, side:u=>u>.5, corner:(u,v)=>Math.hypot((1-u)*1.4,1-v)<.75, bottom:(u,v)=>v>.5, open:(u,v)=>Math.hypot((u-.5)*1.4,v-.5)>.38}[k];
+  let d = ''; for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) if (test((x + .5) / 7, (y + .5) / 5)) d += `<circle cx="${x * 7 + 6}" cy="${y * 7 + 6}" r="2.6"/>`;
+  return `<svg viewBox="0 0 54 40" aria-hidden="true"><rect width="54" height="40" rx="5" fill="var(--t-sub)"/><g fill="currentColor">${d}</g></svg>`;
+}
+function shapeIcon(k) {
+  if (k === 'split') return `<svg viewBox="-.55 -.55 1.1 1.1" aria-hidden="true" fill="currentColor"><path d="M-.5-.04A.5 .5 0 0 1 .5-.04Z"/><path opacity=".45" d="M-.5 .04A.5 .5 0 0 0 .5 .04Z"/></svg>`;
+  if (k === 'mark') return `<svg viewBox="-.55 -.55 1.1 1.1" aria-hidden="true" fill="currentColor">${P.UNIT.kite}</svg>`;
+  if (k === 'pill') return `<svg viewBox="-1.05 -1.05 2.1 2.1" aria-hidden="true" fill="currentColor">${P.UNIT.pill}</svg>`;
+  return `<svg viewBox="-.55 -.55 1.1 1.1" aria-hidden="true" fill="currentColor">${P.UNIT[k]}</svg>`;
+}
+$('sizes').innerHTML = Object.entries(SIZES).map(([k, z]) => `<button type="button" data-size="${k}">${z.label}</button>`).join('');
+$('places').innerHTML = PLACES.map(([k, n]) => `<button class="bp-place" type="button" data-place="${k}">${placeIcon(k)}${n}</button>`).join('');
+$('shapes').innerHTML = P.SHAPES.map(k => `<button class="tc-chip tc-chip--square" type="button" data-shape="${k}" aria-label="${SHAPE_NAMES[k]}" title="${SHAPE_NAMES[k]}">${shapeIcon(k)}</button>`).join('');
+$('fills').innerHTML = P.FILLS.map(k => `<button class="tc-chip" type="button" data-fill="${k}">${FILL_NAMES[k]}</button>`).join('');
+$('fade').innerHTML = FADES.map(([k, n]) => `<button type="button" data-fade="${k}">${n}</button>`).join('');
+for (const r of [['sc','scale'],['de','density'],['bi','big'],['ed','edge'],['st','strength']]) $(r[0]).value = S[r[1]];
+
+function ui() {
+  const b = B(), c = b.colors;
+  $('brandSel').innerHTML = Object.values(brands).map(x => `<option value="${esc(x.id)}">${esc(x.name)}${x.builtin ? ' (sample)' : ''}</option>`).join('');
+  $('brandSel').value = S.brand;
+  $('brandEdit').disabled = !!b.builtin;
+  $('brandEdit').title = b.builtin ? 'The sample brand can’t be edited. Use New to make your own.' : '';
+  for (const el of $('sizes').children) pressed(el, el.dataset.size === S.size);
+  for (const el of $('places').children) pressed(el, el.dataset.place === S.place);
+  for (const el of $('shapes').children) pressed(el, S.shapes.includes(el.dataset.shape));
+  for (const el of $('fills').children) pressed(el, S.fills.includes(el.dataset.fill));
+  for (const el of $('mode').children) pressed(el, el.dataset.mode === S.mode);
+  for (const el of $('fade').children) pressed(el, el.dataset.fade === S.fade);
+  $('bgSw').innerHTML = ROLES.map(([k, n]) => `<button class="tc-swatch" type="button" data-bg="${k}" style="background:${c[k]}" aria-label="${n} ${c[k]}" title="${n}" aria-pressed="${S.bg === k}"></button>`).join('');
+  const tonal = S.mode === 'tonal';
+  $('shLbl').textContent = tonal ? 'Tint from' : 'Shapes';
+  $('shSw').innerHTML = ROLES.map(([k, n]) => `<button class="tc-swatch" type="button" data-col="${k}" style="background:${c[k]}" aria-label="${n} ${c[k]}" title="${n}" aria-pressed="${tonal ? S.tint === k : S.cols.includes(k)}"${!tonal && k === S.bg ? ' disabled' : ''}></button>`).join('');
+  const ex = SIZES[S.size];
+  $('scale').innerHTML = [1, 2].map(m => `<option value="${m}">${ex.W * m} × ${ex.H * m} px</option>`).join('');
+  $('scale').value = S.exp;
+  $('scO').value = SCALE[S.scale][0]; $('deO').value = Math.round(S.density * 100) + '%'; $('biO').value = BIG[Math.round(S.big * 4)]; $('edO').value = EDGE[Math.round(S.edge * 4)]; $('stO').value = Math.round(S.strength * 100) + '%';
+  $('ov').setAttribute('aria-checked', S.overlap ? 'true' : 'false');
+  $('ovOpts').hidden = !S.overlap;
+  // one-line summaries for the collapsed groups on phones
+  $('sumBrand').textContent = b.name;
+  $('sumText').textContent = S.head.trim() || S.label.trim() || 'None';
+  $('sumPlace').textContent = PLACES.find(p => p[0] === S.place)[1];
+  $('shapeCount').textContent = S.shapes.length + ' on';
+  $('sumShapes').textContent = S.shapes.length + ' on';
+  const fl = S.fills.map(k => FILL_NAMES[k].toLowerCase()).join(', ');
+  $('sumFills').textContent = fl.charAt(0).toUpperCase() + fl.slice(1);
+  $('sumCols').textContent = tonal ? 'Tonal' : 'Full palette';
+  $('sumAdj').textContent = `Scale ${SCALE[S.scale][0]} · Density ${Math.round(S.density * 100)}%`;
+}
+const update = () => { ui(); draw(); };
+const toggle = (arr, k) => arr.includes(k) ? (arr.length > 1 ? arr.filter(x => x !== k) : arr) : [...arr, k];
+
+$('sizes').addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (b) { S.size = b.dataset.size; update(); } });
+$('thumbs').addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (b) { S.size = b.dataset.size; update(); $('sizes').querySelector(`[data-size="${S.size}"]`).scrollIntoView({block:'nearest', inline:'nearest'}); } });
+$('places').addEventListener('click', e => { const b = e.target.closest('[data-place]'); if (b) { S.place = b.dataset.place; if (S.overlap) S.fade = P.FADE_FOR[S.place]; update(); } });
+$('shapes').addEventListener('click', e => { const b = e.target.closest('[data-shape]'); if (b) { S.shapes = toggle(S.shapes, b.dataset.shape); update(); } });
+$('fills').addEventListener('click', e => { const b = e.target.closest('[data-fill]'); if (b) { S.fills = toggle(S.fills, b.dataset.fill); update(); } });
+$('mode').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) { S.mode = b.dataset.mode; update(); } });
+$('fade').addEventListener('click', e => { const b = e.target.closest('[data-fade]'); if (b) { S.fade = b.dataset.fade; update(); } });
+$('bgSw').addEventListener('click', e => { const b = e.target.closest('[data-bg]'); if (!b) return; S.bg = b.dataset.bg; S.cols = S.cols.filter(k => k !== S.bg); if (!S.cols.length) S.cols = ROLES.map(r => r[0]).filter(k => k !== S.bg).slice(0, 2); update(); });
+$('shSw').addEventListener('click', e => { const b = e.target.closest('[data-col]'); if (!b || b.disabled) return; if (S.mode === 'tonal') S.tint = b.dataset.col; else S.cols = toggle(S.cols, b.dataset.col); update(); });
+$('ov').addEventListener('click', () => { S.overlap = !S.overlap; if (S.overlap) S.fade = P.FADE_FOR[S.place]; update(); });
+for (const [id, key] of [['sc','scale'],['de','density'],['bi','big'],['ed','edge'],['st','strength']]) $(id).addEventListener('input', e => { S[key] = +e.target.value; update(); });
+$('scale').addEventListener('change', e => { S.exp = +e.target.value; save(); });
+$('tLabel').value = S.label; $('tHead').value = S.head;
+for (const [id, key] of [['tLabel','label'],['tHead','head']]) $(id).addEventListener('input', e => { S[key] = e.target.value; $('sumText').textContent = S.head.trim() || S.label.trim() || 'None'; draw(); });
+function shuffle() { S.seed = 1 + Math.floor(Math.random() * 99999); if (S.place !== 'full' && S.place !== 'open') S.flip = Math.random() < .5; draw(); }
+$('shuffle').addEventListener('click', shuffle);
+document.addEventListener('keydown', e => { if (e.key.toLowerCase() === 's' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input,select,textarea,dialog')) shuffle(); });
+
+/* ---------- groups collapse on phones, stay open on desktop ---------- */
+const narrow = matchMedia('(max-width:900px)');
+function setGroups() { for (const d of document.querySelectorAll('details.bp-grp')) d.open = !narrow.matches || d.dataset.g === 'place'; }
+setGroups(); narrow.addEventListener('change', setGroups);
+for (const s of document.querySelectorAll('details.bp-grp>summary')) s.addEventListener('click', e => { if (!narrow.matches) e.preventDefault(); });
+
+/* ---------- export ---------- */
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand';
+const fileName = ext => `${slug(B().name)}-pattern-${S.size}-${S.seed}.${ext}`;
+function saveFile(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+$('dlSvg').addEventListener('click', () => saveFile(new Blob([current.svg], {type:'image/svg+xml'}), fileName('svg')));
+$('dlPng').addEventListener('click', () => {
+  const m = S.exp, c = document.createElement('canvas'); c.width = current.W * m; c.height = current.H * m;
+  // The pattern goes in as an image; text is drawn on the canvas so it uses the page's loaded web fonts
+  // (an SVG drawn as an image can't reach them).
+  const {L} = current, svg = current.pattern;
+  const img = new Image(), url = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml'}));
+  $('dlPng').disabled = true;
+  const fontsReady = L ? Promise.all(L.items.map(i => document.fonts.load(`${i.weight} ${i.size}px "${i.font}"`))).catch(() => {}) : Promise.resolve();
+  img.onload = () => fontsReady.then(() => { const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    if (L) { x.scale(m, m); x.textAlign = {start:'left', end:'right', middle:'center'}[L.anchor]; x.textBaseline = 'alphabetic';
+      for (const i of L.items) { x.font = `${i.weight} ${i.size}px "${i.font}", system-ui, sans-serif`; if ('letterSpacing' in x) x.letterSpacing = i.track ? `${i.track * i.size}px` : '0px'; x.fillStyle = i.color; x.fillText(i.text, i.x, i.y); } }
+    c.toBlob(b => { $('dlPng').disabled = false; if (b) saveFile(b, fileName('png')); }, 'image/png'); });
+  img.onerror = () => { $('dlPng').disabled = false; URL.revokeObjectURL(url); };
+  img.src = url;
+});
+
+/* ---------- brands: Social Studio's brand file format (social-studio-brand@1) ---------- */
+let draft = null;
+$('brandSel').addEventListener('change', e => { S.brand = e.target.value; update(); });
+function paintColors() {
+  $('bColors').innerHTML = ROLES.map(([k, n]) => `<div class="bp-colrow"><span>${n}</span><input type="color" data-role="${k}" value="${draft.colors[k]}" aria-label="${n} colour"><input type="text" class="tc-input" data-hex="${k}" value="${draft.colors[k]}" maxlength="7" aria-label="${n} hex"></div>`).join('');
+}
+function openBrand(isNew) {
+  const src = isNew ? {id:'b' + Date.now().toString(36), name:'', colors:{...KITEBASE.colors}, fonts:{heading:'Inter', body:'Inter'}, fontFiles:{}, logo:'', logoDark:''} : JSON.parse(JSON.stringify(B()));
+  draft = src; draft.isNew = isNew;
+  $('bdTitle').textContent = isNew ? 'New brand' : 'Edit brand';
+  $('bName').value = draft.name; $('bWarn').textContent = ''; $('bDel').hidden = isNew;
+  paintColors(); $('bd').showModal();
+}
+$('brandNew').addEventListener('click', () => openBrand(true));
+$('brandEdit').addEventListener('click', () => { if (!B().builtin) openBrand(false); });
+$('bName').addEventListener('input', e => { draft.name = e.target.value; });
+$('bColors').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.role) { draft.colors[t.dataset.role] = t.value.toUpperCase(); t.nextElementSibling.value = t.value.toUpperCase(); }
+  if (t.dataset.hex) { const v = t.value.trim(); if (isHex(v)) { draft.colors[t.dataset.hex] = v.toUpperCase(); t.previousElementSibling.value = v; } }
+});
+function assign(cols) { // same rules as Social Studio: darkest → dark, lightest → light, most vivid → primary, accent, secondary
+  const sat = h => { const n = parseInt(h.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
+  const byL = [...cols].sort((a, b) => P.lum(a) - P.lum(b)), c = draft.colors;
+  c.dark = P.lum(byL[0]) < .08 ? byL[0] : '#111111'; c.light = P.lum(byL[byL.length - 1]) > .75 ? byL[byL.length - 1] : '#FFFFFF';
+  const vivid = cols.filter(x => x !== c.dark && x !== c.light && sat(x) > .25).sort((a, b) => sat(b) - sat(a));
+  if (vivid[0]) c.primary = vivid[0]; if (vivid[1]) c.accent = vivid[1]; if (vivid[2]) c.secondary = vivid[2]; else if (vivid[0]) c.secondary = P.mix(vivid[0], c.light, .55);
+}
+$('bJson').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  try {
+    const j = JSON.parse(await file.text());
+    if (typeof j.name === 'string') draft.name = j.name.slice(0, 40);
+    if (Array.isArray(j.colors)) { const cs = j.colors.filter(isHex).map(x => x.toUpperCase()); if (cs.length) assign(cs); }
+    else if (j.colors && typeof j.colors === 'object') for (const [k] of ROLES) if (isHex(j.colors[k])) draft.colors[k] = j.colors[k].toUpperCase();
+    const font = v => typeof v === 'string' && /^[A-Za-z0-9 ]{1,40}$/.test(v.trim());
+    if (j.fonts) for (const r of ['heading', 'body']) if (font(j.fonts[r])) draft.fonts[r] = j.fonts[r].trim();
+    if (j.fontFiles) for (const r of ['heading', 'body']) if (typeof j.fontFiles[r] === 'string' && j.fontFiles[r].startsWith('data:')) (draft.fontFiles ||= {})[r] = j.fontFiles[r];
+    for (const k of ['logo', 'logoDark']) if (typeof j[k] === 'string' && j[k].startsWith('data:image/')) draft[k] = j[k];
+    $('bName').value = draft.name; $('bWarn').textContent = 'Brand file loaded. Check the colours, then save.'; paintColors();
+  } catch (er) { $('bWarn').textContent = 'That file isn’t a brand file this tool can read.'; }
+});
+const persist = () => store.set('ssBrands', [...store.get('ssBrands', []).filter(b => b && b.id && !brands[b.id] && b.id !== 'kitebase'), ...Object.values(brands).filter(b => !b.builtin)]);
+$('bSave').addEventListener('click', () => {
+  if (!draft.name.trim()) { $('bWarn').textContent = 'Give the brand a name.'; $('bName').focus(); return; }
+  loadBrands(); // pick up anything Social Studio saved since this page loaded
+  const {isNew, ...b} = draft; brands[b.id] = {...b, name:b.name.trim()};
+  if (!persist()) { $('bWarn').textContent = 'This browser’s storage is full, so the brand can’t be kept. Try a brand file with smaller logos.'; return; }
+  S.brand = b.id; draft = null; $('bd').close(); update();
+});
+$('bExport').addEventListener('click', () => { const {isNew, builtin, id, ...rest} = draft; saveFile(new Blob([JSON.stringify({format:'social-studio-brand@1', ...rest}, null, 2)], {type:'application/json'}), `${slug(draft.name)}-brand.json`); });
+$('bCancel').addEventListener('click', () => { draft = null; $('bd').close(); });
+$('bDel').addEventListener('click', () => {
+  if (!confirm(`Delete ${draft.name || 'this brand'}? It will also disappear from Social Studio.`)) return;
+  const id = draft.id; draft = null; loadBrands(); delete brands[id];
+  store.set('ssBrands', store.get('ssBrands', []).filter(b => b && b.id !== id));
+  S.brand = 'kitebase'; $('bd').close(); update();
+});
+// another tab (e.g. Social Studio) changed the brands
+addEventListener('storage', e => { if (e.key === 'ssBrands') { loadBrands(); if (!brands[S.brand]) S.brand = 'kitebase'; update(); } });
+
+update();
+// redraw once the heading font has loaded, so text is measured with the real font
+if (document.fonts) document.fonts.load('800 40px "Plus Jakarta Sans"').then(draw, draw);
+}
+</script>
+<script src="../../js/site.js?v=20261130a"></script>
+</body>
+</html>
