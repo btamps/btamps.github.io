@@ -23,7 +23,7 @@
   if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="css/site.css?v=20261130c">
+<link rel="stylesheet" href="css/site.css?v=20261201b">
 </head>
 <body>
 
@@ -32,7 +32,6 @@
   <div class="nav-right">
     <div class="links" id="links">
       <a href="#work">Work</a>
-      <a href="tools/">Tools</a>
       <a href="#about">About</a>
       <a href="resume/">Resume</a>
       <a href="contact/">Contact</a>
@@ -66,7 +65,12 @@
 <main>
   <section class="wrap" id="work" aria-labelledby="work-h">
     <div class="rule"><h2 class="label" id="work-h" style="margin:0;font-weight:400">01 — Selected work</h2><span class="label" id="count"></span></div>
-    <div class="grid" id="grid"></div>
+    <div class="filters" role="group" aria-label="Filter work">
+      <button type="button" class="filter" data-f="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-f="brand" aria-pressed="false">Brand</button>
+      <button type="button" class="filter" data-f="illustration" aria-pressed="false">Illustration</button>
+    </div>
+    <div class="grid grid--3" id="grid"></div>
   </section>
 
   <section class="wrap" id="about" aria-labelledby="about-h">
@@ -97,7 +101,7 @@
 <footer class="wrap">
   <div class="rule">
     <span class="label">© 2026 Billy Tamplin</span>
-    <span class="label"><a href="#work">Work</a> · <a href="tools/">Tools</a> · <a href="#about">About</a> · <a href="resume/">Résumé</a> · <a href="contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span class="label"><a href="#work">Work</a> · <a href="#about">About</a> · <a href="resume/">Résumé</a> · <a href="contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
 
@@ -105,22 +109,29 @@
 <script>
 {
   /* Projects: set href to the case study URL, or leave "" to show "coming soon".
+     tags: which filters a card shows under (brand, illustration, tools).
      Add video:"name" to play images/name.mp4 (muted, looping) with images/<img>.jpg as the poster.
      Add src:"path" to use another file (e.g. an animated SVG) instead of images/<img>.jpg. */
+  /* Tools are hidden for now: set SHOW_TOOLS to true and add the Tools filter button back to show them */
+  const SHOW_TOOLS = false;
   const projects = [
-    {title:"Highfive", cat:"Brand illustration system", img:"highfive", href:"work/highfive/"},
-    {title:"Cisco Meraki", cat:"Campaigns, ads & launches", img:"meraki", href:"work/meraki/"},
-    {title:"Semi Sweet Designs", cat:"Brand, packaging & ecommerce", img:"semi-sweet", video:"semi-sweet", href:"work/semi-sweet-designs/"},
-    {title:"Chariot", cat:"Trade show booth · Environmental", img:"chariot", src:"images/chariot.svg", href:"work/chariot/"},
-    {title:"Company Perks", cat:"Illustration · Employer brand", img:"company-perks-grid", video:"company-perks-v2", href:"work/company-perks/"},
-    {title:"Cooper Icon Set", cat:"Iconography · 120+ icons", img:"cooper", href:"work/cooper-icon-set/"},
-    {title:"Looker", cat:"Event landing page · Web design", img:"looker", href:"work/looker/"}
-  ];
+    {title:"Highfive", cat:"Brand illustration system", img:"highfive", href:"work/highfive/", tags:["brand","illustration"]},
+    {title:"Cisco Meraki", cat:"Campaigns, ads & launches", img:"meraki", href:"work/meraki/", tags:["brand"]},
+    {title:"Chariot", cat:"Trade show booth · Environmental", img:"chariot", src:"images/chariot.svg", href:"work/chariot/", tags:["brand"]},
+    {title:"Semi Sweet Designs", cat:"Brand, packaging & ecommerce", img:"semi-sweet", video:"semi-sweet", href:"work/semi-sweet-designs/", tags:["brand"]},
+    {title:"Cooper Icon Set", cat:"Iconography · 120+ icons", img:"cooper", href:"work/cooper-icon-set/", tags:["illustration"]},
+    {title:"Company Perks", cat:"Illustration · Employer brand", img:"company-perks-grid", video:"company-perks-v2", href:"work/company-perks/", tags:["illustration"]},
+    {title:"Looker", cat:"Event landing page · Web design", img:"looker", href:"work/looker/", tags:["brand"]},
+    {title:"Social Studio", cat:"On-brand social graphic generator", img:"social-studio", href:"tools/social-studio/", tags:["tools"], kind:"Tool"},
+    {title:"Brand Pattern Generator", cat:"On-brand backgrounds from brand shapes", img:"brand-pattern-generator", href:"tools/brand-pattern-generator/", tags:["tools"], kind:"Tool"},
+    {title:"Brand Asset Manager", cat:"Shared brand library with versions · Demo", img:"brand-asset-manager", href:"tools/brand-asset-manager/", tags:["tools"], kind:"Tool"},
+    {title:"Swipe File", cat:"Design reference library · Demo", img:"swipe-file", href:"tools/swipe-file/", tags:["tools"], kind:"Tool"}
+  ].filter(p => SHOW_TOOLS || !p.tags.includes('tools'));
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   document.getElementById('grid').innerHTML = projects.map(p => `
-    <a class="card" href="${p.href || '#work'}" ${p.href ? '' : 'data-soon'}>
+    <a class="card" href="${p.href || '#work'}" data-tags="${p.tags.join(' ')}" ${p.href ? '' : 'data-soon'}>
       <div class="meta">
-        <span class="label">Case study</span>
+        <span class="label">${p.kind || 'Case study'}</span>
         <h3>${p.title}${arrow}</h3>
         <span class="cat">${p.cat}</span>
       </div>
@@ -147,7 +158,25 @@
     }), {threshold: 0.25});
     vids.forEach(v => vo.observe(v));
   }
-  document.getElementById('count').textContent = String(projects.length).padStart(2,'0') + ' projects';
+  /* Filters: show only cards tagged with the chosen filter */
+  const cards = [...document.querySelectorAll('#grid .card')], count = document.getElementById('count');
+  const btns = [...document.querySelectorAll('.filters .filter')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (f, first) => {
+    let n = 0;
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+    cards.forEach(c => {
+      const on = f === 'all' || c.dataset.tags.split(' ').includes(f);
+      c.hidden = !on;
+      if (on) { n++; if (!still && !first) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } }
+    });
+    count.textContent = String(n).padStart(2,'0') + (n === 1 ? ' project' : ' projects');
+    /* Rows of 2 large then 3 small, counted over the cards that are showing */
+    cards.filter(c => !c.hidden).forEach((c, i) => c.classList.toggle('card--lg', i % 5 < 2));
+  };
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.f)));
+  cards.forEach(c => c.addEventListener('animationend', () => c.classList.remove('pop')));
+  show('all', true);
 }
 </script>
 <script src="js/site.js?v=20261130a"></script>

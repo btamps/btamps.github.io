@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Asset Manager | Billy Tamplin, Brand & Marketing Designer</title>
+<meta name="description" content="Brand Asset Manager: one shared library for a team's logos, colours, fonts, templates and campaign files, with versions so nobody uses an old logo. Designed and built by Billy Tamplin.">
+<link rel="canonical" href="https://billytamplin.com/tools/brand-asset-manager/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Billy Tamplin">
+<meta property="og:title" content="Brand Asset Manager | Billy Tamplin, Brand & Marketing Designer">
+<meta property="og:description" content="One shared library for a team's brand files, with versions so nobody uses an old logo.">
+<meta property="og:url" content="https://billytamplin.com/tools/brand-asset-manager/">
+<meta property="og:image" content="https://billytamplin.com/images/brand-asset-manager.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@700;800&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before paint: saved choice, else OS preference */
+  (function(){var t;try{t=localStorage.getItem('bt-theme')}catch(e){}
+  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t;})();
+</script>
+<link rel="stylesheet" href="../../css/site.css?v=20261201b">
+<link rel="stylesheet" href="../tools.css?v=2">
+<style>
+/* BRAND ASSET MANAGER. Layout only: tokens and controls come from tools/tools.css.
+   Figma: https://www.figma.com/design/IxJuAF6k3e8BEdhA85fNeB (page "Tool UI": Library, Asset detail, Upload).
+   Three views on one page, picked by the URL hash: #/ library, #/asset/<id>, #/upload. */
+.ss,.ss *{box-sizing:border-box;min-width:0}
+.ss [hidden]{display:none!important}
+.ss{font-size:15px;line-height:1.45}
+.ss h2,.ss h3,.ss p{margin:0}
+
+/* Top bar */
+.bam-top{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--t-line)}
+.bam-brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:inherit}
+.bam-brand b{font:700 17px/1 var(--t-font);letter-spacing:-.01em}
+.bam-brand .bam-sep{width:1px;height:20px;background:var(--t-line);margin:0 2px}
+.bam-ws{display:flex;align-items:center;gap:8px;font:600 14px/1 var(--t-font)}
+.bam-ws i{width:10px;height:10px;border-radius:50%;background:#FF6A47}
+.bam-search{position:relative;flex:1;max-width:520px;margin-inline:auto}
+.bam-search svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--t-muted);pointer-events:none}
+.bam-search .tc-input{padding-left:36px;padding-right:40px;background:var(--t-sub);border-color:transparent}
+.bam-search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:400 11px/1 var(--t-mono);color:var(--t-muted);border:1px solid var(--t-line);border-radius:4px;padding:3px 6px;background:var(--t-panel)}
+.bam-role{width:auto;flex:none}
+
+/* Library: sidebar + main */
+.bam-lib{display:grid;grid-template-columns:248px minmax(0,1fr)}
+.bam-side{border-right:1px solid var(--t-line);padding:20px;display:grid;gap:24px;align-content:start}
+.bam-side .tc-seg{display:flex}
+.bam-note{font-size:13px;color:var(--t-muted);margin-top:8px!important}
+.bam-filters-btn{display:none}
+.bam-main{padding:20px 24px 48px;display:grid;gap:28px;align-content:start}
+.bam-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bam-bar h2{font:700 26px/1.1 var(--t-display);letter-spacing:-.02em;margin-right:auto!important;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bam-bar h2 small{font:400 12px/1 var(--t-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted)}
+.bam-bar .tc-select{width:auto}
+
+/* Change notices */
+.bam-notice{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:12px;background:var(--t-accent-soft)}
+.bam-notice::before{content:"";align-self:stretch;width:4px;border-radius:2px;background:var(--t-accent);flex:none}
+.bam-notice div{flex:1 1 320px;display:grid;gap:4px}
+.bam-notice small{font:400 11px/1.4 var(--t-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t-accent-ink)}
+.bam-notice .tc-btn--ghost{border-color:transparent;background:none}
+
+/* Sections and cards */
+.bam-sec{display:grid;gap:12px}
+.bam-sec h3{font:600 16px/1.2 var(--t-font);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bam-sec h3 small{font:400 12px/1 var(--t-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted)}
+.bam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px 16px}
+.bam-card{display:grid;gap:8px;text-decoration:none;color:inherit}
+.bam-thumb{aspect-ratio:274/171;border-radius:12px;overflow:hidden;border:1px solid var(--t-line);background:var(--t-sub);transition:transform .2s ease,box-shadow .2s ease}
+.bam-thumb svg,.bam-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.bam-card:hover .bam-thumb{transform:translateY(-2px);box-shadow:0 8px 20px -12px rgb(0 0 0/.35)}
+.bam-card .bam-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.bam-card b{font:500 15px/1.3 var(--t-font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bam-meta{display:flex;align-items:center;gap:8px;font:400 12px/1 var(--t-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted);flex-wrap:wrap}
+.bam-card.is-old .bam-thumb{opacity:.6}
+
+/* Status badges: Current, Outdated, Archived, Draft */
+.bam-st{display:inline-flex;align-items:center;gap:6px;flex:none}
+.bam-st::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.bam-st--current{background:color-mix(in srgb,var(--t-ok) 12%,transparent);color:var(--t-ok)}
+.bam-st--outdated,.bam-st--draft{background:color-mix(in srgb,var(--t-warn) 12%,transparent);color:var(--t-warn)}
+
+/* Archived campaign strip */
+.bam-arch{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px dashed var(--t-line);border-radius:12px;color:var(--t-muted);font-size:14px;flex-wrap:wrap}
+.bam-arch span{flex:1}
+
+/* List view */
+.bam-list{display:grid;border-top:1px solid var(--t-line)}
+.bam-li{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--t-line);text-decoration:none;color:inherit}
+.bam-li .bam-thumb{border-radius:8px}
+.bam-li:hover b{text-decoration:underline;text-underline-offset:3px}
+.bam-li div{display:grid;gap:6px}
+.bam-empty{padding:48px 0;text-align:center;color:var(--t-muted)}
+
+/* Asset detail */
+.bam-crumbs{display:flex;gap:8px;padding:16px 24px 0;font-size:14px;color:var(--t-muted);flex-wrap:wrap}
+.bam-crumbs a{color:inherit;text-decoration:none}.bam-crumbs a:hover{color:var(--t-ink)}
+.bam-crumbs span:last-child{color:var(--t-ink)}
+.bam-detail{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;padding:16px 24px 48px;align-items:start}
+.bam-prev{display:grid;gap:12px}
+.bam-stage{aspect-ratio:968/560;border-radius:16px;background:var(--t-sub);display:grid;place-items:center;padding:7% 11%;overflow:hidden}
+.bam-stage>div{width:100%;height:100%;border-radius:clamp(10px,2vw,24px);overflow:hidden;display:grid;place-items:center;transition:background-color .2s}
+.bam-stage svg,.bam-stage img{display:block;width:100%;height:100%;object-fit:contain}
+.bam-stage.is-full{padding:0}.bam-stage.is-full>div{border-radius:0}
+.bam-pbar .tc-seg{flex:none}.bam-pbar .tc-seg button{white-space:nowrap}
+.bam-pbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.bam-info{border:1px solid var(--t-line);border-radius:12px;padding:14px 16px}
+.bam-side2{display:grid;gap:22px}
+.bam-head{display:grid;gap:8px}
+.bam-head .bam-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bam-head h2{font:800 28px/1.05 var(--t-display);letter-spacing:-.03em}
+.bam-dl{padding:16px;display:grid;gap:14px}
+.bam-dl .tc-seg{display:flex}
+.bam-dl .bam-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bam-vh{display:grid;gap:10px}
+.bam-vh header{display:flex;justify-content:space-between}
+.bam-ver{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:1px solid var(--t-line);border-radius:12px;background:var(--t-panel);text-align:left;width:100%}
+.bam-ver[aria-pressed=true]{border-color:var(--t-ink);box-shadow:inset 0 0 0 1px var(--t-ink)}
+.bam-ver .bam-thumb{border-radius:6px;border:0}
+.bam-ver div{display:grid;gap:4px;font-size:14px}
+.bam-ver .bam-row{display:flex;align-items:center;gap:8px}
+.bam-ver .bam-row b{font-weight:600}
+.bam-ver .bam-row .bam-meta{margin-left:auto}
+.bam-ver .bam-warn{color:var(--t-warn)}
+.bam-ver.is-archived .bam-thumb{opacity:.5}
+
+/* Upload */
+.bam-up{max-width:1040px;margin:0 auto;padding:32px 24px 48px;display:grid;gap:24px}
+.bam-up>header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bam-up>header div{display:grid;gap:6px}
+.bam-up h2{font:800 28px/1.05 var(--t-display);letter-spacing:-.03em}
+.bam-up>header p{color:var(--t-muted)}
+.bam-cols{display:grid;grid-template-columns:minmax(0,556fr) minmax(0,460fr);gap:24px;align-items:start}
+.bam-drop{display:grid;place-items:center;gap:6px;text-align:center;padding:36px 16px;border:1.5px dashed var(--t-line);border-radius:16px;background:var(--t-sub);cursor:pointer;transition:border-color .15s,background-color .15s}
+.bam-drop:hover,.bam-drop.is-over{border-color:var(--t-accent);background:var(--t-accent-soft)}
+.bam-drop svg{width:22px;height:22px}
+.bam-drop small{color:var(--t-muted);font-size:13px}
+.bam-files{display:grid;gap:8px;margin-top:12px}
+.bam-file{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--t-line);border-radius:12px}
+.bam-file .bam-thumb{border-radius:6px;border:0}
+.bam-file div{display:grid;gap:4px}
+.bam-file b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bam-form{padding:20px;display:grid;gap:18px}
+.bam-form .bam-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bam-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border:1px solid var(--t-line);border-radius:var(--t-r);min-height:48px}
+.bam-tags input{flex:1;min-width:90px;border:0;background:none;outline:none;font-size:15px;padding:0 6px}
+.bam-tags .tc-chip::after{content:"×";color:var(--t-muted);margin-left:2px}
+.bam-rep{padding:14px;border-radius:12px;background:var(--t-accent-soft);display:grid;gap:12px}
+.bam-rep header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.bam-toggle{width:36px;height:22px;border-radius:11px;border:0;background:var(--t-line);position:relative;flex:none;padding:0}
+.bam-toggle::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgb(0 0 0/.2)}
+.bam-toggle[aria-checked=true]{background:var(--t-accent)}
+.bam-toggle[aria-checked=true]::after{transform:translateX(14px)}
+.bam-repcard{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:10px;background:var(--t-panel);border:1px solid var(--t-line)}
+.bam-repcard .bam-thumb{border-radius:4px;border:0}
+.bam-repcard div{display:grid;gap:4px}
+.bam-steps{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
+.bam-steps li{display:grid;grid-template-columns:16px 1fr;gap:8px}
+.bam-steps svg{width:16px;height:16px;margin-top:2px;color:var(--t-ok)}
+.bam-form .tc-seg{display:flex}
+.bam-hint{font-size:13px;color:var(--t-muted)}
+
+/* Phones and tablets */
+@media (max-width:1000px){
+  .bam-detail{grid-template-columns:1fr}
+  .bam-cols{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .bam-top{flex-wrap:wrap}
+  .bam-search{order:3;flex-basis:100%;max-width:none}
+  .bam-brand{flex-basis:100%}
+  .bam-role{flex:1}
+  .bam-lib{grid-template-columns:1fr}
+  .bam-side{border-right:0;border-bottom:1px solid var(--t-line);padding:12px 16px}
+  .bam-filters-btn{display:inline-flex;justify-self:start}
+  .bam-side:not(.is-open)>:not(.bam-filters-btn){display:none}
+  .bam-main{padding:20px 16px 40px}
+  .bam-notice{flex-wrap:wrap}
+  .bam-li{grid-template-columns:72px minmax(0,1fr)}
+  .bam-li>:nth-child(n+3){display:none}
+}
+@media (max-width:520px){
+  .bam-ws,.bam-brand .bam-sep{display:none}
+  .bam-up-btn span{display:none}
+  .bam-grid{grid-template-columns:1fr 1fr;gap:18px 10px}
+  .bam-card b{font-size:14px}
+  .bam-card .bam-row .bam-st{display:none}
+  .bam-form .bam-two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.bam-thumb,.bam-card:hover .bam-thumb{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="../../" aria-label="Billy Tamplin, home">Billy Tamplin<i></i></a>
+  <div class="nav-right">
+    <div class="links" id="links">
+      <a href="../../#work">Work</a>
+      <a href="../" aria-current="page">Tools</a>
+      <a href="../../#about">About</a>
+      <a href="../../resume/">Resume</a>
+      <a href="../../contact/">Contact</a>
+      <button class="iconbtn" id="theme" type="button" aria-label="Toggle dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+    <button class="iconbtn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="wrap tool-top"><div class="rule"><a class="label" href="../">← All tools</a><span class="label">Tool · Demo</span></div></div>
+
+<header class="wrap tool-intro">
+  <h1>Brand Asset Manager<em>.</em></h1>
+  <p>One shared library for a team’s logos, colours, fonts, templates and campaign files. Every asset keeps its version history, so when the logo changes the old files are marked Outdated and point to the new one, and last year’s campaign is archived instead of reused.</p>
+  <p style="margin-top:10px;font-size:14px">Try uploading a file to replace one. Changes stay in your browser. The sample brand, Kitebase, is fictional. <button type="button" class="tc-btn tc-btn--link" id="reset" style="font-size:14px;min-height:0">Reset demo</button></p>
+</header>
+
+<div class="tool-full"><div class="ss" id="app">
+  <div class="bam-top">
+    <a class="bam-brand" href="#/" aria-label="Brand Assets, all assets">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="5" y="1" width="16" height="16" rx="4" fill="#F2602F"/><rect x="1" y="5" width="16" height="16" rx="4" fill="currentColor"/></svg>
+      <b>Brand Assets</b><span class="bam-sep"></span><span class="bam-ws"><i></i>Kitebase</span>
+    </a>
+    <label class="bam-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input class="tc-input" id="q" type="search" placeholder="Search assets, tags, campaigns" aria-label="Search assets, tags, campaigns" autocomplete="off"><kbd>/</kbd>
+    </label>
+    <select class="tc-input tc-select bam-role" id="role" aria-label="Viewing as">
+      <option value="admin">Viewing as: Brand admin</option>
+      <option value="team">Viewing as: Marketing team</option>
+    </select>
+    <a class="tc-btn tc-btn--primary bam-up-btn" id="upBtn" href="#/upload"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Upload</span></a>
+  </div>
+  <div id="view"></div>
+</div></div><!-- /.ss /.tool-full -->
+
+<footer class="wrap">
+  <div class="rule">
+    <span class="label">© 2026 Billy Tamplin</span>
+    <span class="label"><a href="../../#work">Work</a> · <a href="../">Tools</a> · <a href="../../#about">About</a> · <a href="../../resume/">Résumé</a> · <a href="../../contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id), view = $('view');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = m => window.btToast ? btToast(m) : alert(m);
+
+/* ---------- Kitebase (fictional sample brand) ---------- */
+const K = {blue:'#3047F5', peri:'#9DA9FF', orange:'#FF6A47', navy:'#11132F', mist:'#F1F3FC', lav:'#E4E6F6'};
+const JAKARTA = "'Plus Jakarta Sans',Figtree,sans-serif";
+let uid = 0;
+/* Kite mark in a 40×48 box; the spars are cut out with a mask so they stay transparent in downloads */
+const kite = (x, y, s, fill) => { const id = 'k' + (++uid);
+  return `<g transform="translate(${x} ${y}) scale(${s})"><mask id="${id}"><path d="M20 0 38 15 20 47 2 15Z" fill="#fff"/><path d="M20 0V47M2 15H38" stroke="#000" stroke-width="2.6"/></mask>
+  <g mask="url(#${id})"><path d="M20 0 38 15 20 47 2 15Z" fill="${fill}"/><path d="M20 0 38 15 20 47Z" fill="#fff" opacity=".14"/></g></g>`; };
+/* Logo lockup centred in a w×h box */
+const lockup = (w, h, word, kc, font = JAKARTA, weight = 800, scale = 1) => {
+  const fs = 30 * scale, kw = 32 * scale, gap = 10 * scale, tw = fs * 4.15, total = kw + gap + tw, x = (w - total) / 2;
+  return kite(x, h / 2 - 20 * scale, .8 * scale, kc) +
+    `<text x="${x + kw + gap}" y="${h / 2 + fs * .36}" font-family="${font}" font-weight="${weight}" font-size="${fs}" letter-spacing="-.5" fill="${word}">kitebase</text>`; };
+const svg = (inner, bg, w = 274, h = 171) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">${bg ? `<rect width="${w}" height="${h}" fill="${bg}"/>` : ''}${inner}</svg>`;
+const promo = (bg, fg, pill, lines, ghost) =>
+  `<g opacity="${ghost}">${kite(150, -10, 3.2, fg === '#fff' ? '#fff' : K.blue)}</g>` +
+  `<rect x="18" y="18" width="${pill.length * 4.6 + 16}" height="14" rx="7" fill="${bg === K.orange ? '#fff' : K.orange}" fill-opacity="${bg === K.orange ? .22 : 1}"/><text x="26" y="28" font-family="${JAKARTA}" font-weight="700" font-size="7.5" fill="#fff">${pill}</text>` +
+  lines.map((l, i) => `<text x="18" y="${62 + i * 22}" font-family="${JAKARTA}" font-weight="800" font-size="22" letter-spacing="-.6" fill="${fg}">${l}</text>`).join('');
+const deckArt = bar => `<rect x="38" y="34" width="198" height="90" rx="3" fill="#fff" filter="drop-shadow(0 2px 4px rgb(0 0 0/.12))"/><rect x="52" y="48" width="${bar}" height="8" rx="4" fill="${K.blue}"/>` +
+  [66, 76, 86].map((y, i) => `<rect x="52" y="${y}" width="${150 - i * 16}" height="3.5" rx="2" fill="${K.lav}"/>`).join('') + kite(52, 104, .2, K.orange) + `<text x="62" y="113" font-family="${JAKARTA}" font-weight="800" font-size="8" fill="${K.navy}">kitebase</text>`;
+const ico = (x, y, d) => `<path transform="translate(${x} ${y})" d="${d}" fill="none" stroke="${K.blue}" stroke-width="2" stroke-linecap="round"/>`;
+
+/* Every artwork, by key. opts.colour = full | navy | white, used by the logo files */
+const ART = {
+  logo: o => svg(lockup(274, 171, o.word || K.navy, o.kite || K.orange), o.bg ?? '#fff'),
+  logoRev: o => svg(lockup(274, 171, o.word || '#fff', o.kite || K.orange), o.bg ?? K.navy),
+  mark: o => svg(kite(113, 55, 1.2, o.kite || K.orange), o.bg ?? K.mist),
+  logoV2: o => svg(lockup(274, 171, o.word || K.navy, o.kite || K.orange, 'Poppins,sans-serif', 600, .95), o.bg ?? '#fff'),
+  palette: () => svg([K.blue, K.peri, K.orange, K.navy, K.mist].map((c, i) => `<rect x="${i * 54.8}" width="55" height="171" fill="${c}"/>`).join('')),
+  type: () => svg(`<text x="24" y="104" font-family="${JAKARTA}" font-weight="800" font-size="78" letter-spacing="-3" fill="${K.navy}">Aa</text><text x="26" y="138" font-family="${JAKARTA}" font-weight="700" font-size="13" fill="${K.blue}">Plus Jakarta Sans</text>`, '#fff'),
+  icons: () => svg(ico(46, 40, 'M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm6 14 6 6') + ico(110, 38, 'M12 0v24M0 12h24') + ico(170, 42, 'M0 2h24M4 10h16M8 18h8') +
+    ico(48, 102, 'M0 14 14 0M4 0h10v10') + ico(110, 98, 'M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm6 14 6 6') + ico(170, 96, 'M12 0v24M0 12h24'), K.mist),
+  hero: () => svg(promo(K.blue, '#fff', 'Spring Launch 2026', ['Ship docs your', 'team will read'], .14), K.blue),
+  social: () => svg(promo(K.navy, '#fff', 'Spring Launch 2026', ['Write once.', 'Publish', 'everywhere.'], .1), K.navy),
+  email: () => svg(promo(K.mist, K.navy, 'Spring Launch 2026', ['New: shared', 'docs spaces'], .05), K.mist),
+  deck: () => svg(deckArt(90), K.lav),
+  slides: () => svg(deckArt(120), K.mist),
+  hero25: () => svg(promo(K.orange, '#fff', 'Spring Launch 2025', ['Docs, finally', 'done.'], .18), K.orange),
+  social25: () => svg(promo(K.orange, '#fff', 'Spring Launch 2025', ['Your wiki,', 'minus the mess.'], .18), K.orange),
+  web25: () => svg(promo(K.orange, '#fff', 'Webinar series 2025', ['Docs, finally', 'done.'], .18), K.orange),
+  web26: () => svg(promo(K.mist, K.navy, 'Webinar series 2026', ['Live: docs that', 'write themselves'], .05), K.mist),
+  sig: () => svg(`${kite(40, 58, .55, K.orange)}<text x="72" y="74" font-family="${JAKARTA}" font-weight="800" font-size="13" fill="${K.navy}">Priya Raman</text><text x="72" y="92" font-family="Figtree,sans-serif" font-size="10" fill="#6B6B68">Head of Content · Kitebase</text><rect x="72" y="104" width="120" height="3" rx="1.5" fill="${K.lav}"/>`, '#fff'),
+  file: o => svg(`<text x="137" y="96" text-anchor="middle" font-family="DM Mono,monospace" font-size="22" fill="#6B6B68">${esc(o.ext || 'FILE')}</text>`, '#EEEEEC')
+};
+const art = (key, o = {}) => key && key.startsWith('data:') ? `<img src="${key}" alt="">` : (ART[key] || ART.file)(o);
+
+/* ---------- Seed library ---------- */
+const COLLS = [['logos','Logos'],['colours','Colours'],['type','Typography'],['icons','Icons'],['campaigns','Campaigns'],['templates','Templates']];
+const CAMPS = {spring26:{name:'Spring Launch 2026', note:'Campaign · live until 30 Jun'}, webinar:{name:'Webinar series', note:'Campaign · ongoing'}, spring25:{name:'Spring Launch 2025', archived:'2026-01-12'}};
+const LOGO_USE = 'Use the full logo on white or light backgrounds and the reversed logo on navy or brand blue. Keep clear space equal to the kite’s width on every side. Smallest size: 96 px wide on screen, 24 mm in print.';
+const v = (n, status, date, thumb, note, extra) => ({n, status, date, thumb, note, ...extra});
+const SEED = [
+  {id:'logo', name:'Kitebase logo', coll:'logos', formats:['SVG','PNG','PDF','EPS'], logo:true, usage:LOGO_USE, tags:['logo','wordmark'],
+   used:['spring26','Brand slide template','webinar','Email signature'], spec:'1 colour + 1 accent · 24 KB',
+   versions:[v(1,'archived','2021-05-01','mark','Original kite mark, no wordmark.'), v(2,'outdated','2024-06-04','logoV2','Wordmark in Poppins.'), v(3,'current','2026-03-12','logo','Wordmark now set in Plus Jakarta Sans. Kite mark redrawn with thinner spars.')]},
+  {id:'logo-rev', name:'Logo, reversed', coll:'logos', formats:['SVG','PNG','PDF','EPS'], logo:true, rev:true, usage:LOGO_USE, tags:['logo','dark'], used:['spring26'], spec:'1 colour + 1 accent · 24 KB',
+   versions:[v(2,'outdated','2024-06-04','logoV2','Wordmark in Poppins.',{o:{bg:K.navy, word:'#fff'}}), v(3,'current','2026-03-12','logoRev','Matches the new logo, for navy and brand blue backgrounds.')]},
+  {id:'mark', name:'Kite mark', coll:'logos', formats:['SVG','PNG','PDF'], logo:true, mark:true, usage:'Use the kite on its own only where the name is already on screen: app icons, avatars, favicons. Minimum 16 px.', tags:['logo','icon','avatar'], used:['Product icon set'], spec:'1 colour · 4 KB',
+   versions:[v(2,'outdated','2024-06-04','mark','Thicker spars.'), v(3,'current','2026-03-12','mark','Redrawn with thinner spars.')]},
+  {id:'hero26', name:'Hero, web', coll:'campaigns', camp:'spring26', formats:['PNG','SVG','Figma'], tags:['web','hero','launch'], used:['kitebase.com homepage'], spec:'PNG · 2400 × 1500',
+   usage:'Homepage and launch page hero. Keep the headline in the top-left third; the kite can crop off the edge.', versions:[v(1,'current','2026-03-06','hero','First release.')]},
+  {id:'social26', name:'Social, square', coll:'campaigns', camp:'spring26', formats:['PNG','Figma'], tags:['social','launch','instagram'], used:['LinkedIn','Instagram'], spec:'PNG · 1080 × 1080',
+   usage:'For LinkedIn and Instagram feed posts. Pair with the launch copy in the campaign brief.', versions:[v(1,'current','2026-03-05','social','First release.')]},
+  {id:'email26', name:'Email header', coll:'campaigns', camp:'spring26', formats:['PNG','Figma'], tags:['email','launch'], used:['Launch email'], spec:'PNG · 1200 × 400',
+   usage:'Top of launch emails. Export at 2× (1200 px) and set to 600 px wide in the email.', versions:[v(1,'current','2026-03-04','email','First release.')]},
+  {id:'deck26', name:'Launch deck', coll:'campaigns', camp:'spring26', formats:['PPTX','PDF','Figma'], tags:['slides','sales','launch'], used:['Sales kickoff'], spec:'PPTX · 24 slides',
+   usage:'For customer calls and the sales kickoff. Duplicate it, don’t edit the master.', versions:[v(1,'current','2026-03-02','deck','First release.')]},
+  {id:'web-header', name:'Webinar header', coll:'campaigns', camp:'webinar', formats:['PNG','Figma'], tags:['webinar','email'], used:['6 emails'], spec:'PNG · 2400 × 800',
+   usage:'Header for webinar invite and reminder emails.', versions:[v(1,'current','2025-09-10','web25','First webinar series.')]},
+  {id:'web-slides', name:'Webinar slides', coll:'templates', camp:'webinar', formats:['PPTX','Figma'], tags:['webinar','slides'], used:['webinar'], spec:'PPTX · 12 slides',
+   usage:'Title, speaker and Q&A slides for every webinar.', versions:[v(1,'current','2025-10-01','slides','First release.')]},
+  {id:'hero25', name:'Hero, web', coll:'campaigns', camp:'spring25', formats:['PNG'], tags:['web','hero'], used:[], spec:'PNG · 2400 × 1500', usage:'Archived with the Spring Launch 2025 campaign.', versions:[v(1,'archived','2025-03-03','hero25','Spring 2025 launch.')]},
+  {id:'social25', name:'Social, square', coll:'campaigns', camp:'spring25', formats:['PNG'], tags:['social'], used:[], spec:'PNG · 1080 × 1080', usage:'Archived with the Spring Launch 2025 campaign.', versions:[v(1,'archived','2025-03-03','social25','Spring 2025 launch.')]},
+  {id:'palette', name:'Kitebase palette', coll:'colours', formats:['ASE','PDF','JSON'], tags:['colour','palette'], used:['Everything'], spec:'5 colours',
+   usage:`Kite Blue ${K.blue} · Periwinkle ${K.peri} · Signal Orange ${K.orange} · Night ${K.navy} · Mist ${K.mist}. Blue leads; orange is for one accent per layout.`,
+   versions:[v(2,'outdated','2024-06-04','palette','Orange was #FF5A36.'), v(3,'current','2026-03-12','palette','Softer orange that passes contrast with white text at 24 px and up.')]},
+  {id:'font', name:'Plus Jakarta Sans', coll:'type', formats:['OTF','WOFF2'], tags:['font','typeface'], used:['Everything'], spec:'ExtraBold + Bold · OFL licence',
+   usage:'Headlines in ExtraBold, tight letter spacing (−2%). Body text stays in the system font.', versions:[v(1,'outdated','2021-05-01','type','Poppins SemiBold.'), v(2,'current','2026-03-12','type','Switched to Plus Jakarta Sans.')]},
+  {id:'icons', name:'Product icon set', coll:'icons', formats:['SVG','Figma'], tags:['icons','ui'], used:['Product','Help centre'], spec:'SVG · 48 icons · 24 px grid',
+   usage:'2 px stroke on a 24 px grid, round caps. Use Kite Blue or Night, never orange.', versions:[v(4,'current','2026-01-20','icons','Added 6 icons for shared spaces.')]},
+  {id:'slides', name:'Brand slide template', coll:'templates', formats:['PPTX','Figma'], tags:['slides','template'], used:['Sales','Recruiting'], spec:'PPTX · 30 layouts',
+   usage:'Start every deck here so fonts and colours are already set.', versions:[v(1,'outdated','2024-06-04','slides','Poppins version.'), v(2,'current','2026-03-12','deck','New logo and type.')]},
+  {id:'sig', name:'Email signature', coll:'templates', formats:['HTML','PNG'], tags:['email','signature'], used:['Everyone'], spec:'HTML · 600 px',
+   usage:'Paste into Gmail settings → Signature. Keep it to name, title and the kite.', versions:[v(1,'current','2025-11-03','sig','First release.')]}
+];
+
+/* ---------- State (kept in this browser) ---------- */
+const KEY = 'bamDemo@1';
+const fresh = () => ({assets: JSON.parse(JSON.stringify(SEED)), dismissed: [], downloads: {}, notices: [], role: 'admin'});
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { S = fresh(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Browser storage is full, so this change won’t be kept.'); } };
+const ui = {coll: 'all', camps: [], formats: [], show: 'current', sort: 'updated', layout: 'grid', archived: false, q: ''};
+
+const cur = a => a.versions.find(x => x.status === 'current' || x.status === 'draft') || a.versions[a.versions.length - 1];
+const byId = id => S.assets.find(a => a.id === id);
+const isAdmin = () => S.role === 'admin';
+const visibleAsset = a => isAdmin() || cur(a).status !== 'draft';
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const d = iso => { const [y, m, dd] = iso.split('-'); return {full: `${+dd} ${MONTHS[m - 1]} ${y}`, short: `${MONTHS[m - 1]} ${y}`, year: y}; };
+const collName = id => (COLLS.find(c => c[0] === id) || [, id])[1];
+const badge = st => `<span class="tc-badge bam-st bam-st--${st}">${st}</span>`;
+const today = () => new Date().toISOString().slice(0, 10);
+
+/* ---------- Library ---------- */
+function matches(a) {
+  if (!visibleAsset(a)) return false;
+  if (ui.coll !== 'all' && a.coll !== ui.coll) return false;
+  if (ui.camps.length && !ui.camps.includes(a.camp)) return false;
+  if (ui.formats.length && !ui.formats.some(f => a.formats.includes(f))) return false;
+  if (ui.q) { const hay = [a.name, collName(a.coll), a.camp && CAMPS[a.camp].name, ...a.tags, ...a.formats].join(' ').toLowerCase();
+    if (!ui.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false; }
+  return true;
+}
+const archivedCamp = a => a.camp && CAMPS[a.camp].archived;
+/* One card per asset (its current version), or one per version with "All versions" */
+function entries(list) {
+  const out = [];
+  for (const a of list) {
+    if (ui.show === 'all') [...a.versions].reverse().forEach(x => out.push({a, ver: x}));
+    else out.push({a, ver: cur(a)});
+  }
+  return ui.sort === 'name' ? out.sort((x, y) => x.a.name.localeCompare(y.a.name) || y.ver.n - x.ver.n)
+                            : out.sort((x, y) => y.ver.date.localeCompare(x.ver.date));
+}
+const card = ({a, ver}) => {
+  const old = ver.status !== 'current' && ver.status !== 'draft', href = `#/asset/${a.id}${ver !== cur(a) ? '/v' + ver.n : ''}`;
+  const meta = `<span class="tc-badge">${esc(a.camp && a.coll === 'campaigns' ? 'Campaign' : collName(a.coll).replace(/s$/, ''))}</span>${a.versions.length > 1 || ver.n > 1 ? `v${ver.n} · ` : ''}${d(ver.date).short}`;
+  return ui.layout === 'list'
+    ? `<a class="bam-li" href="${href}"><div class="bam-thumb">${art(ver.thumb, ver.o)}</div><div><b>${esc(a.name)}</b><span class="bam-meta">${meta}</span></div><span class="bam-meta">${a.formats.join(' · ')}</span>${badge(ver.status)}</a>`
+    : `<a class="bam-card${old ? ' is-old' : ''}" href="${href}"><div class="bam-thumb">${art(ver.thumb, ver.o)}</div><div class="bam-row"><b>${esc(a.name)}</b>${badge(ver.status)}</div><span class="bam-meta">${meta}</span></a>`;
+};
+const block = list => ui.layout === 'list' ? `<div class="bam-list">${entries(list).map(card).join('')}</div>` : `<div class="bam-grid">${entries(list).map(card).join('')}</div>`;
+const section = (title, sub, list) => list.length ? `<section class="bam-sec"><h3>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h3>${block(list)}</section>` : '';
+
+function notices() {
+  const out = [];
+  if (!S.dismissed.includes('logo3')) out.push({id: 'logo3', when: 'Logo updated · 12 Mar 2026', text: 'The wordmark is now set in Plus Jakarta Sans and the kite mark was redrawn. 3 older logo files are marked Outdated and point here.', go: '#/asset/logo'});
+  for (const n of S.notices) if (!S.dismissed.includes(n.id)) out.push(n);
+  /* Downloaded an older version? Say so on the next visit */
+  for (const [id, n] of Object.entries(S.downloads)) { const a = byId(id); if (a && cur(a).n > n && cur(a).status === 'current' && !S.dismissed.includes(`dl-${id}-${cur(a).n}`))
+    out.push({id: `dl-${id}-${cur(a).n}`, when: `New version · ${a.name}`, text: `You downloaded v${n} of ${a.name}. v${cur(a).n} is now current, so swap it into anything you’re still working on.`, go: `#/asset/${id}`}); }
+  return out.map(n => `<div class="bam-notice"><div><small>${esc(n.when)}</small><p>${esc(n.text)}</p></div><a class="tc-btn tc-btn--sm" href="${n.go}">See what changed</a><button type="button" class="tc-btn tc-btn--sm tc-btn--ghost" data-dismiss="${n.id}">Dismiss</button></div>`).join('');
+}
+
+function library() {
+  const pool = S.assets.filter(visibleAsset);
+  const count = (fn) => pool.filter(a => !archivedCamp(a) && fn(a)).length;
+  const hits = S.assets.filter(matches);
+  const live = hits.filter(a => !archivedCamp(a) || ui.show === 'all' || ui.archived);
+  const fmts = ['SVG','PNG','PDF','PPTX','Figma'];
+  const flat = ui.q || ui.coll !== 'all' || ui.camps.length || ui.formats.length;
+  let body;
+  if (!live.length) body = `<p class="bam-empty">Nothing matches. Try another search, or <button type="button" class="tc-btn tc-btn--link" data-clear>clear the filters</button>.</p>`;
+  else if (flat) body = section(ui.q ? `Results for “${ui.q}”` : '', '', live);
+  else {
+    const g = c => live.filter(a => a.coll === c && !a.camp);
+    body = section('Logos', 'v3 · updated 12 Mar 2026', g('logos'));
+    for (const [id, c] of Object.entries(CAMPS)) {
+      const inCamp = live.filter(a => a.camp === id);
+      if (c.archived) {
+        const n = S.assets.filter(a => a.camp === id).length;
+        body += ui.archived || ui.show === 'all' ? section(c.name, `Archived ${d(c.archived).full}`, inCamp)
+          : `<div class="bam-arch"><span class="tc-badge bam-st bam-st--archived">Archived</span><span>${esc(c.name)} · archived ${d(c.archived).full} · ${n} assets hidden so nobody reuses last year’s campaign</span><button type="button" class="tc-btn tc-btn--sm tc-btn--link" data-archived>Show archived</button></div>`;
+      } else body += section(c.name, c.note, inCamp);
+    }
+    body += section('Brand basics', '', live.filter(a => ['colours','type','icons','templates'].includes(a.coll) && !a.camp));
+  }
+  const total = hits.filter(a => !archivedCamp(a) || ui.archived).length;
+  view.innerHTML = `<div class="bam-lib">
+    <aside class="bam-side${ui.open ? ' is-open' : ''}" aria-label="Filters">
+      <button type="button" class="tc-btn tc-btn--sm bam-filters-btn" data-open aria-expanded="${!!ui.open}">Filters${flat ? ' · on' : ''}</button>
+      <div><span class="tc-label">Show</span><div class="tc-seg" role="group" aria-label="Show">
+        <button type="button" data-show="current" aria-pressed="${ui.show === 'current'}">Current only</button><button type="button" data-show="all" aria-pressed="${ui.show === 'all'}">All versions</button></div>
+        <p class="bam-note">Outdated and archived files stay in each asset’s version history.</p></div>
+      <div><span class="tc-label">Collections</span>
+        <button type="button" class="tc-filter" data-coll="all" aria-pressed="${ui.coll === 'all'}"><span>All assets</span><i>${count(() => true)}</i></button>
+        ${COLLS.map(([id, n]) => `<button type="button" class="tc-filter" data-coll="${id}" aria-pressed="${ui.coll === id}"><span>${n}</span><i>${count(a => a.coll === id)}</i></button>`).join('')}</div>
+      <div><span class="tc-label">Campaign</span>
+        ${Object.entries(CAMPS).filter(([, c]) => !c.archived).map(([id, c]) => `<button type="button" class="tc-filter" data-camp="${id}" aria-pressed="${ui.camps.includes(id)}"><span class="tc-check"></span><span>${esc(c.name)}</span><i>${count(a => a.camp === id)}</i></button>`).join('')}</div>
+      <div><span class="tc-label">Format</span><div class="tc-chips">${fmts.map(f => `<button type="button" class="tc-chip" data-fmt="${f}" aria-pressed="${ui.formats.includes(f)}">${f}</button>`).join('')}</div></div>
+    </aside>
+    <main class="bam-main">
+      <div class="bam-bar"><h2>${ui.coll === 'all' ? 'All assets' : collName(ui.coll)}<small>${total} ${ui.show === 'all' ? 'assets' : 'current'}</small></h2>
+        <select class="tc-input tc-select" id="sort" aria-label="Sort"><option value="updated"${ui.sort === 'updated' ? ' selected' : ''}>Recently updated</option><option value="name"${ui.sort === 'name' ? ' selected' : ''}>Name A–Z</option></select>
+        <div class="tc-seg" role="group" aria-label="Layout"><button type="button" data-layout="grid" aria-pressed="${ui.layout === 'grid'}">Grid</button><button type="button" data-layout="list" aria-pressed="${ui.layout === 'list'}">List</button></div></div>
+      ${notices()}${body}
+    </main></div>`;
+}
+
+/* ---------- Asset detail ---------- */
+const dv = {bg: 'light', colour: 'full', fmt: null};
+const STAGE = {light: '#FFFFFF', dark: K.navy, blue: K.blue};
+const logoOpts = (a, colour, bg) => {
+  const word = colour === 'navy' ? K.navy : colour === 'white' ? '#fff' : bg === 'light' ? K.navy : '#fff';
+  const kc = colour === 'navy' ? K.navy : colour === 'white' ? '#fff' : K.orange;
+  return {bg: null, word, kite: kc};
+};
+function detail(id, vn) {
+  const a = byId(id); if (!a || !visibleAsset(a)) { location.hash = '#/'; return; }
+  const c = cur(a), ver = (vn && a.versions.find(x => x.n === vn)) || c;
+  if (!dv.fmt || !a.formats.includes(dv.fmt)) dv.fmt = a.formats[0];
+  if (dv.id !== id) { dv.id = id; dv.bg = a.rev ? 'dark' : 'light'; dv.colour = 'full'; }
+  const stageArt = a.logo && ver === c ? art(ver.thumb, logoOpts(a, dv.colour, dv.bg)) : art(ver.thumb, ver.o);
+  const newer = ver !== c && ver.status !== 'draft';
+  view.innerHTML = `<nav class="bam-crumbs" aria-label="Breadcrumb"><a href="#/">All assets</a><span>/</span><a href="#/" data-goto-coll="${a.coll}">${collName(a.coll)}</a><span>/</span><span>${esc(a.name)}</span></nav>
+  <div class="bam-detail">
+    <div class="bam-prev">
+      <div class="bam-stage${a.logo ? '' : ' is-full'}"><div style="background:${a.logo ? STAGE[dv.bg] : 'transparent'}">${stageArt}</div></div>
+      <div class="bam-pbar">${a.logo ? `<div class="tc-seg" role="group" aria-label="Preview background">${[['light','On light'],['dark','On dark'],['blue','On brand blue']].map(([k, l]) => `<button type="button" data-bg="${k}" aria-pressed="${dv.bg === k}">${l}</button>`).join('')}</div>` : '<span></span>'}
+        <span class="bam-meta">${esc(a.formats[0])} · ${esc(a.spec)}</span></div>
+      ${newer ? `<div class="bam-notice"><div><small>You’re looking at v${ver.n} · ${ver.status}</small><p>${ver.status === 'archived' ? 'This version is archived.' : `Replaced by v${c.n}. Don’t use it in anything made after ${d(c.date).full}.`}</p></div><a class="tc-btn tc-btn--sm" href="#/asset/${a.id}">See v${c.n}</a></div>` : ''}
+      <div class="bam-info"><span class="tc-label">How to use it</span><p>${esc(a.usage)}</p></div>
+    </div>
+    <div class="bam-side2">
+      <div class="bam-head"><div class="bam-row"><h2>${esc(a.name)}</h2>${badge(ver.status)}</div>
+        <span class="bam-meta">v${ver.n} · updated ${d(ver.date).full}${ver.by ? '' : ' by the Brand team'}</span></div>
+      <div class="tc-panel bam-dl">
+        <div><span class="tc-label">Format</span><div class="tc-chips">${a.formats.map(f => `<button type="button" class="tc-chip" data-dfmt="${f}" aria-pressed="${dv.fmt === f}">${f}</button>`).join('')}</div></div>
+        ${a.logo && ver === c ? `<div><span class="tc-label">Colour version</span><div class="tc-seg" role="group" aria-label="Colour version">${[['full','Full colour'],['navy','Navy'],['white','White']].map(([k, l]) => `<button type="button" data-colour="${k}" aria-pressed="${dv.colour === k}">${l}</button>`).join('')}</div></div>` : ''}
+        <button type="button" class="tc-btn tc-btn--primary" data-download>${newer ? `Download old v${ver.n}` : `Download ${dv.fmt}`}</button>
+        <div class="bam-two"><button type="button" class="tc-btn tc-btn--sm" data-share>Copy share link</button><button type="button" class="tc-btn tc-btn--sm" data-figma><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>Open in Figma</button></div>
+      </div>
+      <div class="bam-vh"><header><span class="tc-label" style="margin:0">Version history</span><span class="bam-meta">${a.versions.length} version${a.versions.length > 1 ? 's' : ''}</span></header>
+        ${[...a.versions].reverse().map(x => `<button type="button" class="bam-ver${x.status === 'archived' ? ' is-archived' : ''}" data-ver="${x.n}" aria-pressed="${x === ver}">
+          <div class="bam-thumb">${art(x.thumb, x.o)}</div>
+          <div><span class="bam-row"><b>v${x.n}</b>${badge(x.status)}<span class="bam-meta">${x.date.endsWith('05-01') ? d(x.date).year : d(x.date).full}</span></span><span>${esc(x.note)}</span>
+          ${x.status === 'outdated' ? `<span class="bam-warn">Replaced by v${c.n}. Don’t use in anything made after ${d(c.date).full}.</span>` : ''}</div></button>`).join('')}
+      </div>
+      ${a.used.length ? `<div><span class="tc-label">Used in</span><div class="tc-chips">${a.used.map(u => CAMPS[u] ? `<button type="button" class="tc-chip" data-goto-camp="${u}">${esc(CAMPS[u].name)}</button>` : `<span class="tc-chip" style="cursor:default">${esc(u)}</span>`).join('')}</div></div>` : ''}
+    </div>
+  </div>`;
+}
+
+/* Download: SVG with the Kitebase font embedded (so it opens right anywhere), or a 2× PNG drawn from it */
+let fontCss = null;
+async function embedFont() {
+  if (fontCss !== null) return fontCss;
+  try {
+    const css = await (await fetch('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap')).text();
+    const faces = [...css.matchAll(/@font-face\s*{[^}]*}/g)].map(m => m[0]).filter(f => /U\+0000-00FF/.test(f));
+    fontCss = (await Promise.all(faces.map(async f => {
+      const url = f.match(/url\(([^)]+)\)/)[1], buf = await (await fetch(url)).arrayBuffer();
+      let bin = ''; new Uint8Array(buf).forEach(b => bin += String.fromCharCode(b));
+      return f.replace(url, `data:font/woff2;base64,${btoa(bin)}`);
+    }))).join('');
+  } catch (e) { fontCss = ''; }
+  return fontCss;
+}
+async function download(a, ver) {
+  const fmt = dv.fmt, slug = `kitebase-${a.id}-v${ver.n}`;
+  if (ver.thumb.startsWith('data:')) save_(ver.thumb, `${slug}-preview.jpg`); /* demo uploads keep only a small preview */
+  else if (!['SVG','PNG'].includes(fmt)) return toast(`${fmt} files aren’t in this demo. Try SVG or PNG.`);
+  else {
+    const opts = a.logo && ver === cur(a) ? {...logoOpts(a, dv.colour, dv.bg), bg: null} : (ver.o || {});
+    let s = art(ver.thumb, a.logo ? {...opts, bg: null} : opts).replace('preserveAspectRatio="xMidYMid slice"', '');
+    const font = await embedFont();
+    if (font) s = s.replace('>', `><style>${font}</style>`);
+    if (fmt === 'SVG') save_(URL.createObjectURL(new Blob([s], {type: 'image/svg+xml'})), `${slug}.svg`);
+    else {
+      const img = new Image(); img.src = URL.createObjectURL(new Blob([s], {type: 'image/svg+xml'}));
+      await img.decode().catch(() => {}); await new Promise(r => setTimeout(r, 60));
+      const cv = document.createElement('canvas'); cv.width = 274 * 4; cv.height = 171 * 4;
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      save_(cv.toDataURL('image/png'), `${slug}.png`);
+    }
+  }
+  S.downloads[a.id] = ver.n; save();
+  toast(`Downloaded ${a.name} v${ver.n}`);
+}
+const save_ = (href, name) => { const l = document.createElement('a'); l.href = href; l.download = name; document.body.append(l); l.click(); l.remove(); };
+
+/* ---------- Upload ---------- */
+const up = {};
+const resetUp = () => Object.assign(up, {file: null, name: '', coll: 'campaigns', camp: 'webinar', tags: ['webinar','email','2026'], replace: true, target: 'web-header', as: 'current', picking: false});
+resetUp();
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor" stroke="none"/><path d="m7 12.5 3.2 3L17 9" stroke="#fff"/></svg>';
+function upload() {
+  if (!isAdmin()) { view.innerHTML = `<p class="bam-empty">Only Brand admins can upload. Switch “Viewing as” to Brand admin to try it.</p>`; return; }
+  const t = up.replace && byId(up.target), tc = t && cur(t), next = t ? Math.max(...t.versions.map(x => x.n)) + 1 : 1;
+  const f = up.file;
+  view.innerHTML = `<div class="bam-up">
+    <header><div><h2>Upload assets</h2><p>Add new files, or replace an existing asset so older versions are marked Outdated automatically.</p></div>
+      <div style="display:flex;gap:8px"><a class="tc-btn" href="#/" style="border-color:transparent">Cancel</a><button type="button" class="tc-btn tc-btn--primary" data-publish>${up.as === 'draft' ? 'Save draft' : t ? `Publish as v${next}` : 'Publish'}</button></div></header>
+    <div class="bam-cols">
+      <div>
+        <label class="bam-drop" id="drop"><input type="file" id="fileIn" hidden accept="image/*,.svg,.pdf,.pptx,.key,.ase,.otf,.woff2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+          <b>Drop files here, or browse</b><small>SVG, PNG, JPG, PDF or PPTX · images get a preview</small></label>
+        <div class="bam-files"><span class="tc-label" style="margin:0">${f ? '1 file ready' : 'No file yet, so the sample below will be used'}</span>
+          <div class="bam-file"><div class="bam-thumb">${art(f ? f.thumb : 'web26', {ext: f && f.ext})}</div><div><b>${esc(f ? f.name : 'webinar-header-2026.png')}</b><span class="bam-meta">${esc(f ? f.meta : 'PNG · 2400 × 800 · 1.2 MB')}</span></div><span style="color:var(--t-ok);width:20px">${check}</span></div></div>
+      </div>
+      <div class="tc-panel bam-form">
+        <label><span class="tc-label">Name</span><input class="tc-input" id="upName" value="${esc(up.name || (t ? t.name : 'Webinar header'))}"></label>
+        <div class="bam-two">
+          <label><span class="tc-label">Collection</span><select class="tc-input tc-select" id="upColl">${COLLS.map(([id, n]) => `<option value="${id}"${up.coll === id ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+          <label><span class="tc-label">Campaign</span><select class="tc-input tc-select" id="upCamp"><option value="">None</option>${Object.entries(CAMPS).filter(([, c]) => !c.archived).map(([id, c]) => `<option value="${id}"${up.camp === id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+        </div>
+        <div><span class="tc-label">Tags</span><div class="bam-tags">${up.tags.map(x => `<button type="button" class="tc-chip" data-untag="${esc(x)}" aria-label="Remove tag ${esc(x)}">${esc(x)}</button>`).join('')}<input id="tagIn" placeholder="Add tag…" aria-label="Add tag"></div></div>
+        <div class="bam-rep">
+          <header>This replaces an existing asset<button type="button" class="bam-toggle" role="switch" aria-checked="${up.replace}" aria-label="This replaces an existing asset" data-toggle></button></header>
+          ${up.replace ? `${up.picking ? `<select class="tc-input tc-select" id="upTarget" aria-label="Asset to replace">${S.assets.filter(a => !archivedCamp(a)).map(a => `<option value="${a.id}"${a.id === up.target ? ' selected' : ''}>${esc(a.name)}${a.camp ? ' · ' + esc(CAMPS[a.camp].name) : ''} · v${cur(a).n}</option>`).join('')}</select>` :
+            `<div class="bam-repcard"><div class="bam-thumb">${art(tc.thumb, tc.o)}</div><div><b>${esc(t.name)} · v${tc.n}</b><span class="bam-meta">${esc(t.camp ? CAMPS[t.camp].name : collName(t.coll))} · used in ${esc(t.used.length ? t.used.map(u => CAMPS[u] ? CAMPS[u].name : u).join(', ') : 'nothing yet')}</span></div><button type="button" class="tc-btn tc-btn--sm" style="border-color:transparent;background:none" data-pick>Change</button></div>`}
+          <ul class="bam-steps"><li>${check}<span>The new file becomes v${next} and is marked ${up.as === 'draft' ? 'Draft until you publish it' : 'Current'}.</span></li>
+            <li>${check}<span>v${tc.n} ${up.as === 'draft' ? 'stays Current until then' : `is marked Outdated and links to v${next}, so anyone who opens it sees the new one`}.</span></li>
+            <li>${check}<span>Teams who downloaded v${tc.n} get a notice on their next visit.</span></li></ul>` : '<p class="bam-hint">It’ll be added as a new asset, v1.</p>'}
+        </div>
+        <div><span class="tc-label">Publish as</span><div class="tc-seg" role="group" aria-label="Publish as"><button type="button" data-as="draft" aria-pressed="${up.as === 'draft'}">Draft</button><button type="button" data-as="current" aria-pressed="${up.as === 'current'}">Current</button></div></div>
+        <p class="bam-hint">Drafts are only visible to Brand admins until you publish them.</p>
+      </div>
+    </div></div>`;
+}
+const fmtSize = b => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+async function takeFile(file) {
+  const ext = (file.name.split('.').pop() || 'file').toUpperCase().slice(0, 5);
+  let thumb = 'file', meta = `${ext} · ${fmtSize(file.size)}`;
+  if (file.type.startsWith('image/')) {
+    const img = new Image(); img.src = URL.createObjectURL(file);
+    try { await img.decode();
+      meta = `${ext} · ${img.naturalWidth} × ${img.naturalHeight} · ${fmtSize(file.size)}`;
+      const w = 640, h = 400, cv = document.createElement('canvas'), s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      cv.width = w; cv.height = h; const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, (w - img.naturalWidth * s) / 2, (h - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
+      thumb = cv.toDataURL('image/jpeg', .82);
+    } catch (e) {}
+  }
+  up.file = {name: file.name, meta, thumb, ext};
+  if (!up.name && !up.replace) up.name = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+  upload();
+}
+function publish() {
+  up.name = $('upName').value.trim() || 'Untitled';
+  const f = up.file || {thumb: 'web26', meta: 'PNG · 2400 × 800 · 1.2 MB', ext: 'PNG'};
+  const status = up.as === 'draft' ? 'draft' : 'current', date = today(), fmt = f.ext === 'JPEG' ? 'JPG' : f.ext;
+  const t = up.replace && byId(up.target);
+  let id;
+  if (t) {
+    const n = Math.max(...t.versions.map(x => x.n)) + 1;
+    t.versions = t.versions.filter(x => x.status !== 'draft');
+    if (status === 'current') t.versions.forEach(x => { if (x.status === 'current') x.status = 'outdated'; });
+    t.versions.push({n, status, date, thumb: f.thumb, ext: f.ext, note: `${f.meta}. Uploaded in the demo.`});
+    t.name = up.name; t.tags = up.tags.slice(); if (!t.formats.includes(fmt)) t.formats.unshift(fmt);
+    id = t.id;
+    if (status === 'current') S.notices.push({id: `up-${id}-${n}`, when: `${t.name} updated · ${d(date).full}`, text: `v${n} is now current. v${n - 1} is marked Outdated and points to it.`, go: `#/asset/${id}`});
+  } else {
+    id = 'u' + Date.now().toString(36);
+    S.assets.push({id, name: up.name, coll: up.coll, camp: up.camp || undefined, formats: [fmt], tags: up.tags.slice(), used: [], spec: f.meta,
+      usage: 'Uploaded in the demo. Add usage notes so the team knows where it goes.', versions: [{n: 1, status, date, thumb: f.thumb, ext: f.ext, note: 'First upload.'}]});
+  }
+  save(); resetUp();
+  toast(status === 'draft' ? 'Saved as a draft. Only Brand admins can see it.' : 'Published');
+  location.hash = `#/asset/${id}`;
+}
+
+/* ---------- Router and events ---------- */
+function route() {
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  $('upBtn').hidden = !isAdmin(); $('role').value = S.role;
+  if (h[0] === 'asset') detail(h[1], h[2] ? +h[2].slice(1) : null);
+  else if (h[0] === 'upload') upload();
+  else library();
+}
+const inTool = () => location.hash.startsWith('#/');
+addEventListener('hashchange', () => { route(); if (inTool()) $('app').scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+
+$('app').addEventListener('click', e => {
+  const b = e.target.closest('button, a'); if (!b) return;
+  const ds = b.dataset;
+  if (ds.coll) { ui.coll = ds.coll; ui.camps = []; library(); }
+  else if (ds.camp) { ui.camps = ui.camps.includes(ds.camp) ? ui.camps.filter(x => x !== ds.camp) : [...ui.camps, ds.camp]; library(); }
+  else if (ds.fmt) { ui.formats = ui.formats.includes(ds.fmt) ? ui.formats.filter(x => x !== ds.fmt) : [...ui.formats, ds.fmt]; library(); }
+  else if (ds.show) { ui.show = ds.show; library(); }
+  else if (ds.layout) { ui.layout = ds.layout; library(); }
+  else if ('archived' in ds) { ui.archived = true; library(); }
+  else if ('open' in ds) { ui.open = !ui.open; library(); }
+  else if ('clear' in ds) { Object.assign(ui, {coll: 'all', camps: [], formats: [], q: ''}); $('q').value = ''; library(); }
+  else if (ds.dismiss) { S.dismissed.push(ds.dismiss); save(); library(); }
+  else if (ds.gotoColl) { e.preventDefault(); Object.assign(ui, {coll: ds.gotoColl, camps: [], q: ''}); location.hash = '#/'; library(); }
+  else if (ds.gotoCamp) { Object.assign(ui, {coll: 'all', camps: [ds.gotoCamp], q: ''}); location.hash = '#/'; }
+  else if (ds.bg || ds.colour || ds.dfmt) { if (ds.bg) dv.bg = ds.bg; if (ds.colour) dv.colour = ds.colour; if (ds.dfmt) dv.fmt = ds.dfmt; route(); }
+  else if (ds.ver) { const [, , id] = location.hash.split('/'), a = byId(id); location.hash = `#/asset/${id}${+ds.ver === cur(a).n ? '' : '/v' + ds.ver}`; }
+  else if ('download' in ds) { const [, , id, vn] = location.hash.split('/'), a = byId(id); download(a, (vn && a.versions.find(x => x.n === +vn.slice(1))) || cur(a)); }
+  else if ('share' in ds) { navigator.clipboard?.writeText(location.href).then(() => toast('Link copied'), () => toast(location.href)); }
+  else if ('figma' in ds) toast('Kitebase is a made-up brand, so there’s no Figma file to open.');
+  else if ('toggle' in ds) { up.replace = !up.replace; up.name = $('upName').value; upload(); }
+  else if ('pick' in ds) { up.picking = true; up.name = ''; upload(); }
+  else if (ds.untag) { up.tags = up.tags.filter(x => x !== ds.untag); up.name = $('upName').value; upload(); }
+  else if (ds.as) { up.as = ds.as; up.name = $('upName').value; upload(); }
+  else if ('publish' in ds) publish();
+});
+$('app').addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'sort') { ui.sort = t.value; library(); }
+  else if (t.id === 'role') { S.role = t.value; save(); route(); }
+  else if (t.id === 'upColl') up.coll = t.value;
+  else if (t.id === 'upCamp') up.camp = t.value;
+  else if (t.id === 'upTarget') { up.target = t.value; up.picking = false; up.name = ''; upload(); }
+  else if (t.id === 'fileIn' && t.files[0]) takeFile(t.files[0]);
+});
+$('app').addEventListener('keydown', e => {
+  if (e.target.id === 'tagIn' && (e.key === 'Enter' || e.key === ',')) {
+    e.preventDefault(); const v = e.target.value.trim().toLowerCase();
+    if (v && !up.tags.includes(v)) up.tags.push(v); up.name = $('upName').value; upload(); $('tagIn').focus();
+  }
+});
+for (const ev of ['dragover', 'dragleave', 'drop']) $('app').addEventListener(ev, e => {
+  const dz = e.target.closest?.('#drop'); if (!dz) return;
+  e.preventDefault(); dz.classList.toggle('is-over', ev === 'dragover');
+  if (ev === 'drop' && e.dataTransfer.files[0]) takeFile(e.dataTransfer.files[0]);
+});
+let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { ui.q = e.target.value.trim(); if (!location.hash.startsWith('#/') || location.hash.length > 2) location.hash = '#/'; library(); }, 120); });
+addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
+$('reset').addEventListener('click', () => { S = fresh(); save(); resetUp(); Object.assign(ui, {coll: 'all', camps: [], formats: [], show: 'current', archived: false, q: ''}); $('q').value = ''; location.hash = '#/'; route(); toast('Demo reset'); });
+route();
+}
+</script>
+<script src="../../js/site.js?v=20261130a"></script>
+</body>
+</html>

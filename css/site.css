@@ -2,11 +2,11 @@
   VOICE   confident, simple, a little playful
   IDEA    an index/contact sheet: giant name, numbered sections, quiet thumbnails
   PICTURE a paint brush that trails the cursor behind the name
-  COLOUR  warm paper / near-black, one orange accent; brush cycles project colours
+  COLOUR  white / near-black, one orange accent; brush cycles project colours
   TYPE    Bricolage Grotesque (display), Figtree (body), Instrument Serif (lead), DM Mono (labels)
 */
 :root{
-  --bg:#F6F4EF; --surface:#ECE9E2; --ink:#151514; --muted:#6E6B65; --line:#D9D5CC;
+  --bg:#FFFFFF; --surface:#F3F3F2; --ink:#151514; --muted:#6B6B6B; --line:#E4E4E2;
   --accent:#F2602F; --ok:#2FBF71;
   --pad:clamp(20px,3.4vw,48px);
   --display:"Bricolage Grotesque",system-ui,sans-serif;
@@ -67,14 +67,44 @@ img{display:block;max-width:100%}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
 
 /* Work */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filter{font:500 15px/1 var(--body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.filter:hover{border-color:var(--ink)}
+.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filter:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}}
 section.wrap{padding-bottom:clamp(80px,10vw,140px)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 16px;margin-top:28px}
+/* Rows of 2 large then 3 small cards (like the 2018 homepage); the script marks the large ones .card--lg.
+   Flex, not grid: grid rows overestimate the height of spanning cards with 4:3 thumbnails. */
+.grid--3{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.grid--3 .card{width:calc((100% - 32px) / 3)}
+.grid--3 .card--lg{width:calc((100% - 16px) / 2)}
+/* Text shows on hover only, in a panel over the thumbnail, so the thumbnails sit close together.
+   Touch screens can't hover, so they keep the text under each thumbnail. */
+/* Touch screens show the text under each card, so rows need more room */
+@media (hover:none){.grid--3{row-gap:40px}}
+@media (hover:hover) and (min-width:701px){
+  .grid--3 .card{position:relative;gap:0}
+  .grid--3 .card .meta{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:6px;padding:24px;text-align:center;border-radius:6px;
+    background:color-mix(in srgb,var(--bg) 86%,transparent);opacity:0;transition:opacity .3s ease;pointer-events:none}
+  .grid--3 .card .meta>*{transform:translateY(8px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .grid--3 .card:hover .meta,.grid--3 .card:focus-visible .meta{opacity:1}
+  .grid--3 .card:hover .meta>*,.grid--3 .card:focus-visible .meta>*{transform:none}
+  .grid--3 .card h3{font-size:clamp(20px,1.8vw,26px)}
+  .grid--3 .card h3 svg{display:none}
+  .grid--3 .card .cat{font-size:15px}
+}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:16px}
 .card .meta{display:grid;gap:4px}
 .card h3{margin:0;font:600 22px/1.2 var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 .card h3 svg{width:18px;height:18px;opacity:0;transform:translate(-6px,4px);transition:.3s ease}
 .card .cat{color:var(--muted);font-size:16px}
-.thumb{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--surface)}
+.thumb{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--surface);position:relative}
+/* hairline edge so white thumbnails don't melt into the white page */
+.thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(21,21,20,.08);pointer-events:none}
+:root[data-theme=dark] .thumb::after{box-shadow:none}
 .thumb img,.thumb video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .card:hover .thumb img,.card:hover .thumb video{transform:scale(1.035)}
 .card:hover h3 svg{opacity:1;transform:none}
@@ -209,8 +239,13 @@ textarea.ct-input{resize:vertical;min-height:160px}
   .intro,.about{grid-template-columns:1fr}
   .intro{gap:16px}.intro .label{margin-bottom:8px}.about .photo{margin-bottom:24px}
 }
+@media (max-width:1100px){
+  .grid--3 .card,.grid--3 .card--lg{width:calc((100% - 16px) / 2)}
+}
 @media (max-width:700px){
   .grid{grid-template-columns:1fr;gap:48px}
+  .grid--3{gap:40px}.grid--3 .card,.grid--3 .card--lg{width:100%}
+  .filters{gap:6px}.filter{padding:10px 14px}
   .menu-btn{display:grid}
   .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--pad) 24px;background:var(--bg);border-bottom:1px solid var(--line);display:none}
   .links.open{display:flex}
@@ -219,6 +254,7 @@ textarea.ct-input{resize:vertical;min-height:160px}
   .links .iconbtn{margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){
+  .grid--3 .card .meta,.grid--3 .card .meta>*{transition:none;transform:none}
   .name .line span{animation:none;transform:none}
   .status i{animation:none}
   *{transition:none!important}
