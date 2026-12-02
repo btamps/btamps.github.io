@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chariot Ridership Infographic | Billy Tamplin</title>
+<meta name="description" content="An illustrated infographic for Chariot that turns a 2018 rider survey into six sections on why commuters ride and how it changes their day.">
+<link rel="canonical" href="https://billytamplin.com/work/chariot-infographic/">
+<meta name="author" content="Billy Tamplin">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Billy Tamplin">
+<meta property="og:title" content="Chariot Ridership Infographic">
+<meta property="og:description" content="An illustrated infographic for Chariot that turns a 2018 rider survey into six sections on why commuters ride and how it changes their day.">
+<meta property="og:url" content="https://billytamplin.com/work/chariot-infographic/">
+<meta property="og:image" content="https://billytamplin.com/assets/chariot-infographic/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration from the Chariot infographic: a smiling commuter lounging on a cloud with a coffee mug and a laptop, on a teal background">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/case-study.css">
+<link rel="stylesheet" href="../../css/site.css?v=20261201b">
+<link rel="stylesheet" href="../../css/case-study-modern.css?v=20261202a">
+<script>
+  /* Case studies are art directed in their own palettes: always light */
+  document.documentElement.dataset.theme='light';
+</script>
+<style>
+/* Chariot infographic: colours sampled from the graphic */
+.cs-chariot-info{
+  --ci-navy:#1f355e; --ci-cyan:#3ccbda; --ci-teal:#00a5b5; --ci-yellow:#f5bd47; --ci-tint:#ebf8f9;
+  --cs-bg:#fff;
+}
+.cs-chariot-info .nav{background:var(--ci-navy);color:#fff}
+.cs-chariot-info .nav .links a,.cs-chariot-info .nav .logo,.cs-chariot-info .nav .iconbtn{color:#fff}
+.cs-chariot-info .nav .logo i{background:var(--ci-yellow)}
+.cs-chariot-info .nav .iconbtn{border-color:rgba(255,255,255,.3)}
+@media (max-width:700px){.cs-chariot-info .links{background:var(--ci-navy)}}
+
+/* navy on the hero itself (not a pseudo-element), stretched to the window edges with border-image */
+.ci-hero{min-height:0;padding:72px 49px 96px;overflow:visible;background:var(--ci-navy);border-image:linear-gradient(var(--ci-navy),var(--ci-navy)) fill 0 / 0 / 0 100vmax}
+.cs-chariot-info .cs-hero h1{color:#fff}
+.cs-chariot-info .cs-hero h1 em{font-style:normal;color:var(--ci-cyan)}
+.cs-chariot-info .cs-hero :is(.cs-tags li,.cs-meta dt){color:rgba(255,255,255,.72)}
+.cs-chariot-info .cs-hero .cs-intro{color:rgba(255,255,255,.9)}
+.cs-chariot-info .cs-hero .cs-pill{border-color:rgba(60,203,218,.55);color:#fff}
+
+.ci-graphic{display:flex;justify-content:center;padding:clamp(48px,6vw,96px) 20px;clip-path:inset(0 -100vmax);position:relative;isolation:isolate}
+.ci-graphic::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--ci-tint)}
+.ci-graphic img{display:block;width:min(960px,100%);height:auto;border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 24px 60px -24px rgba(0,0,0,.25)}
+@media (max-width:1023px){.ci-hero{padding:56px 20px 72px}}
+@media (max-width:560px){.ci-graphic{padding:32px 12px}.ci-graphic img{border-radius:8px}}
+/* Up next: yellow from the graphic */
+.cs-chariot-info{--nx-bg:var(--ci-yellow);--nx-ink:var(--ci-navy);--nx-btn:var(--ci-navy);--nx-btn-ink:#fff}
+.cs .cs-next .cs-eyebrow{opacity:1}
+</style>
+</head>
+<body class="cs cs-chariot-info">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="../../" aria-label="Billy Tamplin, home">Billy Tamplin<i></i></a>
+  <div class="nav-right">
+    <div class="links" id="links">
+      <a href="../../#work" aria-current="page">Work</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../#about">About</a>
+      <a href="../../resume/">Resume</a>
+      <a href="../../contact/">Contact</a>
+    </div>
+    <button class="iconbtn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="cs-hero ci-hero">
+    <div class="cs-hero-text">
+      <ul class="cs-tags" aria-label="Project type">
+        <li>Infographic</li><li aria-hidden="true">•</li><li>Illustration</li><li aria-hidden="true">•</li><li>Marketing</li>
+      </ul>
+      <h1>Why riders choose <em>Chariot.</em></h1>
+      <div class="cs-intro">
+        <p>Chariot, a commuter shuttle service, surveyed its riders to learn why they ride and what it changes in their day. I turned the results into an illustrated infographic: six sections, each built around one number and one picture.</p>
+      </div>
+      <dl class="cs-meta">
+        <div><dt>Role</dt><dd><span class="cs-pill">Designer</span></dd></div>
+        <div><dt>Client</dt><dd><span class="cs-pill">Chariot</span></dd></div>
+        <div><dt>Deliverables</dt><dd><span class="cs-pill">Infographic</span><span class="cs-pill">Illustrations</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ci-graphic" aria-label="Infographic">
+    <img src="../../assets/chariot-infographic/infographic.png" width="2400" height="9603" decoding="async" alt="Commuting with Chariot, a survey of Chariot riders from May 2018. How riders use Chariot: 96% use it for their daily work commute. Why riders choose Chariot: 53% say it’s the most comfortable option for their commute, 42% the fastest, and 56% the most affordable. Stress less: 58% say riding Chariot makes their day less stressful. Time is money: 59% say Chariot saves them up to 30 minutes on their commute. More family time: 19% of parents who ride say Chariot gives them more time with their family. Companies who care: 55% would be interested in using Chariot as an employee benefit, and 40% are taking advantage of this company perk. Learn more at info.chariot.com.">
+  </section>
+  <section class="cs-next">
+    <div class="cs-head">
+      <p class="cs-eyebrow">Up Next</p>
+      <h2 class="cs-h2">PagerDuty</h2>
+    </div>
+    <div class="cs-next-actions">
+      <a class="cs-next-btn" href="../pagerduty/">Next case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="cs-next-btn cs-next-btn--ghost" href="../../#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to all work</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap cs-footer">
+  <div class="rule">
+    <span class="label">© 2026 Billy Tamplin</span>
+    <span class="label"><a href="../../#work">Work</a> · <a href="../../tools/">Tools</a> · <a href="../../#about">About</a> · <a href="../../resume/">Résumé</a> · <a href="../../contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/site.js?v=20261129c"></script>
+</body>
+</html>

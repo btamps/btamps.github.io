@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PagerDuty Service Icons | Billy Tamplin</title>
+<meta name="description" content="An icon set and two how-it-works illustrations for PagerDuty’s sales deck, showing how the platform turns messy alerts into the right person on call.">
+<link rel="canonical" href="https://billytamplin.com/work/pagerduty/">
+<meta name="author" content="Billy Tamplin">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Billy Tamplin">
+<meta property="og:title" content="PagerDuty Service Icons">
+<meta property="og:description" content="An icon set and two how-it-works illustrations for PagerDuty’s sales deck.">
+<meta property="og:url" content="https://billytamplin.com/work/pagerduty/">
+<meta property="og:image" content="https://billytamplin.com/assets/pagerduty/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five PagerDuty service icons in a row: server, chat, cloud monitoring, shield and stopwatch">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/case-study.css">
+<link rel="stylesheet" href="../../css/site.css?v=20261201b">
+<link rel="stylesheet" href="../../css/case-study-modern.css?v=20261202a">
+<script>
+  /* Case studies are art directed in their own palettes: always light */
+  document.documentElement.dataset.theme='light';
+</script>
+<style>
+/* PagerDuty: colours sampled from the icons */
+.cs-pagerduty{
+  --pd-navy:#233649; --pd-blue:#3b6c8e; --pd-teal:#17aebf; --pd-sky:#a8dbe6; --pd-yellow:#fdbe12; --pd-green:#06ac38; --pd-tint:#eaf3f5;
+  --cs-bg:#fff;
+}
+.cs-pagerduty .nav{background:var(--pd-navy);color:#fff}
+.cs-pagerduty .nav .links a,.cs-pagerduty .nav .logo,.cs-pagerduty .nav .iconbtn{color:#fff}
+.cs-pagerduty .nav .logo i{background:var(--pd-yellow)}
+.cs-pagerduty .nav .iconbtn{border-color:rgba(255,255,255,.3)}
+@media (max-width:700px){.cs-pagerduty .links{background:var(--pd-navy)}}
+
+/* Hero: navy stretched to the window edges with border-image */
+.pd-hero{min-height:0;padding:72px 49px 96px;overflow:visible;background:var(--pd-navy);border-image:linear-gradient(var(--pd-navy),var(--pd-navy)) fill 0 / 0 / 0 100vmax}
+.cs-pagerduty .cs-hero h1{color:#fff}
+.cs-pagerduty .cs-hero h1 em{font-style:normal;color:var(--pd-yellow)}
+.cs-pagerduty .cs-hero :is(.cs-tags li,.cs-meta dt){color:rgba(255,255,255,.72)}
+.cs-pagerduty .cs-hero .cs-intro{color:rgba(255,255,255,.9)}
+.cs-pagerduty .cs-hero .cs-pill{border-color:rgba(23,174,191,.6);color:#fff}
+
+/* Full-bleed tinted band */
+.pd-band{position:relative;isolation:isolate;clip-path:inset(0 -100vmax);padding:clamp(56px,7vw,104px) 20px}
+.pd-band::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--pd-tint)}
+.pd-text{max-width:720px;margin:0 auto clamp(32px,4vw,56px);text-align:center}
+.pd-text .cs-copy{margin-top:14px}
+
+/* Icon set. Each icon is its own <li data-icon> so it can be animated on its own later */
+.pd-icons{list-style:none;margin:0 auto;padding:0;max-width:1040px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(12px,2vw,28px)}
+.pd-icon{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pd-icon img{display:block;width:100%;max-width:160px;height:auto}
+.pd-icon span{font:400 12px/1.3 "DM Mono",monospace;letter-spacing:.02em;color:#3d5466}
+@media (max-width:760px){.pd-icons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Before / after illustrations */
+.pd-story{padding:clamp(56px,7vw,104px) 20px 0}
+.pd-story + .pd-story{padding-top:clamp(40px,5vw,72px)}
+.pd-step{display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:999px;font:400 12px/1.4 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+.pd-step--before{background:#fff4d1;color:#7a5800}
+.pd-step--after{background:#dcf5e4;color:#04652a}
+.pd-figure{margin:0 auto;max-width:1100px}
+.pd-figure img{display:block;width:100%;height:auto}
+
+@media (max-width:1023px){.pd-hero{padding:56px 20px 72px}}
+/* Up next: teal from the icons */
+.cs-pagerduty{--nx-bg:var(--pd-teal);--nx-ink:var(--pd-navy);--nx-btn:var(--pd-navy);--nx-btn-ink:#fff}
+.cs-pagerduty .cs-next{margin-top:clamp(56px,7vw,104px)}
+.cs .cs-next .cs-eyebrow{opacity:1}
+</style>
+</head>
+<body class="cs cs-pagerduty">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="../../" aria-label="Billy Tamplin, home">Billy Tamplin<i></i></a>
+  <div class="nav-right">
+    <div class="links" id="links">
+      <a href="../../#work" aria-current="page">Work</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../#about">About</a>
+      <a href="../../resume/">Resume</a>
+      <a href="../../contact/">Contact</a>
+    </div>
+    <button class="iconbtn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="cs-hero pd-hero">
+    <div class="cs-hero-text">
+      <ul class="cs-tags" aria-label="Project type">
+        <li>Iconography</li><li aria-hidden="true">•</li><li>Illustration</li><li aria-hidden="true">•</li><li>Sales Deck</li>
+      </ul>
+      <h1>From alert chaos to <em>the right person.</em></h1>
+      <div class="cs-intro">
+        <p>PagerDuty helps IT teams turn software alerts into fast, actionable fixes. I designed a set of service icons and two how-it-works illustrations that show how the platform organizes messy alerts from across the internet.</p>
+      </div>
+      <dl class="cs-meta">
+        <div><dt>Role</dt><dd><span class="cs-pill">Designer</span><span class="cs-pill">Illustrator</span></dd></div>
+        <div><dt>Client</dt><dd><span class="cs-pill">PagerDuty</span></dd></div>
+        <div><dt>Deliverables</dt><dd><span class="cs-pill">Icon Set</span><span class="cs-pill">How-It-Works Illustrations</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pd-band" aria-labelledby="pd-icons-title">
+    <div class="pd-text">
+      <p class="cs-eyebrow">The Icon Set</p>
+      <h2 class="cs-h2" id="pd-icons-title">Fifteen services, one family.</h2>
+      <p class="cs-copy">Each icon stands for a kind of service a business depends on: servers, cloud, code, chat, analytics, security and uptime. A shared circle, long shadow and palette keep them reading as one set.</p>
+    </div>
+    <ul class="pd-icons">
+      <li class="pd-icon" data-icon="server"><img src="../../assets/pagerduty/icons/server.png" alt="" width="320" height="320"><span>Servers</span></li>
+      <li class="pd-icon" data-icon="analytics"><img src="../../assets/pagerduty/icons/analytics.png" alt="" width="320" height="320"><span>Analytics</span></li>
+      <li class="pd-icon" data-icon="chat-bubble"><img src="../../assets/pagerduty/icons/chat-bubble.png" alt="" width="320" height="320"><span>Chat</span></li>
+      <li class="pd-icon" data-icon="cloud-monitoring"><img src="../../assets/pagerduty/icons/cloud-monitoring.png" alt="" width="320" height="320"><span>Cloud monitoring</span></li>
+      <li class="pd-icon" data-icon="target"><img src="../../assets/pagerduty/icons/target.png" alt="" width="320" height="320"><span>Targets</span></li>
+      <li class="pd-icon" data-icon="cloud-performance"><img src="../../assets/pagerduty/icons/cloud-performance.png" alt="" width="320" height="320"><span>Cloud performance</span></li>
+      <li class="pd-icon" data-icon="code"><img src="../../assets/pagerduty/icons/code.png" alt="" width="320" height="320"><span>Code</span></li>
+      <li class="pd-icon" data-icon="globe-pin"><img src="../../assets/pagerduty/icons/globe-pin.png" alt="" width="320" height="320"><span>Global</span></li>
+      <li class="pd-icon" data-icon="graph-money"><img src="../../assets/pagerduty/icons/graph-money.png" alt="" width="320" height="320"><span>Revenue loss</span></li>
+      <li class="pd-icon" data-icon="map-pin-location"><img src="../../assets/pagerduty/icons/map-pin-location.png" alt="" width="320" height="320"><span>Location</span></li>
+      <li class="pd-icon" data-icon="radar"><img src="../../assets/pagerduty/icons/radar.png" alt="" width="320" height="320"><span>Radar</span></li>
+      <li class="pd-icon" data-icon="search-gear"><img src="../../assets/pagerduty/icons/search-gear.png" alt="" width="320" height="320"><span>Diagnostics</span></li>
+      <li class="pd-icon" data-icon="shield-protection"><img src="../../assets/pagerduty/icons/shield-protection.png" alt="" width="320" height="320"><span>Security</span></li>
+      <li class="pd-icon" data-icon="stopwatch"><img src="../../assets/pagerduty/icons/stopwatch.png" alt="" width="320" height="320"><span>Response time</span></li>
+      <li class="pd-icon" data-icon="window-monitoring"><img src="../../assets/pagerduty/icons/window-monitoring.png" alt="" width="320" height="320"><span>Uptime</span></li>
+    </ul>
+  </section>
+
+  <section class="pd-story" aria-labelledby="pd-before-title">
+    <div class="pd-text">
+      <span class="pd-step pd-step--before">Before</span>
+      <h2 class="cs-h2" id="pd-before-title">A chaotic mess.</h2>
+      <p class="cs-copy">PagerDuty’s sales team needed a way to show life before and after the product in their pitch deck. Big online companies run on dozens of third-party services, and when one goes down, finding and reaching the right person to fix it gets messy fast.</p>
+    </div>
+    <figure class="pd-figure">
+      <img src="../../assets/pagerduty/chaos.png" width="2600" height="1463" loading="lazy" decoding="async" alt="Before PagerDuty: server, code, cloud and chat service icons tangled in looping dotted lines with emails, warning signs, question marks and people scattered between them.">
+    </figure>
+  </section>
+
+  <section class="pd-story" aria-labelledby="pd-after-title">
+    <div class="pd-text">
+      <span class="pd-step pd-step--after">After</span>
+      <h2 class="cs-h2" id="pd-after-title">Every alert, organized.</h2>
+      <p class="cs-copy">Alerts are sorted as they pass through PagerDuty. The right team is notified instantly, and the person on duty gets the call to resolve the problem.</p>
+    </div>
+    <figure class="pd-figure">
+      <img src="../../assets/pagerduty/organized.png" width="2600" height="1470" loading="lazy" decoding="async" alt="After PagerDuty: the same tangled alerts flow into a single PagerDuty circle, which sends one clean line out to three teams, each marked with a green check.">
+    </figure>
+  </section>
+
+  <section class="cs-next">
+    <div class="cs-head">
+      <p class="cs-eyebrow">Up Next</p>
+      <h2 class="cs-h2">Cooper Icon Set</h2>
+    </div>
+    <div class="cs-next-actions">
+      <a class="cs-next-btn" href="../cooper-icon-set/">Next case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="cs-next-btn cs-next-btn--ghost" href="../../#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to all work</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap cs-footer">
+  <div class="rule">
+    <span class="label">© 2026 Billy Tamplin</span>
+    <span class="label"><a href="../../#work">Work</a> · <a href="../../tools/">Tools</a> · <a href="../../#about">About</a> · <a href="../../resume/">Résumé</a> · <a href="../../contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/site.js?v=20261129c"></script>
+</body>
+</html>
