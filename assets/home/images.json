@@ -1,0 +1,11 @@
+{
+  "pagerduty": {
+    "slides": [
+      "assets/home/pagerduty/01.jpg"
+    ],
+    "pair": [
+      "assets/home/pagerduty/pair-1.jpg",
+      "assets/home/pagerduty/pair-2.jpg"
+    ]
+  }
+}

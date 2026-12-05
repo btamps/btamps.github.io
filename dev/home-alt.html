@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billy Tamplin — Brand & Marketing Designer</title>
+<meta name="description" content="Billy Tamplin is a brand and marketing designer and illustrator who helps tech companies explain big ideas with illustration and friendly design.">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=DM+Mono&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before paint: saved choice, else OS preference (same key as the rest of the site) */
+  (function(){var t;try{t=localStorage.getItem('bt-theme')}catch(e){}
+  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t;})();
+</script>
+<!--
+  Alternative homepage: one big feature per project (image carousel with segmented progress bars,
+  then a bold name + headline on the left and the story on the right), and a fixed INDEX tab.
+  Self-contained: doesn't load css/site.css. Type is Hanken Grotesk (a free stand-in for
+  Maison Neue) with DM Mono labels. Projects are the `projects` array in the script.
+-->
+<style>
+:root{
+  --bg:#FFFFFF; --panel:#F2F2F1; --ink:#151514; --muted:#6E6E6C; --dim:#767673; --line:#E4E4E2;
+  --accent:#F2602F; --on-accent:#fff;
+  --art:#FFFFFF; /* light panel behind artwork (white here, paper in dark mode): many pieces are transparent with dark lines */
+  --pad:clamp(20px,3.4vw,56px);
+  --gut:clamp(16px,2vw,32px); /* 12-column grid gutter; columns live inside the --pad margins */
+  --sans:"Hanken Grotesk",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace; --serif:"Instrument Serif",Georgia,serif;
+  --accent-ink:#C2461A; --mix:9%; /* orange for small text: passes 4.5:1 on white */
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#1A1A1A; --panel:#222221; --ink:#F4F3F0; --muted:#8C8B88; --dim:#8A8986; --line:#2E2E2D;
+  --accent:#FF6A3D; --accent-ink:#FF7A4D; --mix:16%; --art:#EFEEEA; color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans);letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .4s ease,color .4s ease}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+/* Page content caps at 1440px, centred; the INDEX tab stays fixed to the window edge */
+.top-in,.intro,main,.end{max-width:1440px;margin-inline:auto}
+.mono{font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* 12-column grid: every layout block below places its parts on these columns.
+   Add ?grid to the URL to see them. */
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+.grid-on body::after{content:"";position:fixed;inset:0 0 0 50%;width:min(1440px,100%);transform:translateX(-50%);z-index:99;pointer-events:none;
+  padding:0 var(--pad);background:repeating-linear-gradient(90deg,rgb(242 96 47 / .12) 0 calc((100% - 11 * var(--gut)) / 12),transparent 0 calc((100% - 11 * var(--gut)) / 12 + var(--gut)));
+  background-clip:content-box;background-origin:content-box}
+
+/* Header: name left, nav right, full-width hairline under it */
+.top{border-bottom:1px solid var(--line)}
+.top-in{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(24px,3vw,44px) var(--pad)}
+.name{display:inline-flex;align-items:flex-end;gap:3px;font:700 clamp(22px,2vw,28px)/1 var(--sans);letter-spacing:-.03em;text-decoration:none}
+.name i{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-bottom:3px}
+.top nav{display:flex;gap:clamp(20px,2.4vw,36px)}
+.top nav a{font:400 clamp(16px,1.3vw,19px)/1 var(--sans);text-decoration:none;color:var(--ink);transition:color .2s}
+.top nav a:hover{color:var(--accent)}
+.menu-btn{display:none;border:1px solid var(--line);background:none;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
+
+/* Hero: centred statement, then a row of link blocks between rules */
+.intro{padding:clamp(28px,3.4vw,56px) var(--pad) clamp(56px,6vw,96px)}
+.intro h1{grid-column:2 / span 10;margin:0;text-align:center;font:400 clamp(26px,2.7vw,40px)/1.25 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.intro h1 .dim{color:var(--dim)}
+.blocks{list-style:none;margin:clamp(28px,3.4vw,52px) 0 0;padding:clamp(20px,2.4vw,32px) 0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);
+  grid-column:1 / -1;row-gap:24px}
+.blocks li{grid-column:span 3}
+.blocks a{display:block;text-decoration:none}
+.blocks .kick{display:block;font:italic 400 clamp(19px,1.6vw,24px)/1.1 var(--serif);color:var(--ink)}
+.blocks .cat{display:block;margin-top:8px;padding-bottom:clamp(14px,1.6vw,22px);border-bottom:2px solid var(--line);
+  font:700 14px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink)}
+.blocks .pic{margin-top:14px;aspect-ratio:1;overflow:hidden;background:var(--art)}
+.blocks img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.blocks a:hover img{transform:scale(1.04)}
+.blocks a:hover .cat{color:var(--accent)}
+.blocks a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+
+/* Project feature */
+/* Each section is a block of its own colour (the project's tint mixed into the page colour),
+   inside the 1440px column */
+.proj{--sec:var(--sec-l,color-mix(in oklab,var(--tint,var(--bg)) var(--mix),var(--bg)));
+  background:var(--sec);
+  padding:clamp(56px,7vw,112px) var(--pad) clamp(72px,8vw,128px);scroll-margin-top:0}
+.proj{--muted:#5C5C5A}
+:root[data-theme=dark] .proj{--muted:#A09F9B;--sec:var(--sec-d,color-mix(in oklab,var(--tint,var(--bg)) var(--mix),var(--bg)))}
+.car{position:relative}
+/* One main image per slide (16:9). A slide given as a pair splits into two panels, 6 columns each */
+.frame{position:relative;aspect-ratio:16/9;cursor:pointer}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;display:grid}
+.slide.split{grid-template-columns:1fr 1fr;column-gap:var(--gut)}
+.slide.on{opacity:1}
+.box{position:relative;overflow:hidden;background:var(--art);min-height:0}
+.box img,.box video{width:100%;height:100%;object-fit:cover}
+.box.fit img,.box.fit video{object-fit:contain;padding:clamp(12px,2.4vw,40px)}
+.tile > .box{position:absolute;inset:0}
+.frame:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.segs{display:flex;gap:6px;margin-top:12px}
+.seg{flex:0 0 clamp(36px,5vw,72px);height:16px;padding:7px 0;border:0;background:none;cursor:pointer;position:relative}
+.seg::before,.seg::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.seg::after{background:var(--ink);transform:scaleX(0);transform-origin:left}
+.seg.done::after{transform:scaleX(1)}
+.seg.on::after{transform:scaleX(1)}
+.car.playing .seg.on::after{transform:scaleX(0);animation:fill var(--dur,5s) linear forwards}
+.car.paused .seg.on::after{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.seg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.info{margin-top:clamp(24px,3vw,40px);row-gap:18px}
+.info > :first-child{grid-column:1 / span 6}
+.info > :last-child{grid-column:7 / span 6}
+.info h2{margin:0;font:400 clamp(30px,3.2vw,48px)/1.08 var(--sans);letter-spacing:-.03em;text-wrap:balance}
+.info h2 b{font-weight:700}
+.cats{margin:10px 0 0;color:var(--muted);font-size:clamp(17px,1.4vw,21px);letter-spacing:-.01em}
+.story p{margin:4px 0 0;color:var(--muted);font-size:clamp(17px,1.4vw,21px);line-height:1.62}
+.story p b{font-weight:500;color:var(--ink)}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(24px,3vw,40px);font:500 clamp(17px,1.4vw,21px)/1 var(--sans);text-decoration:none}
+.more::after{content:"→";transition:transform .25s ease}
+.more:hover::after{transform:translateX(5px)}
+.more:hover{color:var(--accent)}
+
+/* Supporting pair under the text: big image on columns 2-8, narrow one on 9-12, so it's set in
+   one column from the left with its right edge on the column edge (like vanschneider.com) */
+.pair{margin-top:clamp(40px,5vw,80px);row-gap:var(--gut)}
+.tile--lg{grid-column:2 / span 7}
+.tile--sm{grid-column:9 / span 4}
+.tile{position:relative;margin:0;overflow:hidden;background:var(--art)}
+.tile--lg{aspect-ratio:16/10}
+
+/* About + contact */
+.end{padding:clamp(40px,6vw,96px) var(--pad) 48px;border-top:1px solid var(--line)}
+.end > *{grid-column:1 / -1}
+.end .info{margin-top:24px}
+.end > .big{grid-column:1 / span 10}
+.big{margin:clamp(72px,10vw,160px) 0 0;font:400 clamp(44px,7.6vw,124px)/.98 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+.big b{font-weight:700}.big a{text-decoration:none}.big a:hover{color:var(--accent)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:clamp(72px,9vw,140px);color:var(--muted)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+
+/* INDEX tab: fixed on the right, shows once the intro has scrolled away */
+.index-tab{position:fixed;top:clamp(20px,3vw,40px);right:clamp(16px,2vw,32px);z-index:20;display:flex;flex-direction:column;align-items:center;gap:18px;
+  border:0;background:none;padding:0;cursor:pointer;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.index-tab.show{opacity:1;transform:none;pointer-events:auto}
+.index-tab .dot{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.index-tab:hover .dot{transform:rotate(90deg) scale(1.06)}
+.index-tab .dot svg{width:22px;height:22px}
+.index-tab .mono{writing-mode:vertical-rl;letter-spacing:.24em;font-size:13px;color:var(--muted)}
+.index-tab:focus-visible{outline:none}.index-tab:focus-visible .dot{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Index overlay */
+.ix{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+.ix[open]{display:grid;grid-template-rows:auto 1fr auto;animation:ix-in .35s ease}
+.ix::backdrop{background:transparent}
+@keyframes ix-in{from{opacity:0}}
+.ix-top{display:flex;justify-content:space-between;align-items:center;padding:28px var(--pad)}
+.ix-close,.ix-theme{border:1px solid var(--line);background:none;border-radius:999px;padding:10px 18px;cursor:pointer}
+.ix-close:hover,.ix-theme:hover{border-color:var(--ink)}
+.ix-list{list-style:none;margin:0;padding:clamp(16px,3vw,40px) var(--pad);overflow:auto;counter-reset:ix}
+.ix-list li{counter-increment:ix;border-top:1px solid var(--line)}
+.ix-list a{display:grid;grid-template-columns:4ch minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:14px 0;text-decoration:none}
+.ix-list a::before{content:counter(ix,decimal-leading-zero);font:400 12px/1 var(--mono);color:var(--muted)}
+.ix-list b{font:600 clamp(26px,3.6vw,52px)/1.1 var(--sans);letter-spacing:-.03em;transition:color .2s}
+.ix-list span{color:var(--muted);font-size:16px;text-align:right}
+.ix-list a:hover b{color:var(--accent)}
+.ix-foot{display:flex;gap:28px;flex-wrap:wrap;padding:24px var(--pad) 32px;border-top:1px solid var(--line)}
+.ix-foot a{text-decoration:none;font-weight:500}.ix-foot a:hover{color:var(--accent)}
+
+@media (max-width:820px){
+  .top nav{display:none}
+  .menu-btn{display:block}
+  .blocks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .blocks li{flex:0 0 62%;scroll-snap-align:start}
+  .frame{aspect-ratio:4/3}
+  /* phones: everything spans all 12 columns (one column of content) */
+  .g12 > *,.info > :first-child,.info > :last-child,.tile--lg,.tile--sm,.end > .big,.intro h1{grid-column:1 / -1}
+  .pair{margin-top:32px}
+  .tile--sm{aspect-ratio:4/3}
+  .index-tab{top:auto;bottom:20px;flex-direction:row-reverse}
+  .index-tab .mono{writing-mode:horizontal-tb;padding:8px 12px;border-radius:999px;background:var(--bg)}
+  .index-tab .dot{width:52px;height:52px}
+  .ix-list a{grid-template-columns:4ch minmax(0,1fr)}
+  .ix-list span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .slide{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <a class="name" href="dev/home-alt.html" aria-label="Billy Tamplin, home">Billy Tamplin<i></i></a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a><a href="tools/">Tools</a><a href="#about">About</a><a href="resume/">Résumé</a><a href="contact/">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="ix">Menu</button>
+</div></header>
+
+<section class="intro g12" id="intro">
+  <h1>I’m a brand designer and illustrator in Tampa, Florida, helping tech companies explain big ideas with illustration and friendly design.</h1>
+  <!-- Link blocks: hidden for now. To bring them back, uncomment the list below
+       (styles are still in .blocks). Each jumps to a project below or to a page.
+  <ul class="blocks g12">
+    <li><a href="#semi-sweet"><span class="kick">Selected</span><span class="cat">Brand</span><div class="pic"><img src="images/semi-sweet.jpg" alt="Semi Sweet Designs brand and packaging" width="664" height="498"></div></a></li>
+    <li><a href="#highfive"><span class="kick">A look at</span><span class="cat">Illustration</span><div class="pic"><img src="images/highfive.jpg" alt="Highfive brand illustration" width="664" height="498"></div></a></li>
+    <li><a href="#company-perks"><span class="kick">Recent</span><span class="cat">Motion</span><div class="pic"><img src="images/company-perks-grid.jpg" alt="Company Perks animated illustrations" width="664" height="498"></div></a></li>
+    <li><a href="tools/"><span class="kick">Explore</span><span class="cat">Tools</span><div class="pic"><img src="images/social-studio.jpg" alt="Social Studio, an on-brand social graphic generator" width="664" height="498"></div></a></li>
+  </ul>
+  -->
+</section>
+
+<main id="work"></main>
+
+<section class="end g12" id="about" aria-labelledby="about-h">
+  <span class="mono" style="color:var(--muted)">About</span>
+  <div class="info g12">
+    <h2 id="about-h"><b>Billy</b> — Curious by nature. Thoughtful by design.</h2>
+    <div class="story">
+      <p>I’m a brand and visual designer based in Tampa, Florida. I combine design and illustration to help technology companies explain complex ideas and connect with people. My background includes marketing design at <b>Cisco Meraki</b>, brand illustration for <b>Highfive</b>, and co-founding <b>Semi Sweet Designs</b>.</p>
+      <a class="more" href="resume/">View résumé</a>
+    </div>
+  </div>
+  <h2 class="big" id="contact"><b>Let’s talk.</b> <a href="contact/">Send a message</a> or say hi at <a href="mailto:billytamplin@gmail.com">billytamplin@gmail.com</a></h2>
+  <div class="foot mono">
+    <span>© 2026 Billy Tamplin</span>
+    <span><a href="tools/">Tools</a> · <a href="resume/">Résumé</a> · <a href="contact/">Contact</a> · <a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</section>
+
+<button class="index-tab" id="indexTab" type="button" aria-haspopup="dialog" aria-controls="ix">
+  <span class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><circle cx="12" cy="19" r="2.6"/><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="12" r="2.6"/><rect x="11.2" y="5" width="1.6" height="14"/><rect x="5" y="11.2" width="14" height="1.6"/></svg></span>
+  <span class="mono">Index</span>
+</button>
+
+<dialog class="ix" id="ix" aria-label="Index">
+  <div class="ix-top">
+    <span class="name">Billy Tamplin<i></i></span>
+    <div style="display:flex;gap:10px">
+      <button class="ix-theme" id="theme" type="button">Light / dark</button>
+      <button class="ix-close" id="ixClose" type="button">Close</button>
+    </div>
+  </div>
+  <ol class="ix-list" id="ixList"></ol>
+  <div class="ix-foot"><a href="tools/">Tools</a><a href="#about">About</a><a href="resume/">Résumé</a><a href="contact/">Contact</a><a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a></div>
+</dialog>
+
+<script type="module">
+{
+  /* Projects, in page order.
+     name + headline make the title ("Highfive — Making meetings more human.").
+     slides: the carousel, one image (or .mp4 / .webm video) per slide. A video slide stays up for
+     one full play-through (5 to 20 seconds), then moves on. Animated GIF or WebP work too: give
+     them a time in seconds, {src:"….gif", time:6}, or they get the usual 5. Each picks its own fit: pictures
+     close to the frame's shape fill it (cropped a little), very tall or wide ones sit whole on a
+     panel. Force it with {src, fit:"contain"} or {src, fit:"cover"}. (A slide can also be a pair
+     ["left", "right"] to show two images side by side.)
+     pair: [big, small] supporting images shown under the text, offset like a contact sheet
+     (optional; same fit rules, same {src, fit} form).
+     tint: the section's background colour, mixed softly into the page colour (light and dark).
+     bg / bgDark: an exact section colour instead (e.g. to match an image's background).
+     All sections align to the left edge.
+
+     Easier way to swap images: drop files into assets/home/<id>/ (01.webp, 02.webp… for slides,
+     pair-1 / pair-2 for the supporting images) and run  python3 dev/home-images.py
+     Those replace the lists below for that project; an empty folder keeps these. */
+  const projects = [
+    {id:"highfive", tint:"#6C4BF4", name:"Highfive", headline:"Making meetings more human.", cats:"Brand illustration, Web",
+     story:"For Highfive’s website refresh I built a brand illustration system that turns video conferencing features into approachable visual stories: one cast, one line style, and scenes that explain what the product does at a glance.",
+     href:"work/highfive/",
+     slides:["assets/highfive/homepage.webp","assets/highfive/approach-loop.webp","images/highfive.jpg","assets/highfive/before-site.webp"],
+     pair:["assets/highfive/map-meeting.webp","assets/highfive/international.webp"]},
+    {id:"meraki", tint:"#67B346", name:"Cisco Meraki", headline:"Turning complex technology into visual stories.", cats:"Campaigns, Ads, Ebooks, Email",
+     story:"At <b>Cisco Meraki</b> I designed campaigns, ebooks, emails and illustrations that made cloud networking feel simple, from global launch ads to event posters and swag.",
+     href:"work/meraki/",
+     slides:["assets/meraki/ads.webp","assets/meraki/nyc-poster.webp","assets/meraki/ebook-cover.webp","assets/meraki/ebook-ch01.webp","assets/meraki/email-01.webp"],
+     pair:["assets/meraki/shirt-shanghai.webp","assets/meraki/nyc-email.webp"]},
+    {id:"chariot", tint:"#19B5BE", name:"Chariot", headline:"A connected story, beyond the screen.", cats:"Environmental, Illustration",
+     story:"Chariot’s first trade show booth used illustration to connect the mobile app, the shuttle service and the places people actually go: coffee, groceries, class, yoga.",
+     href:"work/chariot/",
+     slides:["assets/chariot/booth-mockup.webp","assets/chariot/three-panels.webp","assets/chariot/grocery-scene.webp","assets/chariot/yoga-scene.webp","assets/chariot/booth-sketch.webp"],
+     pair:["assets/chariot/coffee-scene.webp","assets/chariot/booth-wires.webp"]},
+    {id:"semi-sweet", tint:"#E8577E", name:"Semi Sweet Designs", headline:"A cookie brand, rolled out for decorators.", cats:"Brand Identity, Packaging, Ecommerce",
+     story:"The cookie decorating brand I co-founded and designed: identity, <b>1,100+ cookie cutter designs</b>, packaging, merch, an ecommerce store and seasonal campaigns.",
+     href:"work/semi-sweet-designs/",
+     slides:["assets/semisweet/brand-board.webp","assets/semisweet/photo-2.webp","images/semi-sweet.mp4","assets/semisweet/merch-cookie-dealer.webp","assets/semisweet/logo.webp"],
+     pair:["assets/semisweet/storefront.webp","assets/semisweet/merch-boo-bakery.webp"]},
+    {id:"pagerduty", tint:"#2B8FB0", bg:"#E7F2F4", bgDark:"#1B3344", name:"PagerDuty", headline:"From alert chaos to the right person.", cats:"Icons, Illustration",
+     story:"An icon set and two how-it-works illustrations for PagerDuty’s sales deck, showing how the platform turns messy alerts into the right person on call.",
+     href:"work/pagerduty/",
+     slides:["assets/pagerduty/chaos.png","assets/pagerduty/organized.png"],
+     pair:["images/pagerduty.jpg",{src:"assets/pagerduty/icons/radar.png", fit:"contain"}]},
+    {id:"cooper", tint:"#E0A020", name:"Cooper", headline:"Simple forms. Distinctive details.", cats:"Iconography, 120+ icons",
+     story:"Cooper is a set of 120+ dual-stroke line icons drawn on a 24px grid, with bold outer strokes and finer inner details.",
+     href:"work/cooper-icon-set/",
+     slides:["assets/cooper/character-grid.webp","images/cooper.jpg","assets/cooper/icon-gallery.webp","assets/cooper/rule-corners.webp"],
+     pair:["assets/cooper/signup-form.webp","assets/cooper/rule-weights.webp"]},
+    {id:"company-perks", tint:"#F2602F", name:"Company Perks", headline:"Perks, pictured.", cats:"Illustration, Motion, Employer Brand",
+     story:"Nine perk illustrations for a company careers page, with one outline, a tight navy and orange palette and the same soft shading, plus a looping animation.",
+     href:"work/company-perks/",
+     slides:["images/company-perks-v2.mp4","images/company-perks-grid.jpg"],
+     pair:[{src:"assets/perks/commute.svg", fit:"contain"},{src:"assets/perks/health.svg", fit:"contain"}]},
+    {id:"looker", tint:"#4285F4", name:"Looker", headline:"One page for every event.", cats:"Web Design, Events",
+     story:"A responsive, reusable event landing page for Looker’s conferences and workshops, from wireframes to sign-up.",
+     href:"work/looker/",
+     slides:["assets/looker/hero-devices.webp","assets/looker/wireframes.webp","assets/looker/signup.webp","assets/looker/schedule-icons.webp"],
+     pair:["assets/looker/schedule-text.webp","assets/looker/full-page.webp"]},
+    {id:"chariot-infographic", tint:"#2E6FD8", name:"Chariot", headline:"Why riders choose Chariot.", cats:"Infographic, Illustration",
+     story:"An illustrated infographic that turns a 2018 rider survey into six sections on why commuters ride and how it changes their day.",
+     href:"work/chariot-infographic/",
+     slides:["images/chariot-infographic.png"]}
+  ];
+  if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('grid-on');
+  const DUR = 5000;  // ms per slide
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const VID = /\.(mp4|webm)$/i;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Images dropped into assets/home/<id>/ (listed by dev/home-images.py) replace the lists above */
+  try {
+    const dropped = await (await fetch('assets/home/images.json', {cache: 'no-store'})).json();
+    projects.forEach(p => {
+      const d = dropped[p.id]; if (!d) return;
+      if (d.slides) p.slides = d.slides;
+      /* pair is [big, small]; a missing one (null) keeps the page's image for that spot */
+      if (d.pair) p.pair = [d.pair[0] || p.pair?.[0], d.pair[1] || p.pair?.[1]].filter(Boolean);
+    });
+  } catch (e) { /* no list yet: use the images above */ }
+
+  const main = document.getElementById('work');
+  main.innerHTML = projects.map((p, pi) => {
+    const item = s => typeof s === 'string' ? {src: s} : s;
+    const slides = p.slides.map(s => Array.isArray(s) ? s.map(item) : [item(s)]);
+    let n = 0;  // image count, for alt text
+    const box = (m, first) => `<div class="box"${m.fit ? ` data-fit="${m.fit}"` : ''}>${VID.test(m.src)
+      ? `<video data-src="${m.src}" muted loop playsinline preload="none" aria-label="${esc(m.alt || p.name + ' animation')}"></video>`
+      : `<img ${first ? 'src' : 'data-src'}="${m.src}" alt="${esc(m.alt || p.name + ' — image ' + (++n))}" decoding="async">`}</div>`;
+    return `
+    <section class="proj" id="${p.id}" style="${p.tint ? `--tint:${p.tint};` : ''}${p.bg ? `--sec-l:${p.bg};` : ''}${p.bgDark ? `--sec-d:${p.bgDark};` : ''}" aria-labelledby="${p.id}-h">
+      <div class="car" style="--dur:${DUR}ms">
+        <div class="frame" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${esc(p.name)} images. Click or press the arrow keys for the next image.">
+          ${slides.map((ms, i) => `<div class="slide${ms.length > 1 ? ' split' : ''}${i ? '' : ' on'}"${ms.some(m => m.time) ? ` data-ms="${Math.max(...ms.map(m => m.time || 0)) * 1000}"` : ''}>${ms.map(m => box(m, pi === 0 && i === 0)).join('')}</div>`).join('')}
+        </div>
+        ${slides.length > 1 ? `<div class="segs">${slides.map((s, i) => `<button class="seg${i ? '' : ' on'}" type="button" aria-label="Slide ${i + 1} of ${slides.length}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>` : ''}
+      </div>
+      <div class="info g12">
+        <div>
+          <h2 id="${p.id}-h"><b>${esc(p.name)}</b> — ${esc(p.headline)}</h2>
+          <p class="cats">${esc(p.cats)}</p>
+        </div>
+        <div class="story">
+          <p>${p.story}</p>
+          <a class="more" href="${p.href}">View project details</a>
+        </div>
+      </div>
+      ${p.pair ? `<div class="pair g12">${p.pair.map(s => typeof s === 'string' ? {src: s} : s).map((s, i) =>
+        `<figure class="tile tile--${i ? 'sm' : 'lg'}"><div class="box"${s.fit ? ` data-fit="${s.fit}"` : ''}>${VID.test(s.src)
+          ? `<video data-src="${s.src}" muted loop playsinline preload="none" aria-label="${esc(s.alt || p.name + ' animation')}"></video>`
+          : `<img src="${s.src}" alt="${esc(s.alt || p.name + ' — detail ' + (i + 1))}" loading="lazy" decoding="async">`}</div></figure>`).join('')}</div>` : ''}
+    </section>`;
+  }).join('');
+
+  /* Fit: fill the frame when the picture's shape is close to it, else show it whole on the panel */
+  const fit = (box, w, h) => {
+    if (box.dataset.fit) { box.classList.toggle('fit', box.dataset.fit === 'contain'); return; }
+    const f = box.getBoundingClientRect();
+    if (!f.width) return;
+    const r = (w / h) / (f.width / f.height);
+    box.classList.toggle('fit', r < 0.8 || r > 1.3);
+  };
+  const fitAll = () => main.querySelectorAll('.box').forEach(s => {
+    const m = s.firstElementChild;
+    if (m.tagName === 'IMG' && m.naturalWidth) fit(s, m.naturalWidth, m.naturalHeight);
+    if (m.tagName === 'VIDEO' && m.videoWidth) fit(s, m.videoWidth, m.videoHeight);
+  });
+  /* Carousel images load together when their carousel is within a screen of view */
+  const loader = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+    e.target.querySelectorAll('video[data-src]').forEach(v => { v.preload = 'metadata'; v.src = v.dataset.src; v.removeAttribute('data-src'); });
+    loader.unobserve(e.target);
+  }), {rootMargin: '100% 0px'});
+  main.querySelectorAll('.car, .pair').forEach(c => loader.observe(c));
+  /* Videos in the supporting pair play while on screen */
+  const pairPlay = new IntersectionObserver(es => es.forEach(e =>
+    e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause()), {threshold: 0.25});
+  main.querySelectorAll('.pair video').forEach(v => pairPlay.observe(v));
+  main.querySelectorAll('.box img').forEach(img => {
+    const go = () => fit(img.parentElement, img.naturalWidth, img.naturalHeight);
+    img.complete && img.naturalWidth ? go() : img.addEventListener('load', go, {once: true});
+  });
+  main.querySelectorAll('.box video').forEach(v => v.addEventListener('loadedmetadata', () => fit(v.parentElement, v.videoWidth, v.videoHeight)));
+  addEventListener('resize', () => { clearTimeout(fitAll.t); fitAll.t = setTimeout(fitAll, 150); });
+
+  /* Carousels: auto-advance while on screen (not with reduced motion), pause on hover or focus.
+     Click the image or press ←/→ to step; the bars under it jump to an image. */
+  main.querySelectorAll('.car').forEach(car => {
+    const slides = [...car.querySelectorAll('.slide')], segs = [...car.querySelectorAll('.seg')];
+    let i = 0, timer = null, left = DUR, started = 0, visible = false, held = false;
+    const vids = n => slides[n].querySelectorAll('video');
+    /* How long a slide stays up: its time if given, a video's length (5–20s), else DUR */
+    const len = n => {
+      if (slides[n].dataset.ms) return +slides[n].dataset.ms;
+      const d = Math.max(0, ...[...vids(n)].map(v => v.duration || 0));
+      return d ? Math.min(20000, Math.max(DUR, d * 1000)) : DUR;
+    };
+    const wake = (n, fromStart) => vids(n).forEach(v => {
+      if (!v.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+      if (fromStart) v.currentTime = 0;
+      if (!still) v.play().catch(() => {});
+    });
+    const sleep = n => vids(n).forEach(v => v.pause());
+    const stop = () => { clearTimeout(timer); timer = null; };
+    const run = () => {
+      stop();
+      if (still || segs.length < 2 || !visible || held) return;
+      started = Date.now();
+      timer = setTimeout(() => show(i + 1), left);
+    };
+    const show = n => {
+      sleep(i);
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('on', k === i));
+      segs.forEach((s, k) => {
+        s.classList.toggle('on', k === i); s.classList.toggle('done', k < i);
+        k === i ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current');
+        /* restart the fill animation on the active bar */
+        if (k === i) { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = ''; }
+      });
+      if (visible) wake(i, true);
+      left = len(i); car.style.setProperty('--dur', left + 'ms'); run();
+    };
+    /* A video's length is known once its metadata loads: retime its slide if it's showing */
+    slides.forEach((s, n) => s.querySelectorAll('video').forEach(v => v.addEventListener('loadedmetadata', () => {
+      if (n !== i || s.dataset.ms) return;
+      const total = len(n), gone = timer ? Date.now() - started : DUR - left;
+      left = Math.max(0, total - gone); car.style.setProperty('--dur', total + 'ms');
+      if (timer) run();
+    })));
+    if (!still && segs.length > 1) car.classList.add('playing');
+    const hold = h => {
+      held = h; car.classList.toggle('paused', h);
+      if (h && timer) { left -= Date.now() - started; stop(); } else if (!h) run();
+    };
+    car.addEventListener('mouseenter', () => hold(true));
+    car.addEventListener('mouseleave', () => hold(false));
+    car.addEventListener('focusin', () => hold(true));
+    car.addEventListener('focusout', e => { if (!car.contains(e.relatedTarget)) hold(false); });
+    segs.forEach((s, k) => s.addEventListener('click', () => show(k)));
+    const frame = car.querySelector('.frame');
+    frame.addEventListener('click', () => slides.length > 1 && show(i + 1));
+    frame.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    });
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      car.classList.toggle('paused', !visible || held);
+      if (visible) { wake(i); run(); }
+      else { sleep(i); if (timer) { left -= Date.now() - started; stop(); } }
+    }, {threshold: 0.4}).observe(car);
+  });
+
+  /* INDEX tab + overlay */
+  const tab = document.getElementById('indexTab'), ix = document.getElementById('ix');
+  document.getElementById('ixList').innerHTML = projects.map(p =>
+    `<li><a href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.cats)}</span></a></li>`).join('');
+  new IntersectionObserver(([en]) => tab.classList.toggle('show', !en.isIntersecting))
+    .observe(document.getElementById('intro'));
+  tab.addEventListener('click', () => ix.showModal());
+  document.getElementById('menuBtn').addEventListener('click', () => ix.showModal());
+  document.getElementById('ixClose').addEventListener('click', () => ix.close());
+  ix.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) ix.close(); });
+
+  /* Theme toggle (same localStorage key as the main site) */
+  document.getElementById('theme').addEventListener('click', () => {
+    const root = document.documentElement, t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; try { localStorage.setItem('bt-theme', t); } catch (e) {}
+  });
+}
+</script>
+</body>
+</html>
