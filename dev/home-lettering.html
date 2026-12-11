@@ -168,8 +168,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .tw-car{position:absolute;left:0;top:0;width:100cqw;height:40cqw;z-index:2;--cx:17.4cqw;transform:translateX(var(--cx));transition:transform .12s cubic-bezier(.3,.7,.3,1)}
 .tw-car.ret{transition-duration:.42s}
 .tw-paper{position:absolute;left:28cqw;width:44cqw;height:62cqw;top:var(--py,-4.4cqw);background:linear-gradient(90deg,#efe5cf,#f7f0df 12%,#f7f0df 88%,#ece1c8);box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.18);transition:top .28s cubic-bezier(.3,.7,.3,1),translate .6s cubic-bezier(.6,0,.8,.4),opacity .3s;cursor:text;z-index:1}
-.tw-paper.out{translate:0 -120cqw;opacity:0}
-.tw-paper.fresh{transition:none;opacity:0}
+.tw-paper.rip{animation:twrip .55s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes twrip{0%{translate:0 0;rotate:0deg}18%{translate:0 1.2cqw;rotate:.6deg}100%{translate:9cqw -120cqw;rotate:-16deg;opacity:.9}}
+.tw-paper.torn{clip-path:polygon(0 0,100% 0,100% 96%,96% 98.5%,92% 95.5%,87% 99%,83% 96%,78% 98.8%,73% 95.8%,68% 99%,63% 96.2%,58% 98.6%,53% 95.6%,48% 99%,43% 96%,38% 98.7%,33% 95.7%,28% 99%,23% 96.1%,18% 98.6%,13% 95.8%,8% 99%,4% 96.2%,0 98.5%)}
+.tw-paper.below{transition:none;translate:0 26cqw}
+.tw-paper.rollin{transition:top .28s cubic-bezier(.3,.7,.3,1),translate .55s cubic-bezier(.2,.8,.3,1)}
 .tw-ch{position:absolute;width:1.2cqw;height:3.2cqw;text-align:center;font:2.05cqw/3.2cqw "Special Elite","Courier New",monospace;color:#262021;pointer-events:none}
 .tw-caret{position:absolute;width:1.1cqw;height:.22cqw;background:#c0392b;opacity:0;pointer-events:none}
 .tw.focus .tw-caret{opacity:.85;animation:twb 1s steps(1) infinite}
@@ -221,6 +224,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
       <p class="tw-status" id="twStatus" aria-live="polite">The keys are live: start typing your note.</p>
       <div class="tw-btns">
         <button class="tw-ghost" id="twEdit" type="button" hidden>Edit note</button>
+        <button class="tw-ghost" id="twNew" type="button" hidden>New sheet</button>
         <button class="tw-ghost" id="twSound" type="button" aria-pressed="true">Sound on</button>
         <button class="tw-send" id="twSend" type="button">Sign it →</button>
       </div>
@@ -266,7 +270,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 // ---------- typewriter footer ----------
 const $=id=>document.getElementById(id);
 const tw=$('tw'),car=$('twCar'),paper=$('twPaper'),sheet=$('twSheet'),caretEl=$('twCaret'),strike=$('twStrike'),keysEl=$('twKeys');
-const msg=$('twMsg'),mail=$('twMail'),status=$('twStatus'),send=$('twSend'),edit=$('twEdit'),snd=$('twSound');
+const msg=$('twMsg'),mail=$('twMail'),status=$('twStatus'),send=$('twSend'),edit=$('twEdit'),snd=$('twSound'),newBtn=$('twNew');
 const COLS=30,CW=1.2,LH=3.2,TOPM=8,LM=4,MSG_FIRST=2,MSG_LAST=7,BELL_COL=25,STRIKE=3.6;
 const GREETING='Dear Billy,';
 let state='msg',done='',lastLine=0,belled=-1,viaKey=false;
@@ -297,6 +301,8 @@ function noise(a,dur,freq,q,vol,type='bandpass'){const b=a.createBuffer(1,Math.c
   const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=a.createGain();g.gain.value=vol;s.connect(f).connect(g).connect(a.destination);s.start()}
 function clack(heavy){const a=actx();if(!a)return;noise(a,.045,heavy?1400:2600+Math.random()*500,1.2,heavy?.5:.38);const o=a.createOscillator(),g=a.createGain();o.frequency.value=heavy?90:140;g.gain.setValueAtTime(.18,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.05);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.06)}
 function bell(){const a=actx();if(!a)return;[2637,5274].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(i?.04:.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.0005,a.currentTime+1.3);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+1.35)})}
+function rip(){const a=actx();if(!a)return;for(let i=0;i<16;i++){const t=i*.018+Math.random()*.01;setTimeout(()=>noise(a,.03+Math.random()*.03,2800+Math.random()*2600,.9,.22+Math.random()*.18,'bandpass'),t*1000)}noise(a,.32,4200,.5,.12,'highpass')}
+function ratchet(n=7){const a=actx();if(!a)return;for(let i=0;i<n;i++)setTimeout(()=>noise(a,.018,1800,2,.3),i*55)}
 function zip(){const a=actx();if(!a)return;noise(a,.36,900,.7,.22,'lowpass')}
 
 // layout: word-wrapped positions on a 30-column page
@@ -323,6 +329,7 @@ function render(){
   }
   sheet.innerHTML=html;
   tw.classList.toggle('typed',!!msg.value||state!=='msg');
+  newBtn.hidden=!((state==='msg'||state==='email')&&(msg.value||mail.value));
   // carriage + paper follow the next strike position
   const ret=cur.line>lastLine;car.classList.toggle('ret',ret&&!reduce);
   car.style.setProperty('--cx',(17.4-CW*cur.col).toFixed(2)+'cqw');
@@ -362,7 +369,7 @@ paper.addEventListener('click',()=>{if(state!=='done'&&state!=='sending')active(
 // start typing anywhere while the typewriter is on screen
 let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.4}).observe(tw);
 addEventListener('keydown',e=>{
-  if(!inView||e.metaKey||e.ctrlKey||e.altKey||state==='done'||state==='sending')return;
+  if(!inView||ripping||e.metaKey||e.ctrlKey||e.altKey||state==='done'||state==='sending')return;
   const a=document.activeElement;if(a===msg||a===mail)return;
   if(a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;   // someone else's field
   if(e.key===' '&&a&&/^(BUTTON|A)$/.test(a.tagName))return;                         // let Space press a focused button
@@ -395,15 +402,23 @@ async function submit(){
       body:JSON.stringify({access_key:'b1ef5c1b-aad0-4e48-a460-50a9e325ebcf',subject:'Typewriter note from billytamplin.com',from_name:'Portfolio typewriter',email:em,message:msg.value.trim(),botcheck:''})});
     const res=await r.json();if(!res.success)throw new Error(res.message||'failed');
     // pull the page out, feed a fresh sheet, type a thank-you
-    paper.classList.add('out');zip();
-    setTimeout(()=>{paper.classList.add('fresh');paper.classList.remove('out');state='done';done='';lastLine=0;belled=-1;render();
-      requestAnimationFrame(()=>{paper.classList.remove('fresh');autoType('Got it, thank you!\nI’ll write back soon.\n\n— Billy')})},650);
+    newSheet(()=>{state='done';done=''},()=>autoType('Got it, thank you!\nI’ll write back soon.\n\n— Billy'));
     setStatus('Sent! Thanks for the note.');send.disabled=false;send.textContent='Write another';
   }catch(err){state='email';send.disabled=false;edit.hidden=false;
     setStatus('Sorry, that didn’t go through. Please email me at <a href="mailto:billytamplin@gmail.com">billytamplin@gmail.com</a>.',true)}
 }
 function autoType(text){let i=0;const step=()=>{if(state!=='done'||i>=text.length)return;const ch=text[i++];done+=ch;const c=codeForChar(ch);if(c)pulse(c);if(ch!=='\n')hit();clack(ch===' '||ch==='\n');render();setTimeout(step,ch==='\n'?380:55+Math.random()*60)};setTimeout(step,500)}
-function reset(){state='msg';msg.value='';mail.value='';prevMsg=prevMail='';done='';lastLine=0;belled=-1;mail.hidden=true;msg.hidden=false;edit.hidden=true;send.textContent='Sign it →';setStatus('The keys are live: start typing your note.');render();msg.focus({preventScroll:true})}
+// rip the page out and roll a fresh one up from behind the platen
+let ripping=false;
+function newSheet(swap,after){if(ripping)return;ripping=true;
+  if(reduce){swap();render();ripping=false;after&&after();return}
+  paper.classList.add('torn','rip');rip();
+  setTimeout(()=>{paper.classList.remove('rip','torn');paper.classList.add('below');swap();lastLine=0;belled=-1;render();void paper.offsetWidth;
+    paper.classList.add('rollin');paper.classList.remove('below');ratchet();
+    setTimeout(()=>{paper.classList.remove('rollin');ripping=false;after&&after()},560)},560)}
+function clearAll(){state='msg';msg.value='';mail.value='';prevMsg=prevMail='';done='';mail.hidden=true;msg.hidden=false;edit.hidden=true;send.disabled=false;send.textContent='Sign it →'}
+function reset(){newSheet(clearAll,()=>{setStatus('Fresh sheet. The keys are live: start typing your note.');msg.focus({preventScroll:true})})}
+newBtn.addEventListener('click',reset);
 
 // copy email
 $('copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('billytamplin@gmail.com');b.textContent='Copied'}catch(err){b.textContent='Press ⌘C';getSelection().selectAllChildren(b.previousElementSibling)}setTimeout(()=>b.textContent='Copy',1600)});
