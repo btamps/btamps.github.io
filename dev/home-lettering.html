@@ -399,12 +399,12 @@ async function submit(){
   state='sending';send.disabled=true;edit.hidden=true;setStatus('Sending…');
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:'b1ef5c1b-aad0-4e48-a460-50a9e325ebcf',subject:'Typewriter note from billytamplin.com',from_name:'Portfolio typewriter',email:em,message:msg.value.trim(),botcheck:''})});
-    const res=await r.json();if(!res.success)throw new Error(res.message||'failed');
+      body:JSON.stringify({access_key:'b1ef5c1b-aad0-4e48-a460-50a9e325ebcf',subject:'Typewriter note from billytamplin.com',from_name:'Portfolio typewriter',email:em,message:msg.value.trim()})});   // same fields as contact/: botcheck only goes when ticked, and then we never send
+    const res=await r.json().catch(()=>({success:false,message:'HTTP '+r.status}));if(!res.success)throw new Error(res.message||'failed');
     // pull the page out, feed a fresh sheet, type a thank-you
     newSheet(()=>{state='done';done=''},()=>autoType('Got it, thank you!\nI’ll write back soon.\n\n— Billy'));
     setStatus('Sent! Thanks for the note.');send.disabled=false;send.textContent='Write another';
-  }catch(err){state='email';send.disabled=false;edit.hidden=false;
+  }catch(err){state='email';send.disabled=false;edit.hidden=false;console.warn('Typewriter send failed:',err&&err.message);
     setStatus('Sorry, that didn’t go through. Please email me at <a href="mailto:billytamplin@gmail.com">billytamplin@gmail.com</a>.',true)}
 }
 function autoType(text){let i=0;const step=()=>{if(state!=='done'||i>=text.length)return;const ch=text[i++];done+=ch;const c=codeForChar(ch);if(c)pulse(c);if(ch!=='\n')hit();clack(ch===' '||ch==='\n');render();setTimeout(step,ch==='\n'?380:55+Math.random()*60)};setTimeout(step,500)}
