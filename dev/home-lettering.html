@@ -8,12 +8,11 @@
 <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:ital,opsz,wght@0,9..40,300;1,9..40,300;0,9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Special+Elite&family=DM+Sans:ital,opsz,wght@0,9..40,300;1,9..40,300;0,9..40,500&display=swap" rel="stylesheet">
 <!--
-  Draft homepage: lit BILLY lettering hero (cursor = light, WebGL) + work grid.
+  Draft homepage: lit BILLY lettering hero (cursor = light, WebGL) + work grid + typewriter contact footer.
   Unlisted and noindexed, for sharing. The Meraki thumbnail video sits beside it as
-  dev/meraki-executive-network.mp4. Built from Billy's Illustrator art in the Portfolio
-  Figma file (page "Homepage Lettering").
+  dev/meraki-executive-network.mp4. Typewriter notes post to Web3Forms (same key as contact/).
 -->
 <style>
 /* VOICE: confident, playful craft — a sign painter's showcard brought to life
@@ -95,7 +94,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
       <li><a href="https://billytamplin.com/#about">About</a></li>
       <li><a href="https://billytamplin.com/resume/">Resume</a></li>
       <li><a href="https://billytamplin.com/tools/">Tools</a></li>
-      <li><a class="cta" href="https://billytamplin.com/contact/">Let’s Talk</a></li>
+      <li><a class="cta" href="#contact">Let’s Talk</a></li>
     </ul>
   </nav>
   <canvas id="gl" aria-hidden="true"></canvas>
@@ -144,6 +143,273 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
     <div class="grid" id="grid"></div>
   </div>
 </section>
+
+<style>
+/* footer: a desk scene — the visitor types a note on a vintage typewriter whose keys follow their real keyboard */
+.foot{position:relative;overflow:clip;background:#327990;color:#fff;padding:clamp(56px,7vw,96px) 0 0}
+.foot-in{width:var(--c);margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(24px,4vw,64px);align-items:end}
+.foot-side{align-self:center;padding-bottom:clamp(40px,8vw,120px)}
+@media(max-width:860px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot-side{padding-bottom:8px;text-align:center}.foot-side .tw-btns{justify-content:center}}
+.foot-head{max-width:520px;margin-bottom:clamp(16px,2.4vw,28px)}
+@media(max-width:860px){.foot-head{margin-inline:auto}}
+.foot-head h2{margin:0 0 10px;font:500 clamp(32px,4vw,48px)/1.05 "DM Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.foot-head p{margin:0;font-size:clamp(16px,1.5vw,19px);color:#cbf3ff;font-weight:300}
+.foot-head a{color:#fff;font-weight:500;text-underline-offset:4px}
+.copy{margin-left:6px;height:30px;padding:0 10px;border:1px solid rgba(203,243,255,.5);border-radius:6px;background:none;color:#cbf3ff;font:500 13px "DM Sans",sans-serif;cursor:pointer;vertical-align:1px}
+.copy:hover{background:rgba(203,243,255,.12)}
+.tw-wrap{position:relative;width:min(760px,100%);justify-self:center;container-type:inline-size}
+/* wood desk runs full width behind the machine's base */
+.tw-wrap::before{content:"";position:absolute;left:-100vw;right:-100vw;top:88.6cqw;bottom:-1000px;background:
+  linear-gradient(#92532f 0 6px,#7b4428 6px) ;z-index:0}
+.tw{position:relative;height:93cqw;z-index:1}
+.tw-m{position:absolute;left:0;right:0;top:37cqw;height:56cqw}
+.tw-m>svg{position:absolute;left:0;top:0;width:100cqw;height:auto;overflow:visible}
+.tw-back{z-index:0}.tw-body{z-index:3;pointer-events:none}
+.tw-car{position:absolute;left:0;top:0;width:100cqw;height:40cqw;z-index:2;--cx:17.4cqw;transform:translateX(var(--cx));transition:transform .12s cubic-bezier(.3,.7,.3,1)}
+.tw-car.ret{transition-duration:.42s}
+.tw-paper{position:absolute;left:28cqw;width:44cqw;height:62cqw;top:var(--py,-4.4cqw);background:linear-gradient(90deg,#efe5cf,#f7f0df 12%,#f7f0df 88%,#ece1c8);box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.18);transition:top .28s cubic-bezier(.3,.7,.3,1),translate .6s cubic-bezier(.6,0,.8,.4),opacity .3s;cursor:text;z-index:1}
+.tw-paper.out{translate:0 -120cqw;opacity:0}
+.tw-paper.fresh{transition:none;opacity:0}
+.tw-ch{position:absolute;width:1.2cqw;height:3.2cqw;text-align:center;font:2.05cqw/3.2cqw "Special Elite","Courier New",monospace;color:#262021;pointer-events:none}
+.tw-caret{position:absolute;width:1.1cqw;height:.22cqw;background:#c0392b;opacity:0;pointer-events:none}
+.tw.focus .tw-caret{opacity:.85;animation:twb 1s steps(1) infinite}
+@keyframes twb{50%{opacity:0}}
+.tw-hint{position:absolute;left:4cqw;right:4cqw;font:italic 300 1.9cqw/1.3 "DM Sans",sans-serif;color:#9b8b73;pointer-events:none;transition:opacity .2s}
+.tw.focus .tw-hint,.tw.typed .tw-hint{opacity:0}
+.tw-platen{position:absolute;left:15cqw;width:70cqw;top:6.8cqw;height:5.4cqw;border-radius:2.7cqw;background:linear-gradient(#4a4a4a,#151515 55%,#000);z-index:2}
+.tw-knob{position:absolute;top:5.9cqw;width:7.2cqw;height:7.2cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6b4430,#2b1a12 70%);box-shadow:inset 0 -.4cqw 0 rgba(0,0,0,.35);z-index:2}
+.tw-knob.l{left:9.5cqw}.tw-knob.r{left:83.3cqw}
+.tw-lever{position:absolute;left:3cqw;top:2.6cqw;width:11cqw;height:1.5cqw;border-radius:1cqw;background:#8a4b27;rotate:-16deg;transform-origin:right center;z-index:2;transition:rotate .2s}
+.tw-car.ret .tw-lever{rotate:-30deg}
+.tw-strike{position:absolute;left:49.2cqw;top:5cqw;width:1.6cqw;height:14cqw;border-radius:.5cqw;background:linear-gradient(#c9c2b8,#857b70);transform-origin:50% 100%;scale:1 0;z-index:4;pointer-events:none}
+.tw-strike.hit{animation:twhit .11s ease-out}
+@keyframes twhit{40%{scale:1 1}100%{scale:1 0}}
+.tw-guide{position:absolute;left:47.6cqw;top:6.5cqw;width:4.8cqw;height:1.4cqw;border-radius:.4cqw .4cqw 0 0;background:#d9d1c4;clip-path:polygon(0 100%,35% 0,65% 0,100% 100%);z-index:4;pointer-events:none}
+.tw-keys{position:absolute;left:8cqw;right:8cqw;top:26.4cqw;height:20.8cqw;z-index:4;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.tw-row{display:flex;gap:.85cqw}
+.k{position:relative;width:4.3cqw;height:4.3cqw;padding:0;border:.35cqw solid #1d120c;border-radius:50%;background:radial-gradient(circle at 45% 38%,#fbf0d8,#ecd8b2);box-shadow:0 .55cqw 0 #120b07;color:#3a2418;font:1.75cqw/1 "Special Elite","Courier New",monospace;display:grid;place-items:center;cursor:pointer;transition:translate .05s,box-shadow .05s,background-color .05s;-webkit-tap-highlight-color:transparent}
+.k.w2{width:8cqw;border-radius:2.3cqw}
+.k.sp{width:42cqw;height:3cqw;border-radius:1.5cqw}
+.k.down{translate:0 .5cqw;box-shadow:0 .05cqw 0 #120b07;background:radial-gradient(circle at 45% 38%,#efe1c3,#dcc59b)}
+.tw-ctl{display:grid;gap:14px}
+.tw-status{margin:0;font-size:16px;color:#cbf3ff;min-height:24px}
+.tw-status a{color:#fff}
+.tw-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tw-send{height:44px;padding:0 22px;border:0;border-radius:8px;background:#cbf3ff;color:#00141b;font:500 16px "DM Sans",sans-serif;cursor:pointer}
+.tw-send:hover{background:#e3f9ff}.tw-send:disabled{opacity:.6;cursor:default}
+.tw-ghost{height:44px;padding:0 14px;border:1px solid rgba(203,243,255,.45);border-radius:8px;background:none;color:#cbf3ff;font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.tw-ghost:hover{background:rgba(246,234,216,.1)}
+.tw-ghost[hidden]{display:none}
+.tw-field{position:absolute;left:28cqw;width:44cqw;top:-30cqw;height:42cqw;opacity:0;border:0;padding:0;margin:0;resize:none;font-size:16px;z-index:5;cursor:text;background:transparent;color:transparent;caret-color:transparent}
+.tw-field[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot-bar{position:relative;z-index:2;width:var(--c);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:18px 0 28px;border-top:1px solid rgba(246,234,216,.18);font-size:14px;color:rgba(246,234,216,.8)}
+.foot-bar a{color:inherit;text-decoration:none}.foot-bar a:hover{color:#fff;text-decoration:underline}
+.foot-bar nav{display:flex;gap:18px}
+.tw-send:focus-visible,.tw-ghost:focus-visible,.copy:focus-visible,.foot-bar a:focus-visible,.foot-head a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tw.focus .tw-paper{box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.18),0 0 0 .3cqw rgba(203,243,255,.55)}
+@media (prefers-reduced-motion:reduce){.tw-car,.tw-paper{transition:none}}
+</style>
+<footer class="foot" id="contact">
+  <div class="foot-in">
+    <div class="foot-side">
+    <div class="foot-head">
+      <h2>Let’s talk.</h2>
+      <p>Type me a note on the typewriter, or email <a href="mailto:billytamplin@gmail.com">billytamplin@gmail.com</a><button class="copy" id="copyMail" type="button">Copy</button></p>
+    </div>
+    <div class="tw-ctl">
+      <p class="tw-status" id="twStatus" aria-live="polite">The keys are live: start typing your note.</p>
+      <div class="tw-btns">
+        <button class="tw-ghost" id="twEdit" type="button" hidden>Edit note</button>
+        <button class="tw-ghost" id="twSound" type="button" aria-pressed="true">Sound on</button>
+        <button class="tw-send" id="twSend" type="button">Sign it →</button>
+      </div>
+    </div>
+    </div>
+    <div class="tw-wrap">
+      <div class="tw" id="tw">
+        <div class="tw-m">
+          <svg class="tw-back" viewBox="0 0 760 420" aria-hidden="true"><rect x="128" y="74" width="504" height="44" rx="14" fill="#2b1a12"/></svg>
+          <div class="tw-car" id="twCar">
+            <div class="tw-lever"></div>
+            <div class="tw-paper" id="twPaper"><div id="twSheet"></div><span class="tw-caret" id="twCaret"></span><p class="tw-hint" id="twHint" style="top:14.6cqw">Click here, or just start typing…</p></div>
+            <div class="tw-platen"></div><div class="tw-knob l"></div><div class="tw-knob r"></div>
+          </div>
+          <svg class="tw-body" viewBox="0 0 760 420" aria-hidden="true">
+            <defs><linearGradient id="twg" x1="0" x2="1"><stop offset="0" stop-color="#c36f33"/><stop offset=".22" stop-color="#d9873f"/><stop offset=".7" stop-color="#df8f47"/><stop offset="1" stop-color="#bf6a2f"/></linearGradient></defs>
+            <ellipse cx="380" cy="404" rx="372" ry="14" fill="rgba(40,18,8,.35)"/>
+            <path d="M120 95H640Q670 95 680 125L735 360Q742 398 700 398H60Q18 398 25 360L80 125Q90 95 120 95Z" fill="url(#twg)"/>
+            <path d="M128 100H632Q660 100 668 128L684 182H76L92 128Q100 100 128 100Z" fill="#e69a52"/>
+            <circle cx="210" cy="140" r="24" fill="#c9773a"/><circle cx="210" cy="140" r="9" fill="#2b1a12"/>
+            <circle cx="550" cy="140" r="24" fill="#c9773a"/><circle cx="550" cy="140" r="9" fill="#2b1a12"/>
+            <rect x="292" y="112" width="176" height="42" rx="10" fill="#2b1a12"/>
+            <path d="M310 150Q380 116 450 150" fill="none" stroke="#6b4a36" stroke-width="3" stroke-dasharray="3 5"/>
+            <path d="M100 190H660Q676 190 680 206L712 350Q716 366 698 366H62Q44 366 48 350L80 206Q84 190 100 190Z" fill="#2b1a12"/>
+            <path d="M30 372H730Q738 398 700 398H60Q22 398 30 372Z" fill="#b5642c"/>
+            <path d="M80 125L25 360Q22 372 30 372L48 350L80 206Z" fill="rgba(60,25,8,.14)"/>
+          </svg>
+          <div class="tw-strike" id="twStrike"></div><div class="tw-guide"></div>
+          <div class="tw-keys" id="twKeys" aria-hidden="true"></div>
+          <label class="sr" for="twMsg">Your note to Billy</label>
+          <textarea class="tw-field" id="twMsg" maxlength="300" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+          <label class="sr" for="twMail">Your email, so Billy can reply</label>
+          <input class="tw-field" id="twMail" type="email" maxlength="60" autocomplete="email" spellcheck="false" hidden>
+          <input class="sr" type="checkbox" id="twBot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bar"><span>© 2026 Billy Tamplin</span><nav aria-label="Footer"><a href="https://www.linkedin.com/in/btamps" target="_blank" rel="noopener">LinkedIn</a><a href="https://billytamplin.com/resume/">Resume</a><a href="mailto:billytamplin@gmail.com">Email</a></nav></div>
+</footer>
+<script>
+{
+// ---------- typewriter footer ----------
+const $=id=>document.getElementById(id);
+const tw=$('tw'),car=$('twCar'),paper=$('twPaper'),sheet=$('twSheet'),caretEl=$('twCaret'),strike=$('twStrike'),keysEl=$('twKeys');
+const msg=$('twMsg'),mail=$('twMail'),status=$('twStatus'),send=$('twSend'),edit=$('twEdit'),snd=$('twSound');
+const COLS=30,CW=1.2,LH=3.2,TOPM=8,LM=4,MSG_FIRST=2,MSG_LAST=7,BELL_COL=25,STRIKE=3.6;
+const GREETING='Dear Billy,';
+let state='msg',done='',lastLine=0,belled=-1,viaKey=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// keys
+const ROWS=[[...'1234567890-'],[...'qwertyuiop',{k:'Backspace',l:'⌫',w:1}],[...'asdfghjkl;',"'",{k:'Enter',l:'↵',w:1}],[{k:'ShiftLeft',l:'⇧',w:1},...'zxcvbnm,./',{k:'ShiftRight',l:'⇧',w:1}],[{k:'Space',l:'',sp:1}]];
+const CODE={'-':'Minus',';':'Semicolon',"'":'Quote',',':'Comma','.':'Period','/':'Slash'};
+const SHIFTED={'!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','(':'9',')':'0','_':'-',':':';','"':"'",'<':',','>':'.','?':'/'};
+const codeOf=c=>CODE[c]||(/\d/.test(c)?'Digit'+c:'Key'+c.toUpperCase());
+const keyEls={};
+keysEl.innerHTML=ROWS.map(r=>`<div class="tw-row">${r.map(k=>{
+  if(typeof k==='string')return `<button class="k" tabindex="-1" data-code="${codeOf(k)}" data-ch="${k.replace('"','&quot;')}">${k.toUpperCase().replace('<','&lt;')}</button>`;
+  return `<button class="k ${k.sp?'sp':'w2'}" tabindex="-1" data-code="${k.k}" data-act="${k.k}">${k.l}</button>`}).join('')}</div>`).join('');
+keysEl.querySelectorAll('.k').forEach(b=>{keyEls[b.dataset.code]=b;if(b.dataset.code==='ShiftLeft')keyEls.ShiftAny=b});
+const press=code=>{const b=keyEls[code];if(b)b.classList.add('down')};
+const release=code=>{const b=keyEls[code];if(b)b.classList.remove('down')};
+const pulse=code=>{press(code);setTimeout(()=>release(code),90)};
+const codeForChar=ch=>{if(ch===' ')return'Space';if(ch==='\n')return'Enter';const l=ch.toLowerCase();const base=SHIFTED[ch]||l;return keyEls[codeOf(base)]?codeOf(base):null};
+const hit=()=>{strike.classList.remove('hit');void strike.offsetWidth;strike.classList.add('hit')};
+
+// sound (synthesised, no files)
+let ac=null,soundOn=true;try{soundOn=localStorage.getItem('twSound')!=='off'}catch(e){}
+const setSoundLabel=()=>{snd.textContent=soundOn?'Sound on':'Sound off';snd.setAttribute('aria-pressed',soundOn)};setSoundLabel();
+snd.addEventListener('click',()=>{soundOn=!soundOn;setSoundLabel();try{localStorage.setItem('twSound',soundOn?'on':'off')}catch(e){}});
+function actx(){if(!soundOn)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function noise(a,dur,freq,q,vol,type='bandpass'){const b=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=a.createGain();g.gain.value=vol;s.connect(f).connect(g).connect(a.destination);s.start()}
+function clack(heavy){const a=actx();if(!a)return;noise(a,.045,heavy?1400:2600+Math.random()*500,1.2,heavy?.5:.38);const o=a.createOscillator(),g=a.createGain();o.frequency.value=heavy?90:140;g.gain.setValueAtTime(.18,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.05);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.06)}
+function bell(){const a=actx();if(!a)return;[2637,5274].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(i?.04:.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.0005,a.currentTime+1.3);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+1.35)})}
+function zip(){const a=actx();if(!a)return;noise(a,.36,900,.7,.22,'lowpass')}
+
+// layout: word-wrapped positions on a 30-column page
+function lay(text,line,col=0,wrapWords=true){const out=[];
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(ch==='\n'){line++;col=0;continue}
+    if(ch===' '){if(col>=COLS){line++;col=0;continue}out.push([ch,line,col]);col++;continue}
+    if(wrapWords&&col>0&&(i===0||text[i-1]===' ')){let w=0;while(i+w<text.length&&!/[\s]/.test(text[i+w]))w++;if(col+w>COLS&&w<=COLS){line++;col=0}}
+    if(col>=COLS){line++;col=0}
+    out.push([ch,line,col]);col++}
+  if(col>=COLS){line++;col=0}
+  return{chars:out,line,col}}
+const esc=c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c;
+function jit(i,ch){const h=Math.sin((i+1)*12.9898+ch.charCodeAt(0)*78.233)*43758.5453;const r=h-Math.floor(h);return{rot:((r*7)%1-.5)*4,dy:((r*13)%1-.5)*.16,op:.78+((r*29)%1)*.22}}
+function spans(chars,offset=0){return chars.filter(c=>c[0]!==' ').map(([ch,l,c],i)=>{const j=jit(i+offset,ch);return `<span class="tw-ch" style="left:${(LM+c*CW).toFixed(2)}cqw;top:${(TOPM+l*LH+j.dy).toFixed(2)}cqw;rotate:${j.rot.toFixed(1)}deg;opacity:${j.op.toFixed(2)}">${esc(ch)}</span>`}).join('')}
+
+function render(){
+  let html='',cur;
+  if(state==='done'){const L=lay(done,0);html=spans(L.chars,500);cur=L}
+  else{
+    html=spans(lay(GREETING,0).chars,900);
+    const M=lay(msg.value,MSG_FIRST);html+=spans(M.chars);cur=M;
+    if(state!=='msg'){const eLine=M.line+2;html+=spans(lay('— ',eLine).chars,700);const E=lay(mail.value,eLine,2,false);html+=spans(E.chars,300);cur=E}
+  }
+  sheet.innerHTML=html;
+  tw.classList.toggle('typed',!!msg.value||state!=='msg');
+  // carriage + paper follow the next strike position
+  const ret=cur.line>lastLine;car.classList.toggle('ret',ret&&!reduce);
+  car.style.setProperty('--cx',(17.4-CW*cur.col).toFixed(2)+'cqw');
+  paper.style.setProperty('--py',(STRIKE-TOPM-LH*cur.line).toFixed(2)+'cqw');
+  caretEl.style.left=(LM+cur.col*CW+.05).toFixed(2)+'cqw';caretEl.style.top=(TOPM+cur.line*LH+2.6).toFixed(2)+'cqw';
+  if(ret&&state!=='done'){zip()}
+  if(cur.col>=BELL_COL&&belled!==cur.line){belled=cur.line;bell()}
+  lastLine=cur.line;
+}
+
+// typing
+let prevMsg='',prevMail='';
+function onKeyDown(e){
+  if(e.metaKey||e.ctrlKey){if(e.key==='Enter'){e.preventDefault();next()}return}
+  if(e.key==='Enter'&&state==='email'){e.preventDefault();pulse('Enter');next();return}
+  press(e.code==='ShiftRight'?'ShiftRight':e.code);
+  if(e.key.length===1||e.key==='Backspace'||e.key==='Enter'){viaKey=true;if(!e.repeat){hit();clack(e.key==='Enter'||e.key===' ')}}
+}
+const onKeyUp=e=>{release(e.code);if(e.key==='Shift'){release('ShiftLeft');release('ShiftRight')}};
+function onInput(e){
+  const f=e.target,prev=f===msg?prevMsg:prevMail;
+  if(f===msg){const L=lay(msg.value,MSG_FIRST);if(L.line>MSG_LAST){msg.value=prev;status.textContent='That’s a full page. Sign it when you’re ready.';}}
+  const v=f.value;
+  if(!viaKey&&v.length>prev.length){const ch=v[v.length-1];const c=codeForChar(ch);if(c)pulse(c);hit();clack(ch===' '||ch==='\n')}
+  viaKey=false;
+  if(f===msg)prevMsg=msg.value;else prevMail=mail.value;
+  render();
+}
+[msg,mail].forEach(f=>{f.addEventListener('keydown',onKeyDown);f.addEventListener('keyup',onKeyUp);f.addEventListener('input',onInput);
+  f.addEventListener('focus',()=>{tw.classList.add('focus');try{const n=f.value.length;f.setSelectionRange(n,n)}catch(e){}});
+  f.addEventListener('blur',()=>{tw.classList.remove('focus');Object.keys(keyEls).forEach(release)});
+  // the page is a typewriter: no jumping around inside the text
+  f.addEventListener('keydown',e=>{if(/^Arrow|Home|End|PageUp|PageDown/.test(e.key))e.preventDefault()},true)});
+const active=()=>state==='email'?mail:msg;
+paper.addEventListener('click',()=>{if(state!=='done'&&state!=='sending')active().focus({preventScroll:true})});
+
+// start typing anywhere while the typewriter is on screen
+let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.4}).observe(tw);
+addEventListener('keydown',e=>{
+  if(!inView||e.metaKey||e.ctrlKey||e.altKey||state==='done'||state==='sending')return;
+  const a=document.activeElement;if(a===msg||a===mail)return;
+  if(a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;   // someone else's field
+  if(e.key===' '&&a&&/^(BUTTON|A)$/.test(a.tagName))return;                         // let Space press a focused button
+  if(e.key.length===1||e.key==='Backspace'){active().focus({preventScroll:true})}
+},true);
+
+// on-screen keys type too (handy on touch screens)
+keysEl.addEventListener('pointerdown',e=>{const b=e.target.closest('.k');if(!b||state==='done'||state==='sending')return;e.preventDefault();
+  const f=active(),act=b.dataset.act;
+  if(act==='ShiftLeft'||act==='ShiftRight'){pulse(b.dataset.code);return}
+  if(act==='Enter'&&state==='email'){pulse('Enter');next();return}
+  let v=f.value;if(act==='Backspace')v=v.slice(0,-1);else v+=act==='Enter'?'\n':act==='Space'?' ':b.dataset.ch;
+  if(v.length>(f.maxLength||999))return;
+  f.value=v;viaKey=true;pulse(b.dataset.code);hit();clack(act==='Space'||act==='Enter');f.dispatchEvent(new Event('input'))});
+
+// steps: write → sign (email) → send
+const setStatus=(t,isHtml)=>{if(isHtml)status.innerHTML=t;else status.textContent=t};
+function toEmail(){if(msg.value.trim().length<2){setStatus('Type a short note first.');msg.focus({preventScroll:true});return}
+  state='email';mail.hidden=false;msg.hidden=true;edit.hidden=false;send.textContent='Send it';
+  setStatus('Now type your email so I can write back.');pulse('Enter');render();mail.focus({preventScroll:true})}
+function toMsg(){state='msg';mail.hidden=true;msg.hidden=false;edit.hidden=true;send.textContent='Sign it →';setStatus('Keep typing your note.');render();msg.focus({preventScroll:true})}
+function next(){if(state==='msg')toEmail();else if(state==='email')submit();else if(state==='done')reset()}
+send.addEventListener('click',next);edit.addEventListener('click',toMsg);
+async function submit(){
+  const em=mail.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){setStatus('That email doesn’t look right yet.');mail.focus({preventScroll:true});return}
+  if($('twBot').checked)return;
+  state='sending';send.disabled=true;edit.hidden=true;setStatus('Sending…');
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:'b1ef5c1b-aad0-4e48-a460-50a9e325ebcf',subject:'Typewriter note from billytamplin.com',from_name:'Portfolio typewriter',email:em,message:msg.value.trim(),botcheck:''})});
+    const res=await r.json();if(!res.success)throw new Error(res.message||'failed');
+    // pull the page out, feed a fresh sheet, type a thank-you
+    paper.classList.add('out');zip();
+    setTimeout(()=>{paper.classList.add('fresh');paper.classList.remove('out');state='done';done='';lastLine=0;belled=-1;render();
+      requestAnimationFrame(()=>{paper.classList.remove('fresh');autoType('Got it, thank you!\nI’ll write back soon.\n\n— Billy')})},650);
+    setStatus('Sent! Thanks for the note.');send.disabled=false;send.textContent='Write another';
+  }catch(err){state='email';send.disabled=false;edit.hidden=false;
+    setStatus('Sorry, that didn’t go through. Please email me at <a href="mailto:billytamplin@gmail.com">billytamplin@gmail.com</a>.',true)}
+}
+function autoType(text){let i=0;const step=()=>{if(state!=='done'||i>=text.length)return;const ch=text[i++];done+=ch;const c=codeForChar(ch);if(c)pulse(c);if(ch!=='\n')hit();clack(ch===' '||ch==='\n');render();setTimeout(step,ch==='\n'?380:55+Math.random()*60)};setTimeout(step,500)}
+function reset(){state='msg';msg.value='';mail.value='';prevMsg=prevMail='';done='';lastLine=0;belled=-1;mail.hidden=true;msg.hidden=false;edit.hidden=true;send.textContent='Sign it →';setStatus('The keys are live: start typing your note.');render();msg.focus({preventScroll:true})}
+
+// copy email
+$('copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('billytamplin@gmail.com');b.textContent='Copied'}catch(err){b.textContent='Press ⌘C';getSelection().selectAllChildren(b.previousElementSibling)}setTimeout(()=>b.textContent='Copy',1600)});
+render();
+}
+</script>
 
 <style>
 /* custom cursor, after meganyap.me: dot → ring on links → labelled pill on case studies */
