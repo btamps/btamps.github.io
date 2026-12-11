@@ -58,6 +58,12 @@ img{display:block;max-width:100%}
 .name .line:nth-child(2) span{animation-delay:.12s}
 .name em{font-style:normal;color:var(--accent)}
 @keyframes rise{to{transform:none}}
+/* Homepage one-line hero: a short statement instead of the giant name, so the work shows above the fold */
+.tagline{margin:0;font:800 clamp(30px,3.1vw,48px)/1.08 var(--display);letter-spacing:-.035em;text-wrap:balance;overflow:hidden;padding-bottom:.08em}
+.tagline>span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.tagline .dim{color:var(--muted)}
+.tagline em{font-style:normal;color:var(--accent)}
+#top:has(.tagline){padding-bottom:clamp(8px,1vw,16px)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.25fr);gap:32px;padding-top:20px}
 .lead{font:400 clamp(28px,2.8vw,40px)/1.08 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance;max-width:30ch}
 .lead i{font-style:italic}
@@ -116,6 +122,80 @@ section.wrap{padding-bottom:clamp(80px,10vw,140px)}
 .reveal .card.in{opacity:1;transform:none}
 .reveal .card.in .thumb{clip-path:inset(0 round 6px)}
 
+/* Featured carousel (homepage, above the work grid). Slides are 16:9; the track slides sideways. */
+section.feature{padding-bottom:clamp(48px,6vw,88px)}
+.fc{position:relative;border-radius:6px;overflow:hidden;background:var(--surface)}
+.fc:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fc-track{display:flex;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.fc-slide{flex:0 0 100%;aspect-ratio:16/9;position:relative;overflow:hidden}
+.fc-slide>img,.fc-slide>video{display:block;width:100%;height:100%;object-fit:cover}
+.fc-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px 24px;margin-top:16px}
+.fc-caption{display:grid;gap:4px}
+.fc-caption h2{margin:0;font:600 clamp(22px,2vw,28px)/1.2 var(--display);letter-spacing:-.01em}
+.fc-caption .cat{color:var(--muted);font-size:16px}
+.fc-nav{display:flex;align-items:center;gap:8px;flex:none}
+.fc-nav .iconbtn{width:44px;height:44px}
+.fc-count{margin-right:8px}
+
+/* Slide: Chariot 4.0 launch (Figma "Chariot Header", 1200 × 675). Positions are % of that frame and
+   text is in cqw, so it scales as one picture. Phones are JPEG + greyscale alpha mask (much smaller than PNG). */
+.c4{position:absolute;inset:0;container-type:inline-size;background:linear-gradient(119.39deg,#54B9D1 0%,#5462D4 100%)}
+.c4>*{position:absolute;margin:0}
+.c4-mark{left:5.167%;top:45.68%;width:8.593%;height:auto}
+.c4-word{left:15.3%;top:42.37%;width:29.945%;height:auto}
+.c4-text{left:15.665%;top:54.9%;overflow:hidden;padding-bottom:.08em;color:#fff;font:300 4.49cqw/1.05 var(--body);letter-spacing:-.005em;white-space:nowrap}
+.c4-text span{display:block}
+.c4-phone{top:10.81%;height:auto}
+.c4-phone--2{left:70.08%;width:27.5%;-webkit-mask:url(../images/chariot-branding/phone-2-mask.png) 0 0/100% 100% no-repeat;mask:url(../images/chariot-branding/phone-2-mask.png) 0 0/100% 100% no-repeat}
+.c4-phone--1{left:48.17%;width:29.25%;-webkit-mask:url(../images/chariot-branding/phone-1-mask.png) 0 0/100% 100% no-repeat;mask:url(../images/chariot-branding/phone-1-mask.png) 0 0/100% 100% no-repeat}
+/* Plays each time the slide becomes .on (in view and showing): the mark drives in, the wordmark wipes on
+   behind it, the line rises, then the phones slide up one after the other. Leaving snaps back (no transition). */
+@media (prefers-reduced-motion:no-preference){
+  .fc-slide:not(.on) .c4-mark{transform:translateX(-140%);opacity:0;filter:blur(6px)}
+  .fc-slide:not(.on) .c4-word{clip-path:inset(0 100% 0 0)}
+  .fc-slide:not(.on) .c4-text span{transform:translateY(105%)}
+  .fc-slide:not(.on) .c4-phone--2{transform:translateY(55%) rotate(5deg);opacity:0}
+  .fc-slide:not(.on) .c4-phone--1{transform:translateY(65%) rotate(-4deg);opacity:0}
+  .fc-slide.on .c4-mark{transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s,opacity .4s ease .15s,filter .7s ease .15s}
+  .fc-slide.on .c4-word{clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.65,0,.35,1) .45s}
+  .fc-slide.on .c4-text span{transition:transform 1s cubic-bezier(.2,.8,.2,1) .95s}
+  .fc-slide.on .c4-phone--2{transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .5s,opacity .6s ease .5s}
+  .fc-slide.on .c4-phone--1{transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .75s,opacity .6s ease .75s}
+}
+
+/* Lightbox (js/lightbox.js): homepage single pieces and the illustration page */
+.lightbox{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(12px,2vw,24px) var(--pad);border:0;
+  background:color-mix(in srgb,var(--bg) 96%,transparent);color:var(--ink);display:none;grid-template-rows:auto minmax(0,1fr) auto;gap:16px}
+.lightbox[open]{display:grid;animation:lb-in .3s ease}
+.lightbox::backdrop{background:transparent}
+@keyframes lb-in{from{opacity:0}}
+.lb-bar,.lb-foot{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.lb-media{display:grid;place-items:center;min-height:0}
+.lb-media img,.lb-media video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px}
+.lb-title{margin:0;font:600 22px/1.2 var(--display);letter-spacing:-.01em}
+.lb-cat{color:var(--muted);font-size:16px}
+.lb-nav{display:flex;gap:8px}
+.lb-nav .iconbtn{width:44px;height:44px}
+.lb--single .lb-nav{display:none}
+.lb-open{overflow:hidden}
+
+/* Illustration page: rows of 3 on desktop and tablet; on phones rows of 2, with .ill--wide pieces
+   taking a row to themselves. Hover shades the image (ink at low opacity: a shade in light mode,
+   a tint in dark mode), no text. */
+.ill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.ill{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--surface)}
+.ill img{display:block;width:100%;height:100%;object-fit:cover}
+.ill::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(21,21,20,.08);pointer-events:none}
+:root[data-theme=dark] .ill::before{box-shadow:none}
+.ill::after{content:"";position:absolute;inset:0;z-index:2;background:var(--ink);opacity:0;transition:opacity .25s ease;pointer-events:none}
+.ill:hover::after,.ill:focus-visible::after{opacity:.16}
+:root[data-theme=dark] .ill:hover::after,:root[data-theme=dark] .ill:focus-visible::after{opacity:.12}
+.ill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:700px){
+  .ill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ill--wide{grid-column:1 / -1}
+}
+
 /* About */
 .about{display:grid;grid-template-columns:minmax(0,448px) minmax(0,1fr);margin-top:40px}
 .about img{width:min(400px,100%);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
@@ -140,6 +220,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 /* ---------- Shared bits ---------- */
 .nav-right{display:flex;gap:10px;align-items:center}
 .links a[aria-current=page]::after{transform:scaleX(1)}
+
+/* Homepage-style header (résumé, contact): bigger name, plain links, orange Let’s Talk button, like index.html */
+.nav--home{padding-block:clamp(24px,3vw,44px)}
+.nav--home .logo{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;gap:3px}
+.nav--home .logo i{width:8px;height:8px;margin-bottom:3px}
+.nav--home .links{gap:clamp(20px,2.4vw,36px)}
+.nav--home .links a{font:400 clamp(16px,1.3vw,19px)/1 var(--body);transition:color .2s}
+.nav--home .links a:hover{color:var(--accent)}
+.nav--home .links a:not([aria-current])::after{display:none}
+.nav--home .links a.nav-cta{padding:.7em 1.2em;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;transition:filter .2s}
+.nav--home .links a.nav-cta:hover{filter:brightness(.92);color:#fff}
+.nav--home .links a.nav-cta::after{display:none}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;transition:background-color .2s ease,transform .2s ease;white-space:nowrap}
 .btn:hover{background:var(--accent);color:#fff}
 .btn:active{transform:translateY(1px)}
@@ -255,7 +347,8 @@ textarea.ct-input{resize:vertical;min-height:160px}
 }
 @media (prefers-reduced-motion:reduce){
   .grid--3 .card .meta,.grid--3 .card .meta>*{transition:none;transform:none}
-  .name .line span{animation:none;transform:none}
+  .name .line span,.tagline>span{animation:none;transform:none}
+  .lightbox[open]{animation:none}
   .status i{animation:none}
   *{transition:none!important}
 }

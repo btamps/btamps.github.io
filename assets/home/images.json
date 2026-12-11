@@ -1,0 +1,34 @@
+{
+  "chariot-brand": {
+    "slides": [
+      "assets/home/chariot-brand/02.webp",
+      "assets/home/chariot-brand/03.webp",
+      "assets/home/chariot-brand/04.webp",
+      "assets/home/chariot-brand/05.webp"
+    ],
+    "pair": [
+      "assets/home/chariot-brand/pair-1.svg",
+      "assets/home/chariot-brand/pair-2.svg"
+    ]
+  },
+  "highfive": {
+    "slides": [
+      "assets/home/highfive/01.jpg",
+      "assets/home/highfive/02.jpg",
+      "assets/home/highfive/03.jpg"
+    ],
+    "pair": [
+      "assets/home/highfive/pair-1.jpg",
+      "assets/home/highfive/pair-2.jpg"
+    ]
+  },
+  "pagerduty": {
+    "slides": [
+      "assets/home/pagerduty/01.jpg"
+    ],
+    "pair": [
+      "assets/home/pagerduty/pair-1.jpg",
+      "assets/home/pagerduty/pair-2.jpg"
+    ]
+  }
+}
