@@ -215,7 +215,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .k{position:relative;width:4.3cqw;height:4.3cqw;border:.35cqw solid #1d120c;border-radius:50%;background:radial-gradient(circle at 45% 38%,#fbf0d8,#ecd8b2);box-shadow:0 .55cqw 0 #120b07;color:#3a2418;font:1.75cqw/1 "Special Elite","Courier New",monospace;display:grid;place-items:center;transition:translate .05s,box-shadow .05s}
 .k.w2{width:8cqw;border-radius:2.3cqw}
 .k.sp{width:42cqw;height:3cqw;border-radius:1.5cqw}
-.k.down{translate:0 .5cqw;box-shadow:0 .05cqw 0 #120b07;background:radial-gradient(circle at 45% 38%,#efe1c3,#dcc59b)}
+.k.down,.k.lock{translate:0 .5cqw;box-shadow:0 .05cqw 0 #120b07;background:radial-gradient(circle at 45% 38%,#efe1c3,#dcc59b)}
+@media (hover:hover) and (pointer:fine){.tw-keys{pointer-events:auto}.k{cursor:pointer}.k:hover{background:radial-gradient(circle at 45% 38%,#fff7e6,#f2e1bf)}}
 
 /* machine controls: raised mechanical buttons in the two round sockets of the hood */
 .tw-mb{position:absolute;top:14.7cqw;width:7.4cqw;height:7.4cqw;padding:0;border:.35cqw solid #9c5524;border-radius:50%;background:radial-gradient(circle at 42% 35%,#f1ad6c,#d9853f 62%,#c4712f);box-shadow:0 .5cqw 0 #8f4a1d,inset 0 .2cqw .2cqw rgba(255,232,200,.55),inset 0 -.3cqw .4cqw rgba(110,50,15,.35);color:#2b1a12;display:grid;place-items:center;cursor:pointer;z-index:5;transition:translate .08s,box-shadow .08s,opacity .2s,filter .15s}
@@ -326,8 +327,8 @@ const SHIFTED={'!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','
 const codeOf=c=>CODE[c]||(/\d/.test(c)?'Digit'+c:'Key'+c.toUpperCase());
 const keyEls={};
 keysEl.innerHTML=ROWS.map(r=>`<div class="tw-row">${r.map(k=>typeof k==='string'
-  ?`<span class="k" data-code="${codeOf(k)}">${k.toUpperCase()}</span>`
-  :`<span class="k ${k.sp?'sp':'w2'}" data-code="${k.k}">${k.l}</span>`).join('')}</div>`).join('');
+  ?`<span class="k" data-code="${codeOf(k)}" data-ch="${k.replace('"','&quot;')}" data-cursor="link">${k.toUpperCase()}</span>`
+  :`<span class="k ${k.sp?'sp':'w2'}" data-code="${k.k}" data-act="${k.k}" data-cursor="link">${k.l}</span>`).join('')}</div>`).join('');
 keysEl.querySelectorAll('.k').forEach(b=>keyEls[b.dataset.code]=b);
 const press=c=>keyEls[c]&&keyEls[c].classList.add('down'),release=c=>keyEls[c]&&keyEls[c].classList.remove('down');
 const pulse=c=>{press(c);setTimeout(()=>release(c),90)};
@@ -481,6 +482,30 @@ addEventListener('keydown',e=>{if(!inView||ripping||e.metaKey||e.ctrlKey||e.altK
   if(a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;
   if(e.key===' '&&a&&/^(BUTTON|A)$/.test(a.tagName))return;
   if(e.key.length===1||e.key==='Backspace')focusField(state==='sign'?(lastField||nameF):msg)},true);
+
+// ---- clicking the drawn keys types too (mouse and trackpad; phones use their own keyboard) ----
+const SHIFT_OF={'1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_',';':':',"'":'"',',':'<','.':'>','/':'?'};
+let shiftLock=false;
+const setShift=on=>{shiftLock=on;['ShiftLeft','ShiftRight'].forEach(c=>keyEls[c]&&keyEls[c].classList.toggle('lock',on))};
+function typeInto(f,ins,del){   // ins: text to insert at the caret; del: -1 deletes one character back
+  let s,e;try{s=f.selectionStart;e=f.selectionEnd}catch(x){s=e=null}
+  if(s===null){f.value=del?f.value.slice(0,-1):f.value+ins}   // email fields have no caret API
+  else{if(del&&s===e&&s>0)s--;f.setRangeText(del?'':ins,s,e,'end')}
+  viaKey=true;f.dispatchEvent(new Event('input',{bubbles:true}))}
+if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  keysEl.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(!k||state==='sent'||state==='sending'||ripping)return;
+    e.preventDefault();   // keep the caret where it is
+    const act=k.dataset.act;
+    if(act==='ShiftLeft'||act==='ShiftRight'){setShift(!shiftLock);clack();return}
+    let f=activeField();if(!f){f=state==='write'?msg:(lastField||nameF);focusField(f)}
+    pulse(k.dataset.code);
+    if(act==='Enter'){if(f===nameF){clack(true);focusField(mail)}else if(f===mail){clack(true);submit()}else{hit();clack(true);typeInto(f,'\n')}return}
+    if(act==='Backspace'){clack();typeInto(f,'',-1);return}
+    let ch=act==='Space'?' ':k.dataset.ch;
+    if(shiftLock&&ch!==' '){ch=SHIFT_OF[ch]||ch.toUpperCase();setShift(false)}
+    if(f.maxLength>0&&f.value.length>=f.maxLength)return;
+    hit();clack(ch===' ');typeInto(f,ch)});
+}
 
 // ---- steps ----
 function toWrite(focus=true){state='write';nameF.tabIndex=mail.tabIndex=-1;if(focus)focusField(msg);else render()}
