@@ -209,6 +209,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .tw-knob.l{left:7.4cqw}.tw-knob.r{left:87.8cqw}
 /* chrome carriage-return lever: swings when the typing moves to a new line */
 .tw-lever{position:absolute;left:-8.6cqw;top:-11.2cqw;width:22cqw;height:17.1cqw;transform-origin:90% 87%;z-index:3;overflow:visible}
+.tw-lever *{pointer-events:visiblePainted}
+.tw-lever:hover{filter:brightness(1.08)}
 .tw-lever.pull{animation:twpull .48s cubic-bezier(.3,.6,.3,1)}
 @keyframes twpull{0%{rotate:0deg}30%{rotate:-17deg}62%{rotate:3deg}100%{rotate:0deg}}
 .tw-strike{position:absolute;left:49.2cqw;top:1.2cqw;width:1.6cqw;height:14.6cqw;border-radius:.5cqw;background:linear-gradient(#d4d8dc,#80868c);transform-origin:50% 100%;scale:1 0;z-index:4;pointer-events:none}
@@ -244,7 +246,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 [data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;translate:-50% 0}
 .tw-field{position:absolute;left:24cqw;top:0;width:52cqw;height:1px;opacity:0;border:0;padding:0;margin:0;resize:none;font-size:16px;pointer-events:none;z-index:0}
 html.has-cursor .foot,html.has-cursor .foot *{cursor:default!important}
-html.has-cursor .foot :is(a,button,[role=button],label,.k),html.has-cursor .foot :is(a,button,[role=button],label,.k) *{cursor:pointer!important}
+html.has-cursor .foot :is(a,button,[role=button],label,.k,.tw-lever),html.has-cursor .foot :is(a,button,[role=button],label,.k,.tw-lever) *{cursor:pointer!important}
 html.has-cursor .tw-paper,html.has-cursor .tw-paper *{cursor:text!important}
 .foot-bar{position:relative;z-index:2;width:var(--c);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:18px 0 28px;border-top:1px solid rgba(246,234,216,.18);font-size:14px;color:rgba(246,234,216,.8)}
 .foot-bar a{color:inherit;text-decoration:none}.foot-bar a:hover{color:#fff;text-decoration:underline}
@@ -280,7 +282,7 @@ html.has-cursor .tw-paper,html.has-cursor .tw-paper *{cursor:text!important}
             <rect x="122" y="70" width="516" height="40" rx="12" fill="#1c120d"/>
           </svg>
           <div class="tw-car" id="twCar">
-            <svg class="tw-lever" id="twLever" viewBox="0 0 180 140" aria-hidden="true">
+            <svg class="tw-lever" id="twLever" viewBox="0 0 180 140" role="button" aria-label="Carriage return: start a new line">
               <defs>
                 <linearGradient id="twChromeS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9aa0a6"/><stop offset=".6" stop-color="#e9ecef"/><stop offset="1" stop-color="#6c737a"/></linearGradient>
                 <radialGradient id="twChromeR" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#c9cdd1"/><stop offset=".75" stop-color="#7b8288"/><stop offset="1" stop-color="#d8dbde"/></radialGradient>
@@ -563,6 +565,16 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
     if(f.maxLength>0&&f.value.length>=f.maxLength)return;
     hit();clack(ch===' ');typeInto(f,ch)});
 }
+
+// the carriage lever is a real return: pulling it starts a new line (name → email when signing)
+lever.addEventListener('pointerdown',e=>{if(state==='sent'||state==='sending'||ripping)return;
+  e.preventDefault();   // keep the caret where it is
+  let f=activeField();if(!f){f=state==='write'?msg:(lastField||nameF);focusField(f)}
+  pulse('Enter');
+  if(f===nameF){clack(true);pullLever();focusField(mail);return}
+  if(f===mail){clack(true);pullLever();return}   // nothing below the email line; the lever just swings
+  if(f.maxLength>0&&f.value.length>=f.maxLength){pullLever();return}
+  clack(true);typeInto(f,'\n')});
 
 // ---- steps ----
 function toWrite(focus=true){state='write';nameF.tabIndex=mail.tabIndex=-1;if(focus)focusField(msg);else render()}
