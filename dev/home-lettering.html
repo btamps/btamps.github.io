@@ -363,11 +363,11 @@ html.has-cursor .tw-paper,html.has-cursor .tw-paper *{cursor:text!important}
             <text x="166" y="238" text-anchor="middle" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" font-size="11" letter-spacing="2.4" fill="#4a1f08" fill-opacity=".85">NEW SHEET</text>
             <text x="596" y="238" text-anchor="middle" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" font-size="11" letter-spacing="2.4" fill="#4a1f08" fill-opacity=".85">SOUND</text>
           </svg>
-          <button class="tw-ns" id="twNew" type="button" aria-label="New sheet" data-tip="New sheet" aria-disabled="true">
+          <button class="tw-ns" id="twNew" type="button" aria-label="New sheet" aria-disabled="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v5"/><path d="M14 3v4h4"/><path d="M6 3v17h6"/><path d="M8.5 10h6M8.5 13h4"/><path d="M20 17.5a3 3 0 1 1-1-2.2"/><path d="M19.6 13.6v1.9h-1.9"/></svg>
           </button>
           <span class="tw-lamp" id="twLamp" aria-hidden="true"></span>
-          <button class="tw-tog" id="twSound" type="button" aria-label="Typewriter sound" aria-pressed="false" data-tip="Sound is off"><span class="tw-tog-base"></span><span class="tw-tog-bat"></span></button>
+          <button class="tw-tog" id="twSound" type="button" aria-label="Typewriter sound" aria-pressed="false"><span class="tw-tog-base"></span><span class="tw-tog-bat"></span></button>
           <div class="tw-strike" id="twStrike"></div><div class="tw-guide"></div>
           <div class="tw-keys" id="twKeys" aria-hidden="true"></div>
           <button class="tw-act tw-act--edit" id="twEditKey" type="button" aria-label="Edit note" disabled><span>← EDIT</span></button>
@@ -416,7 +416,7 @@ const hit=()=>{strike.classList.remove('hit');void strike.offsetWidth;strike.cla
 
 // ---- sound: off by default, remembered; the amber lamp shows when it's on ----
 let ac=null,soundOn=false;try{soundOn=localStorage.getItem('twSound')==='on'}catch(e){}
-function showSound(){snd.setAttribute('aria-pressed',soundOn);snd.dataset.tip=soundOn?'Sound is on':'Sound is off';lamp.classList.toggle('on',soundOn)}
+function showSound(){snd.setAttribute('aria-pressed',soundOn);lamp.classList.toggle('on',soundOn)}
 showSound();
 snd.addEventListener('click',()=>{soundOn=!soundOn;showSound();try{localStorage.setItem('twSound',soundOn?'on':'off')}catch(e){}if(soundOn)flick()});
 function actx(){if(!soundOn)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
