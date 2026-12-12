@@ -243,6 +243,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 [data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 4px;padding:6px 10px;border-radius:6px;background:#00141b;color:#fff;font:500 13px/1.2 "DM Sans",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,translate .15s;z-index:20}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;translate:-50% 0}
 .tw-field{position:absolute;left:24cqw;top:0;width:52cqw;height:1px;opacity:0;border:0;padding:0;margin:0;resize:none;font-size:16px;pointer-events:none;z-index:0}
+html.has-cursor .foot,html.has-cursor .foot *{cursor:default!important}
+html.has-cursor .foot :is(a,button,[role=button],label,.k),html.has-cursor .foot :is(a,button,[role=button],label,.k) *{cursor:pointer!important}
 html.has-cursor .tw-paper,html.has-cursor .tw-paper *{cursor:text!important}
 .foot-bar{position:relative;z-index:2;width:var(--c);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:18px 0 28px;border-top:1px solid rgba(246,234,216,.18);font-size:14px;color:rgba(246,234,216,.8)}
 .foot-bar a{color:inherit;text-decoration:none}.foot-bar a:hover{color:#fff;text-decoration:underline}
@@ -695,7 +697,7 @@ if(fine.matches){
     return a.target==='_blank'?'external':'link'};
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
     cur.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;
-    if(e.target.closest('.tw-paper')){cur.classList.remove('on');return}   // editable paper gets the normal text cursor
+    if(e.target.closest('.foot')){cur.classList.remove('on');return}   // contact section uses the normal system pointer
     cur.classList.add('on');
     const m=modeFor(e.target);if(cur.dataset.mode!==m){cur.dataset.mode=m;curL.textContent=m==='external'?'Open site':'View case study'}
     // white glow on teal and on the video; deep navy where white would vanish (off-white work section, solid nav bar)
