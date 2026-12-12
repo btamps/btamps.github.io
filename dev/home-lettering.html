@@ -156,6 +156,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .tw-link{padding:10px 0;border:0;background:none;color:#cbf3ff;font:500 15px "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .tw-link:hover{color:#fff}
 .tw-link[hidden],.tw-undo[hidden]{display:none}
+.tw-primary.gone{visibility:hidden}
 .tw-undo{margin:14px 0 0;font-size:15px;color:#f6ead8}
 .tw-undo .tw-link{margin-left:6px;color:#fff;padding:4px 0}
 .tw-direct{margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid rgba(203,243,255,.22);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;color:#cbf3ff}
@@ -177,6 +178,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .tw-paper.feed{transition-duration:.5s}
 .tw-ch{position:absolute;width:1.38cqw;height:3.6cqw;text-align:center;font:2.3cqw/3.6cqw "Special Elite","Courier New",monospace;color:#262021;pointer-events:none;white-space:pre}
 .tw-ch.sig{color:#23314d}
+.tw-ch.reply{color:#b3261e}   /* the red half of the ribbon: Billy's answer */
 .tw-ph{position:absolute;white-space:pre;font:2.3cqw/3.6cqw "Special Elite","Courier New",monospace;color:#b2a48b;pointer-events:none}
 .tw-sel{position:absolute;width:1.38cqw;height:3.6cqw;background:rgba(255,206,84,.55);pointer-events:none}
 .tw-cur{position:absolute;width:1.3cqw;height:2.8cqw;margin-top:.45cqw;background:#262021;opacity:0;pointer-events:none}
@@ -221,7 +223,28 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .k{position:relative;width:4.4cqw;height:3.2cqw;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,#fffaf0 0,#f4e5c6 52%,#dcc49a 100%);box-shadow:0 .55cqw 0 #bfa477,0 .62cqw .25cqw rgba(0,0,0,.55);color:#2a1a10;font:italic 700 1.65cqw/1 "DM Sans",system-ui,sans-serif;display:grid;place-items:center;transition:translate .05s,box-shadow .05s}
 .k::after{content:"";position:absolute;left:50%;top:60%;width:.8cqw;height:2cqw;translate:-50% 0;background:linear-gradient(90deg,#2b201a,#6d5d52 45%,#2b201a);z-index:-1}
 .k.w2{width:7.4cqw;border-radius:1.6cqw/1.6cqw;font-size:1.4cqw;color:#7a6650}
-.k.sp{width:40cqw;height:2.3cqw;border-radius:1.15cqw;background:linear-gradient(#fffaf0,#efdcb6 60%,#d7bf93)}
+.k.sp{width:22cqw;height:2.3cqw;border-radius:1.15cqw;background:linear-gradient(#fffaf0,#efdcb6 60%,#d7bf93)}
+.tw-act{position:absolute;left:62.5cqw;top:50.55cqw;width:14cqw;height:2.45cqw;z-index:5;padding:0;border:0;border-radius:1.2cqw;cursor:pointer;
+  background:linear-gradient(#ee6a3f,#d4431f 55%,#b8321a);box-shadow:inset 0 .18cqw 0 rgba(255,214,180,.55),0 .55cqw 0 #7a1f0f,0 .62cqw .3cqw rgba(0,0,0,.55);
+  color:#fff4dc;font:700 max(11px,1.55cqw)/1 "DM Sans",sans-serif;letter-spacing:.12em;text-shadow:0 .1cqw 0 rgba(90,20,6,.55);transition:translate .06s,box-shadow .06s,filter .15s}
+.tw-act span{display:block;white-space:nowrap}
+.tw-act:hover{filter:brightness(1.07)}
+.tw-act--edit{left:23.5cqw;background:linear-gradient(#fffaf0,#efdcb6 60%,#d7bf93);box-shadow:0 .55cqw 0 #bfa477,0 .62cqw .3cqw rgba(0,0,0,.55);color:#5a3a22;text-shadow:none}
+.tw-act--edit.down{translate:0 .5cqw;box-shadow:0 .08cqw 0 #bfa477,0 .14cqw .2cqw rgba(0,0,0,.5)}
+.tw-act--edit.off{opacity:0;translate:0 .9cqw;scale:.92;pointer-events:none}
+.tw-act--edit{transition:opacity .2s ease-out,translate .28s cubic-bezier(.34,1.5,.64,1),scale .28s cubic-bezier(.34,1.5,.64,1),box-shadow .06s}
+/* desktop: a numpad-style column to the right of the letters; the tall red key is the Enter of the note */
+@media (min-width:601px){
+  .tw-keys{left:5cqw;right:23cqw}
+  .tw-row{gap:.85cqw}.k{width:4.2cqw}.k.w2{width:7.1cqw}.k.sp{width:30cqw}
+  .tw-act{left:75.3cqw;top:39.25cqw;width:10.4cqw;height:10.8cqw;border-radius:1.5cqw;font-size:max(11px,1.75cqw)}
+  .tw-act span{white-space:normal;line-height:1.3;padding:0 .6cqw}
+  .tw-act--edit{left:75.3cqw;top:35.4cqw;height:3.2cqw;border-radius:1.6cqw;font-size:max(11px,1.45cqw)}
+}
+.tw-act.down{translate:0 .5cqw;box-shadow:inset 0 .18cqw 0 rgba(255,214,180,.4),0 .08cqw 0 #7a1f0f,0 .14cqw .2cqw rgba(0,0,0,.5)}
+.tw-act:disabled{cursor:default}
+.tw-act.dim{filter:saturate(.75) brightness(.92)}
+.tw-act:focus-visible{outline:2px solid #cbf3ff;outline-offset:3px}
 .k.down,.k.lock{translate:0 .5cqw;box-shadow:0 .08cqw 0 #bfa477,0 .14cqw .2cqw rgba(0,0,0,.5);background:radial-gradient(ellipse at 50% 32%,#f3e6c8,#e2cda4)}
 @media (hover:hover) and (pointer:fine){.tw-keys{pointer-events:auto}.k{cursor:pointer}.k:hover{filter:brightness(1.05)}}
 /* New sheet: cream push-button in a brass ring */
@@ -246,7 +269,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 [data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;translate:-50% 0}
 .tw-field{position:absolute;left:24cqw;top:0;width:52cqw;height:1px;opacity:0;border:0;padding:0;margin:0;resize:none;font-size:16px;pointer-events:none;z-index:0}
 html.has-cursor .foot,html.has-cursor .foot *{cursor:default!important}
-html.has-cursor .foot :is(a,button,[role=button],label,.k,.tw-lever),html.has-cursor .foot :is(a,button,[role=button],label,.k,.tw-lever) *{cursor:pointer!important}
+html.has-cursor .foot :is(a,button,[role=button],label,.k,.tw-lever,.tw-act),html.has-cursor .foot :is(a,button,[role=button],label,.k,.tw-lever,.tw-act) *{cursor:pointer!important}
 html.has-cursor .tw-paper,html.has-cursor .tw-paper *{cursor:text!important}
 .foot-bar{position:relative;z-index:2;width:var(--c);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:18px 0 28px;border-top:1px solid rgba(246,234,216,.18);font-size:14px;color:rgba(246,234,216,.8)}
 .foot-bar a{color:inherit;text-decoration:none}.foot-bar a:hover{color:#fff;text-decoration:underline}
@@ -347,6 +370,8 @@ html.has-cursor .tw-paper,html.has-cursor .tw-paper *{cursor:text!important}
           <button class="tw-tog" id="twSound" type="button" aria-label="Typewriter sound" aria-pressed="false" data-tip="Sound is off"><span class="tw-tog-base"></span><span class="tw-tog-bat"></span></button>
           <div class="tw-strike" id="twStrike"></div><div class="tw-guide"></div>
           <div class="tw-keys" id="twKeys" aria-hidden="true"></div>
+          <button class="tw-act tw-act--edit" id="twEditKey" type="button" aria-label="Edit note" disabled><span>← EDIT</span></button>
+          <button class="tw-act" id="twAct" type="button"><span>SIGN →</span></button>
           <label class="sr" for="twMsg">Your note to Billy</label>
           <textarea class="tw-field" id="twMsg" maxlength="260" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
           <label class="sr" for="twName">Your name (optional)</label>
@@ -366,12 +391,13 @@ html.has-cursor .tw-paper,html.has-cursor .tw-paper *{cursor:text!important}
 // ---------- typewriter footer ----------
 const $=id=>document.getElementById(id);
 const lever=$('twLever'),tw=$('tw'),car=$('twCar'),paper=$('twPaper'),sheet=$('twSheet'),strike=$('twStrike'),keysEl=$('twKeys');
-const msg=$('twMsg'),nameF=$('twName'),mail=$('twMail'),head=$('twHead'),sub=$('twSub'),go=$('twGo'),edit=$('twEdit'),undoBox=$('twUndo'),newBtn=$('twNew'),snd=$('twSound'),lamp=$('twLamp'),mailErr=$('twMailErr');
+const msg=$('twMsg'),nameF=$('twName'),mail=$('twMail'),head=$('twHead'),sub=$('twSub'),go=$('twGo'),act=$('twAct'),editKey=$('twEditKey'),edit=$('twEdit'),undoBox=$('twUndo'),newBtn=$('twNew'),snd=$('twSound'),lamp=$('twLamp'),mailErr=$('twMailErr');
 // page geometry (cqw): 31 columns of 1.38, lines of 3.6; the line being typed sits just above the roller
 const COLS=31,CW=1.38,LH=3.6,TOPM=7,LM=4,ACTIVE=1.2,PAPER_L=24,MSG_FIRST=2,MSG_LAST=7,BELL_COL=26,SIG_COL=2;
 const GREETING='Dear Billy,';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sigLast=0,errShown=false,state='write',lastField=null,lastLine=-1,belled=-1,viaKey=false,mailTouched=false,ripping=false,stampDate='';
+const REPLY='Got it! I’ll write back soon.\n– Billy';
+let reply=0,replyT=0,stamped=false,sigLast=0,errShown=false,state='write',lastField=null,lastLine=-1,belled=-1,viaKey=false,mailTouched=false,ripping=false,stampDate='';
 
 // ---- keys: visual feedback only (the native keyboard does the typing) ----
 const ROWS=[[...'1234567890-'],[...'qwertyuiop',{k:'Backspace',l:'⌫'}],[...'asdfghjkl;',"'",{k:'Enter',l:'↵'}],[{k:'ShiftLeft',l:'⇧'},...'zxcvbnm,./',{k:'ShiftRight',l:'⇧'}],[{k:'Space',l:'',sp:1}]];
@@ -451,14 +477,15 @@ function render(){
     errShown=showErr;mail.setAttribute('aria-invalid',showErr);mailErr.textContent=showErr?'That email doesn’t look right yet.':'';
     if(signing){const F=lastField===mail?E:N,fl=lastField===mail?mail:nameF;caret=F.pos[Math.min(fl.selectionEnd??fl.value.length,fl.value.length)]}
     if(state==='sending'||state==='sent')caret=[E.last+(state==='sent'?3.4:1),0];
-    if(state==='sent')h+=`<div class="tw-stamp${reduce?'':' thump'}" style="left:27cqw;top:${Y(E.last+1.25)}"><b>SENT</b></div>`;
+    if(state==='sent'){h+=`<div class="tw-stamp${reduce||stamped?'':' thump'}" style="left:27cqw;top:${Y(E.last+1.25)}"><b>SENT</b></div>`;
+      if(reply){const R=lay(REPLY.slice(0,reply),E.last+4.1,0,false);h+=inked(R,1200,'reply');caret=reply<REPLY.length?R.pos[reply]:[R.last+1.4,15.5]}}
   }
   if(caret&&f&&state!=='sent')h+=`<span class="tw-cur" style="left:${X(caret[1])};top:${Y(caret[0])}"></span>`;
   sheet.innerHTML=h;
   const pc=paper.parentElement;if(pc.scrollTop||pc.scrollLeft){pc.scrollTop=0;pc.scrollLeft=0}   // the clip frame must never scroll
   tw.classList.toggle('focus',!!f);
   let feedLine=caret?caret[0]:MSG_FIRST;if(state==='sign'||state==='error')feedLine=Math.max(feedLine,sigLast);
-  const line=caret?caret[0]:MSG_FIRST,col=caret&&state!=='sent'&&state!=='sending'?caret[1]:0;
+  const line=caret?caret[0]:MSG_FIRST,col=caret&&state!=='sending'&&(state!=='sent'||reply)?caret[1]:0;   // once the reply is typed the carriage centres the sheet
   const ret=lastLine>=0&&line!==lastLine&&col===0;car.classList.toggle('ret',ret&&!reduce);
   // on phones the machine is wider than the screen: keep the carriage still so every line stays readable
   const still=tw.getBoundingClientRect().width>innerWidth+1;
@@ -471,19 +498,24 @@ function render(){
   ui();
 }
 
+function pressAct(){act.classList.add('down');setTimeout(()=>act.classList.remove('down'),120)}
 function pullLever(){if(reduce)return;lever.classList.remove('pull');void lever.getBoundingClientRect();lever.classList.add('pull')}
 
 // ---- left column: one primary action that stays put; copy follows the state ----
 let flash='',flashT=0;
 function ui(){
   const typing=state==='write'&&(msg.value||activeField()===msg);
-  const copy={write:typing?'When you’re finished, add your name and email.':'The typewriter works. Give it a try.',
-    sign:errShown?(mail.value?'That email doesn’t look quite right yet.':'Add your email so I can reply.'):'Leave your email so I can write back.',sending:'Sending your note…',sent:'Thanks for writing. I’ll be in touch soon.',
+  const copy={write:typing?'When you’re finished, press Sign on the typewriter.':'The typewriter works. Give it a try.',
+    sign:errShown?(mail.value?'That email doesn’t look quite right yet.':'Add your email so I can reply.'):'Leave your email so I can write back.',sending:'Sending your note…',sent:'Thanks for writing.',
     error:'That didn’t go through. Try again, or email me directly below.'};
   head.textContent=state==='sent'?'Message received.':'Drop me a line.';
   if(!flash&&sub.dataset.s!==copy[state]+state){sub.textContent=copy[state];sub.dataset.s=copy[state]+state}
   go.textContent={write:typing?'Sign it →':'Start typing →',sign:'Send note →',sending:'Sending…',sent:'Write another note',error:'Send note →'}[state];
-  go.disabled=state==='sending';edit.hidden=!(state==='sign'||state==='error');
+  go.disabled=state==='sending';edit.hidden=true;editKey.disabled=!(state==='sign'||state==='error');editKey.classList.toggle('off',editKey.disabled);   // Edit lives on the machine, left of the spacebar
+  go.classList.toggle('gone',typing||state==='sign'||state==='error'||state==='sending');   // the machine's action key does Sign and Send
+  act.firstChild.textContent={write:'SIGN →',sign:'SEND ↗',error:'SEND ↗',sending:'SENDING…',sent:'SENT ✓'}[state];
+  act.setAttribute('aria-label',{write:'Sign your note',sign:'Send note',error:'Send note',sending:'Sending',sent:'Sent'}[state]);
+  act.disabled=state==='sending'||state==='sent';act.classList.toggle('dim',state==='write'&&msg.value.trim().length<2);
 }
 function say(t,ms=3200){flash=t;sub.textContent=t;sub.dataset.s='';clearTimeout(flashT);flashT=setTimeout(()=>{flash='';ui()},ms)}
 
@@ -492,7 +524,7 @@ const prev=new Map([[msg,''],[nameF,''],[mail,'']]);
 function onKeyDown(e){const f=e.target;
   if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();primary();return}
   if(e.key==='Enter'&&f===nameF){e.preventDefault();pulse('Enter');clack(true);focusField(mail);return}
-  if(e.key==='Enter'&&f===mail){e.preventDefault();pulse('Enter');clack(true);submit();return}
+  if(e.key==='Enter'&&f===mail){e.preventDefault();pressAct();clack(true);submit();return}
   if(e.key==='Tab'&&state==='sign'){if(!e.shiftKey&&f===nameF){e.preventDefault();focusField(mail);return}if(e.shiftKey&&f===mail){e.preventDefault();focusField(nameF);return}}
   // arrow keys, Home/End follow the page as drawn, not the hidden field
   const vert=e.key==='ArrowUp'||e.key==='ArrowDown',home=e.key==='Home'||(e.metaKey&&e.key==='ArrowLeft'),end=e.key==='End'||(e.metaKey&&e.key==='ArrowRight');
@@ -579,10 +611,15 @@ lever.addEventListener('pointerdown',e=>{if(state==='sent'||state==='sending'||r
 // ---- steps ----
 function toWrite(focus=true){state='write';nameF.tabIndex=mail.tabIndex=-1;if(focus)focusField(msg);else render()}
 function toSign(){if(msg.value.trim().length<2){say('Type a short note first.');focusField(msg);return}
-  state='sign';viaKey=true;pulse('Enter');clack(true);pullLever();render();focusField(nameF.value&&!mail.value?mail:nameF)}
+  state='sign';viaKey=true;pressAct();clack(true);pullLever();render();focusField(nameF.value&&!mail.value?mail:nameF)}
 function primary(){({write:()=>{if(!msg.value&&activeField()!==msg){if(!inView)tw.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});focusField(msg)}else toSign()},
   sign:submit,error:submit,sent:writeAnother,sending:()=>{}})[state]()}
-go.addEventListener('click',primary);edit.addEventListener('click',()=>toWrite(true));
+go.addEventListener('click',primary);
+act.addEventListener('pointerdown',e=>e.preventDefault());
+editKey.addEventListener('pointerdown',e=>e.preventDefault());
+editKey.addEventListener('click',()=>{if(editKey.disabled)return;editKey.classList.add('down');setTimeout(()=>editKey.classList.remove('down'),120);clack(true);toWrite(true)});   // keep the caret on the paper
+act.addEventListener('click',()=>{if(state==='write'){if(msg.value.trim().length<2){pressAct();clack();say('Type a short note first.');focusField(msg);return}toSign()}
+  else if(state==='sign'||state==='error')submit()});edit.addEventListener('click',()=>toWrite(true));
 async function submit(){
   mailTouched=true;if(!mailOk(mail.value)){render();focusField(mail);return}
   if($('twBot').checked)return;
@@ -598,11 +635,16 @@ async function submit(){
 // ending: last key, bell, the paper feeds up, a SENT stamp lands — under two seconds
 function finale(){const d=new Date();stampDate=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase().replace(',','');
   document.activeElement&&document.activeElement.blur();
-  if(reduce){state='sent';render();thunk();return}
-  pulse('Enter');clack(true);
+  if(reduce){state='sent';stamped=true;reply=REPLY.length;render();thunk();return}
+  pressAct();clack(true);
   setTimeout(bell,160);
   setTimeout(()=>{paper.classList.add('feed');state='sent';viaKey=false;render();const s=sheet.querySelector('.tw-stamp');if(s){s.style.visibility='hidden'}ratchet(4)},280);
-  setTimeout(()=>{const s=sheet.querySelector('.tw-stamp');if(s){s.style.visibility='';s.classList.remove('thump');void s.offsetWidth;s.classList.add('thump')}thunk();paper.classList.remove('feed')},880)}
+  setTimeout(()=>{const s=sheet.querySelector('.tw-stamp');if(s){s.style.visibility='';s.classList.remove('thump');void s.offsetWidth;s.classList.add('thump')}thunk();paper.classList.remove('feed')},880);
+  setTimeout(()=>{stamped=true;typeReply()},1450)}
+// after the stamp, the machine types a short answer in red: one line, then a return and the signature
+function typeReply(){if(state!=='sent')return;reply++;const ch=REPLY[reply-1];
+  if(ch==='\n'){ratchet(3);pullLever()}else if(ch!==' '){hit();clack()}
+  render();if(reply<REPLY.length)replyT=setTimeout(typeReply,ch==='\n'?260:42+Math.random()*38)}
 
 // ---- New sheet: rip the page out, roll a fresh one in, with a short window to undo ----
 let snap=null,undoT=0;
@@ -612,7 +654,7 @@ function newSheet(swap,after){if(ripping)return;ripping=true;document.activeElem
   setTimeout(()=>{paper.classList.remove('rip','torn');paper.classList.add('below');swap();lastLine=-1;belled=-1;render();void paper.offsetWidth;
     paper.classList.add('rollin');paper.classList.remove('below');ratchet();
     setTimeout(()=>{paper.classList.remove('rollin');ripping=false;after&&after()},560)},560)}
-function blank(){msg.value=nameF.value=mail.value='';[msg,nameF,mail].forEach(f=>prev.set(f,''));mailTouched=false;state='write';stampDate='';nameF.tabIndex=mail.tabIndex=-1}
+function blank(){msg.value=nameF.value=mail.value='';[msg,nameF,mail].forEach(f=>prev.set(f,''));mailTouched=false;state='write';stampDate='';reply=0;stamped=false;clearTimeout(replyT);nameF.tabIndex=mail.tabIndex=-1}
 newBtn.addEventListener('click',()=>{if(newBtn.getAttribute('aria-disabled')==='true')return;
   newBtn.classList.add('press');setTimeout(()=>newBtn.classList.remove('press'),120);
   snap={m:msg.value,n:nameF.value,e:mail.value,s:state==='error'?'sign':state};
