@@ -27,8 +27,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
-  /* hero material: ?bg=green | walnut | midnight | teal */
-  document.documentElement.dataset.ground=(new URLSearchParams(location.search).get('bg')||'green');
+  /* hero ground: the original teal texture by default; ?bg=green | walnut | midnight for the materials */
+  document.documentElement.dataset.ground=(new URLSearchParams(location.search).get('bg')||'teal');
 </script>
 </head>
 <body>
