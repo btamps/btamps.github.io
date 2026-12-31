@@ -16,13 +16,20 @@
    PICTURE: Billy's own BILLY art, relit per pixel from a baked normal map
    COLOUR and TYPE: his teal ground, peach/coral faces, navy depth; DM Sans light
    LAYOUT: one full-bleed hero, art centred, tagline ruled beneath */
-:root{color-scheme:light;--c:min(1440px,calc(100vw - 2*max(5vw,20px)));--bw:min(var(--c),max(320px,(100svh - 450px)*2.62));--bg:#327990;--ink:#cbf3ff;--deep:#00141b}
+:root{color-scheme:light;--c:min(1440px,calc(100vw - 2*max(5vw,20px)));--bw:min(var(--c),max(320px,(100svh - 450px)*2.62));--bg:#327990;--ink:#cbf3ff;--deep:#00141b;--bar:#2f7287;--soft:#cbf3ff}
+:root[data-ground=green]{--bg:#173f35;--ink:#f0c983;--deep:#f6ead2;--bar:#12332b;--soft:#e9dfc6}
+:root[data-ground=walnut]{--bg:#2b150c;--ink:#f0c983;--deep:#f6ead2;--bar:#29140b;--soft:#ecdcc4}
+:root[data-ground=midnight]{--bg:#12363f;--ink:#f0c983;--deep:#f6ead2;--bar:#0f2e36;--soft:#dfe6dc}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+  /* hero material: ?bg=green | walnut | midnight | teal */
+  document.documentElement.dataset.ground=(new URLSearchParams(location.search).get('bg')||'green');
+</script>
 </head>
 <body>
 <style>
@@ -49,7 +56,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 <style>
 /* nav: quiet over the art, solid over the work; one action, one showpiece */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px;padding:0 calc((100% - var(--c))/2);color:#fff;cursor:auto;transition:background-color .3s,color .3s,box-shadow .3s}
-.nav.scrolled{background:#2f7287;box-shadow:0 1px 0 rgba(0,20,27,.12)}
+.nav.scrolled{background:var(--bar);box-shadow:0 1px 0 rgba(0,20,27,.12)}
 .nav.solid{background:#0c1013;color:#f6efe0;box-shadow:0 1px 0 rgba(255,243,219,.1)}
 .nav a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:baseline;gap:14px;white-space:nowrap;font-size:19px;letter-spacing:-.01em;line-height:1.2}
@@ -59,10 +66,14 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .links a:not(.cta):hover,.links a[aria-current]{opacity:1}
 .links a:not(.cta):hover::after,.links a:not(.cta):focus-visible::after,.links a[aria-current]::after{transform:scaleX(1)}
-.cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:8px;background:#cbf3ff;color:#00141b!important;font-weight:500;transition:background-color .2s}
-.cta:hover,.cta:focus-visible{background:#b3e8f6}
+.cta{display:inline-flex;align-items:center;height:40px;padding:0 20px}
+/* main buttons: a real key lit from above. Light on the top edge, shade on the bottom one, a tight shadow where it
+   touches the page, a glow in its own orange; pressing it sinks it */
+.cta,.tw-primary{border:0;border-radius:10px;background:linear-gradient(#f0693a,#d04815);color:#fff!important;font-weight:600;text-shadow:0 1px 1px rgba(92,24,0,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -2px 0 rgba(70,16,0,.28),0 1px 2px rgba(0,0,0,.45),0 8px 22px -6px rgba(240,96,47,.6);transition:filter .2s,translate .08s,box-shadow .12s}
+.cta:hover,.cta:focus-visible,.tw-primary:not(:disabled):hover{filter:brightness(1.07) saturate(1.04)}
+.cta:active,.tw-primary:not(:disabled):active{translate:0 1px;box-shadow:inset 0 2px 4px rgba(70,16,0,.5),0 0 0 rgba(0,0,0,0)}
 .nav a:focus-visible,.burger:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
-.cta:focus-visible{outline-color:#00141b}
 .burger{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:inherit;cursor:pointer;place-items:center}
 .burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:currentColor;border-radius:1px;transition:transform .25s,background-color .25s;position:relative}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0}
@@ -73,7 +84,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 @media(max-width:1060px){.brand{font-size:18px;gap:12px}}
 @media(max-width:860px){
   .burger{display:grid}
-  .links{position:fixed;inset:0;z-index:-1;flex-direction:column;align-items:stretch;gap:0;padding:104px calc((100vw - var(--c))/2) calc(32px + env(safe-area-inset-bottom));background:#2c6c80;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .links{position:fixed;inset:0;z-index:-1;flex-direction:column;align-items:stretch;gap:0;padding:104px calc((100vw - var(--c))/2) calc(32px + env(safe-area-inset-bottom));background:var(--bar);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
   .links li+li{border-top:1px solid rgba(255,255,255,.14)}
   .links a:not(.cta){padding:18px 0;font-size:clamp(26px,7vw,34px);font-weight:300;opacity:1}
   .links a:not(.cta)::after{display:none}
@@ -149,25 +160,25 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 /* footer, after an Olivetti redesigned by a contemporary interaction designer:
    the machine owns its controls (New sheet, Sound), the paper owns the correspondence,
    the left column owns the primary action, which never moves */
-.foot{position:relative;overflow:clip;background:#327990;color:#fff;padding:clamp(64px,8vw,112px) 0 0}
+.foot{position:relative;overflow:clip;background:var(--bg);color:#fff;padding:clamp(64px,8vw,112px) 0 0}
 .foot-in{width:var(--c);margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(24px,4vw,64px);align-items:end}
 .foot-side{align-self:center;padding-bottom:clamp(40px,8vw,120px);max-width:440px}
 .foot-side h2{margin:0 0 12px;font:500 clamp(32px,4vw,48px)/1.05 "DM Sans",system-ui,sans-serif;letter-spacing:-.02em}
-.tw-sub{margin:0 0 24px;min-height:2.6em;font-size:clamp(16px,1.5vw,19px);font-weight:300;line-height:1.35;color:#cbf3ff}
+.tw-sub{margin:0 0 24px;min-height:2.6em;font-size:clamp(16px,1.5vw,19px);font-weight:300;line-height:1.35;color:var(--soft)}
 .tw-sub a{color:#fff}
 .tw-acts{display:flex;align-items:center;gap:20px;min-height:48px}
-.tw-primary{min-width:184px;height:48px;padding:0 22px;border:0;border-radius:8px;background:#cbf3ff;color:#00141b;font:500 16px "DM Sans",sans-serif;cursor:pointer;transition:background-color .15s}
-.tw-primary:hover{background:#e6faff}.tw-primary:disabled{opacity:.65;cursor:default}
-.tw-link{padding:10px 0;border:0;background:none;color:#cbf3ff;font:500 15px "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.tw-primary{min-width:184px;height:48px;padding:0 22px;font:600 16px "DM Sans",sans-serif;cursor:pointer}
+.tw-primary:disabled{opacity:.65;cursor:default}
+.tw-link{padding:10px 0;border:0;background:none;color:var(--soft);font:500 15px "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .tw-link:hover{color:#fff}
 .tw-link[hidden],.tw-undo[hidden]{display:none}
 .tw-primary.gone{visibility:hidden}
 .tw-undo{margin:14px 0 0;font-size:15px;color:#f6ead8}
 .tw-undo .tw-link{margin-left:6px;color:#fff;padding:4px 0}
-.tw-direct{margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid rgba(203,243,255,.22);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;color:#cbf3ff}
+.tw-direct{margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid rgba(203,243,255,.22);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;color:var(--soft)}
 .tw-direct span{width:100%;font-size:14px;opacity:.85}
 .tw-direct a{color:#fff;font-weight:500;font-size:17px;text-underline-offset:4px}
-.tw-copy{position:relative;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(203,243,255,.4);border-radius:8px;background:none;color:#cbf3ff;cursor:pointer}
+.tw-copy{position:relative;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(203,243,255,.4);border-radius:8px;background:none;color:var(--soft);cursor:pointer}
 .tw-copy:hover{background:rgba(203,243,255,.12)}
 @media(max-width:860px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot-side{padding-bottom:0;max-width:none}}
 
@@ -795,7 +806,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,noHover=matc
 
 const VS=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const FS=`precision highp float;
-uniform sampler2D t1,t2,t3,t4,tS;uniform vec2 SO,SZS;uniform vec2 uRes,uStage,uLight,uS;uniform float uDpr,uScale,uH;
+uniform sampler2D t1,t2,t3,t4,tS,tG;uniform float uMode;uniform vec2 SO,SZS;uniform vec2 uRes,uStage,uLight,uS;uniform float uDpr,uScale,uH;
 const vec2 O=vec2(70.,110.),SZ=vec2(1340.,490.);
 vec4 tx(sampler2D t,vec2 d){vec2 u=(d-O)/SZ;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(0.);return texture2D(t,u);}
 vec3 hex(float r,float g,float b){return vec3(r,g,b)/255.;}
@@ -806,6 +817,9 @@ vec3 faceRamp(float x){
   return mix(c,d,clamp((x-.8)/.2,0.,1.));}
 vec3 wallRamp(float x){
   vec3 a=hex(0.,34.,47.),b=hex(0.,45.,61.),c=hex(0.,63.,84.),d=hex(16.,108.,138.);
+  if(uMode>.5&&uMode<1.5){a=hex(2.,15.,12.);b=hex(4.,24.,19.);c=hex(8.,38.,30.);d=hex(30.,88.,70.);}
+  if(uMode>1.5&&uMode<2.5){a=hex(0.,20.,28.);b=hex(2.,30.,40.);c=hex(5.,46.,60.);d=hex(22.,96.,118.);}
+  if(uMode>2.5){a=hex(1.,12.,16.);b=hex(3.,20.,26.);c=hex(6.,32.,41.);d=hex(24.,80.,96.);}
   if(x<-.2)return mix(b,a,clamp((-x-.2)/.8,0.,1.));
   if(x<.35)return mix(b,c,(x+.2)/.55);
   return mix(c,d,clamp((x-.35)/.65,0.,1.));}
@@ -827,6 +841,21 @@ void main(){
   vec2 gp=floor(gl_FragCoord.xy/max(uDpr*.75,1.));
   float g=fract(sin(dot(gp,vec2(12.9898,78.233)))*43758.5453)+fract(sin(dot(gp,vec2(39.346,11.135)))*24634.6345)-1.;
   col+=g*.028;
+  if(uMode>.5){
+    // real material (baked once in GFS): normal in rg, tone in b, shine in a
+    vec4 g4=texture2D(tG,gl_FragCoord.xy/uRes);
+    vec3 gn=normalize(vec3((g4.rg*2.-1.)*.9,1.)),Lg=normalize(vec3(uLight-d,uH));
+    float fall=exp(-dist*dist/(2.*640.*640.)),dif=max(dot(gn,Lg),0.);
+    vec3 H=normalize(Lg+vec3(0.,0.,1.));float nh=max(dot(gn,H),0.);
+    vec3 lo,hi,sp;float k;
+    if(uMode<1.5){lo=hex(7.,30.,24.);hi=hex(34.,96.,76.);sp=vec3(.80,.92,.78);k=pow(nh,26.)*.20;}
+    else if(uMode<2.5){lo=hex(38.,15.,7.);hi=hex(150.,78.,38.);sp=vec3(1.,.86,.66);k=pow(nh,34.)*.16+pow(nh,420.)*.22;}
+    else{lo=hex(6.,27.,34.);hi=hex(28.,82.,97.);sp=vec3(.78,.92,.95);k=pow(nh,26.)*.20;}
+    vec3 al=mix(lo,hi,g4.b);
+    col=al*(.42+.95*dif*(.35+.65*fall));
+    float sd=mix(1.,.36,sh);
+    col=col*sd+sp*k*g4.a*(.3+.7*fall)*mix(1.,.12,sh);
+  }
   // extruded walls
   vec4 e=tx(t2,d);
   vec2 wn=e.rg*2.-1.;
@@ -857,9 +886,50 @@ void main(){vec2 uv=gl_FragCoord.xy/uTex;vec2 d=SO+uv*SZS;
   float v=mode==0?m(d):max(s(uv),s(uv-uStep/SZS));
   gl_FragColor=vec4(v,v,v,1.);}`;
 
+// hero materials, baked to a texture whenever the hero changes size: leather (1 green, 3 midnight) and lacquered walnut (2)
+const GFS=`precision highp float;
+uniform vec2 uRes;uniform float uDpr,uMode;
+float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+vec2 h2(vec2 p){return vec2(h1(p),h1(p+57.31));}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+1.),f.x),f.y);}
+float fb(vec2 p){return ns(p)*.5+ns(p*2.03+7.)*.25+ns(p*4.1+3.)*.125+ns(p*8.2)*.0625;}
+float cell(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),r=g+h2(i+g)*.9-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}
+  return sqrt(b)-sqrt(a);}
+float H0;
+float stitch(vec2 p){   // saddle stitching just above the hero's bottom edge
+  float y=p.y-(H0-15.),x=mod(p.x,13.)-6.5;vec2 q=vec2(abs(x)-3.6,y+x*.12);q.x=max(q.x,0.);return length(q)-1.35;}
+float leather(vec2 p){
+  vec2 w=p+vec2(ns(p*.05),ns(p*.05+9.))*9.;
+  float c=smoothstep(.0,.42,cell(w/7.2)),c2=smoothstep(.0,.5,cell(w/3.1+4.));
+  float h=c*1.25+c2*.35+fb(p*.012)*7.;
+  h-=1.6*exp(-pow((p.y-(H0-15.))/3.2,2.));
+  h+=1.9*(1.-smoothstep(-1.4,.6,stitch(p)));return h;}
+void main(){
+  H0=uRes.y/uDpr;vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;
+  if(uMode<1.5||uMode>2.5){
+    float h=leather(p),e=.6;vec2 g=vec2(leather(p+vec2(e,0.))-h,leather(p+vec2(0.,e))-h)/e;
+    float st=1.-smoothstep(-.4,.4,stitch(p));
+    vec2 w=p+vec2(ns(p*.05),ns(p*.05+9.))*9.;
+    float tone=.34+.3*smoothstep(0.,.4,cell(w/7.2))+.22*(fb(p*.006)-.45);
+    gl_FragColor=vec4(clamp(-g*.62*.5+.5,0.,1.),mix(tone,1.,st),mix(.95,.25,st));
+  }else{
+    // one long walnut slab: warped growth rings, darker veins, fine pores along the grain
+    vec2 q=vec2(p.x*.0021,p.y*.0125);
+    float wv=fb(q*vec2(1.,.8)+3.)*2.4+fb(q*vec2(2.6,1.7))*.7;
+    float r=p.y*.021+wv*3.1;
+    float ring=.5+.5*sin(r*6.283);ring=pow(ring,1.6);
+    float vein=smoothstep(.72,1.,ns(vec2(p.x*.0016,r*1.9)+11.));
+    float fine=ns(vec2(p.x*.012,p.y*.85+wv*6.))*.6+ns(vec2(p.x*.03,p.y*2.1))*.4;
+    float pore=smoothstep(.80,.93,ns(vec2(p.x*.045,p.y*1.5+40.)));
+    float tone=.30+.26*ring+.26*(fine-.5)+.30*(fb(q*1.3+20.)-.45)-.24*vein-.13*pore;
+    vec2 n=vec2(ns(p*.011)-.5,ns(p*.011+30.)-.5)*.10+vec2(0.,fine-.5)*.035;   // lacquer: nearly flat
+    gl_FragColor=vec4(n*.5+.5,clamp(tone,0.,1.),1.-.3*pore);
+  }
+}`;
 // brass nameplate, in CSS px from its centre. tP is the lettering mask (drawn in plateTex from the real text's positions).
 const PFS=`precision highp float;
-uniform sampler2D tP;uniform vec2 uRes,uC,uHalf,uL,uSh;uniform float uDpr,uEm,uG;
+uniform sampler2D tP;uniform vec2 uRes,uC,uHalf,uL,uSh;uniform vec4 uShC;uniform float uDpr,uEm,uG;
 vec3 hex(float r,float g,float b){return vec3(r,g,b)/255.;}
 float hash(float n){return fract(sin(n*127.1)*43758.5453);}
 // rectangle with scooped corners
@@ -924,13 +994,14 @@ void main(){
     sc=mix(sc,hex(255.,240.,196.),lip*max(-sign(sl)*dot(u,ld),0.)*.6);
     col=mix(col,sc,1.-smoothstep(r-px,r+px,rr));
   }
-  vec3 shCol=hex(5.,72.,98.);
-  float a=max(A,shA);
+  vec3 shCol=uShC.rgb;
+  float a=max(A,shA*uShC.a);
   gl_FragColor=vec4(mix(shCol,col,A),a);
 }`;
 const SO=[-80,-40],SZS=[1640,780],SS=2,PASSES=10;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
-const plate=document.getElementById('plate');let pprog,PU={},pbox=null,ptex=null;
+const plate=document.getElementById('plate');const MODE={green:1,walnut:2,midnight:3}[document.documentElement.dataset.ground]||0;let gprog,GU={},gtex,gsize='';
+let pprog,PU={},pbox=null,ptex=null;
 let prog,sprog,U={},SU={},ready=false,fb,st=[],lastS=null;
 const light=[...LDEF],target=[...LDEF];let dirty=true,lastMove=-1e9,mapping={sx:0,sy:0,k:1};
 
@@ -944,8 +1015,18 @@ function layout(){
   const dpr=Math.min(devicePixelRatio||1,2),hr=hero.getBoundingClientRect(),sr=stage.getBoundingClientRect();
   cv.width=Math.round(hr.width*dpr);cv.height=Math.round(hr.height*dpr);
   mapping={sx:sr.left-hr.left,sy:sr.top-hr.top,k:sr.width/1340,dpr,w:hr.width,h:hr.height};
+  if(gprog&&MODE)bakeGround(dpr);
   if(pprog){const pr=plate.getBoundingClientRect();pbox={x:pr.left-hr.left,y:pr.top-hr.top,w:pr.width,h:pr.height,em:parseFloat(getComputedStyle(plate).fontSize)};plateTex(pr,dpr)}
   dirty=true}
+function bakeGround(dpr){
+  const key=cv.width+'x'+cv.height;if(key===gsize)return;gsize=key;
+  if(!gtex)gtex=gl.createTexture();gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,gtex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cv.width,cv.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+  gl.bindTexture(gl.TEXTURE_2D,null);
+  gl.useProgram(gprog);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,gtex,0);
+  gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(GU.uRes,cv.width,cv.height);gl.uniform1f(GU.uDpr,dpr);gl.uniform1f(GU.uMode,MODE);
+  gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,gtex);gl.useProgram(prog)}
 // lettering mask: each character drawn where the browser set it, so the engraving and the selectable text line up
 function plateTex(pr,dpr){
   const q=dpr*2,c=document.createElement('canvas');c.width=Math.round(pr.width*q);c.height=Math.round(pr.height*q);
@@ -964,7 +1045,7 @@ function drawPlate(){
   gl.useProgram(pprog);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
   const pad=mx+2;gl.enable(gl.SCISSOR_TEST);gl.scissor(Math.floor((b.x-pad)*m.dpr),Math.floor(cv.height-(b.y+b.h+pad)*m.dpr),Math.ceil((b.w+2*pad)*m.dpr),Math.ceil((b.h+2*pad)*m.dpr));
   gl.uniform1i(PU.tP,5);gl.uniform2f(PU.uRes,cv.width,cv.height);gl.uniform2f(PU.uC,cx,cy);gl.uniform2f(PU.uHalf,b.w/2,b.h/2);
-  gl.uniform2f(PU.uL,lx,ly);gl.uniform2f(PU.uSh,...s);gl.uniform1f(PU.uDpr,m.dpr);gl.uniform1f(PU.uEm,b.em);
+  gl.uniform2f(PU.uL,lx,ly);gl.uniform2f(PU.uSh,...s);gl.uniform4f(PU.uShC,...(MODE?[0,0,0,.62]:[5/255,72/255,98/255,1]));gl.uniform1f(PU.uDpr,m.dpr);gl.uniform1f(PU.uEm,b.em);
   const a=Math.abs(lx)/(b.w/2);gl.uniform1f(PU.uG,Math.sign(lx)*b.w/2*(a<.6?a:.6+.32*(1-Math.exp(-(a-.6)/.9))));
   gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.useProgram(prog)}
 function toDesign(cx,cy){const r=hero.getBoundingClientRect();return[(cx-r.left-mapping.sx)/mapping.k+70,(cy-r.top-mapping.sy)/mapping.k+110]}
@@ -985,7 +1066,7 @@ function draw(){
   const m=mapping;
   let s=[-(light[0]-P0[0])*Z/LH,-(light[1]-P0[1])*Z/LH];const sl=Math.hypot(...s);if(sl>SMAX)s=s.map(v=>v*SMAX/sl);
   if(!lastS||Math.hypot(s[0]-lastS[0],s[1]-lastS[1])>.01){sweep(s);lastS=s}
-  gl.viewport(0,0,cv.width,cv.height);gl.uniform1i(U.tS,3);gl.uniform2f(U.SO,...SO);gl.uniform2f(U.SZS,...SZS);
+  gl.viewport(0,0,cv.width,cv.height);gl.uniform1i(U.tS,3);gl.uniform1i(U.tG,6);gl.uniform1f(U.uMode,MODE);gl.uniform2f(U.SO,...SO);gl.uniform2f(U.SZS,...SZS);
   gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uDpr,m.dpr);gl.uniform2f(U.uStage,m.sx,m.sy);gl.uniform1f(U.uScale,m.k);
   gl.uniform2f(U.uLight,light[0],light[1]);gl.uniform1f(U.uH,LH);gl.uniform2f(U.uS,s[0],s[1]);
   gl.drawArrays(gl.TRIANGLES,0,3);drawPlate()}
@@ -1018,11 +1099,13 @@ if(gl){
   prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  for(const n of['uRes','uStage','uLight','uS','uDpr','uScale','uH','t1','t2','t3','t4','tS','SO','SZS'])U[n]=gl.getUniformLocation(prog,n);
+  for(const n of['uRes','uStage','uLight','uS','uDpr','uScale','uH','t1','t2','t3','t4','tS','SO','SZS','tG','uMode'])U[n]=gl.getUniformLocation(prog,n);
   sprog=gl.createProgram();gl.attachShader(sprog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(sprog,sh(gl.FRAGMENT_SHADER,SFS));gl.bindAttribLocation(sprog,loc,'p');gl.linkProgram(sprog);
   for(const n of['src','t2','mode','uStep','SO','SZS','uTex'])SU[n]=gl.getUniformLocation(sprog,n);
+  gprog=gl.createProgram();gl.attachShader(gprog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(gprog,sh(gl.FRAGMENT_SHADER,GFS));gl.bindAttribLocation(gprog,loc,'p');gl.linkProgram(gprog);
+  for(const n of['uRes','uDpr','uMode'])GU[n]=gl.getUniformLocation(gprog,n);
   pprog=gl.createProgram();gl.attachShader(pprog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pprog,sh(gl.FRAGMENT_SHADER,PFS));gl.bindAttribLocation(pprog,loc,'p');gl.linkProgram(pprog);
-  for(const n of['tP','uRes','uC','uHalf','uL','uSh','uDpr','uEm','uG'])PU[n]=gl.getUniformLocation(pprog,n);
+  for(const n of['tP','uRes','uC','uHalf','uL','uSh','uShC','uDpr','uEm','uG'])PU[n]=gl.getUniformLocation(pprog,n);
   document.fonts.load('700 16px "National Park"').then(layout,()=>{});
   fb=gl.createFramebuffer();
   for(let i=0;i<2;i++){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t);
