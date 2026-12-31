@@ -124,6 +124,15 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .card:hover .thumb,.card:focus-visible .thumb{translate:-7px -12px;box-shadow:7px 12px 0 #003f54}
 .card:hover .thumb::after{opacity:1}
 .card:hover .thumb .media{scale:1.035}
+/* edge glow: one lamp for the whole grid. Each thumbnail's border is a thin window onto the same light, so it slides
+   from one card to the next and starts catching as the cursor comes down from BILLY. The mask keeps it off the artwork.
+   Hot coral at the cursor, fading through BILLY's peach (white would vanish into the cream page). --glow-r is its reach, --glow-w the border's thickness. */
+.grid{--glow-r:380px;--glow-w:3px}
+.thumb::before{content:"";position:absolute;inset:0;z-index:2;padding:var(--glow-w);border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle var(--glow-r) at var(--mx) var(--my),#f4552a 0,#f26f45 30%,rgba(240,140,104,.75) 58%,rgba(240,140,104,0) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.grid.lit .thumb::before{opacity:1}
 /* stills get a slow camera drift so they feel alive beside the video */
 .thumb img.media{animation:drift 22s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-2%,1%)}}
@@ -761,9 +770,20 @@ if(fine.matches){
   addEventListener('pointerup',()=>cur.removeAttribute('data-pressed'));
   addEventListener('blur',()=>cur.classList.remove('on'));
 }
-// light follows the cursor across a thumbnail
-document.getElementById('grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.querySelector('.thumb').getBoundingClientRect();
-  c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')},{passive:true});
+// one light for every thumbnail: each card gets the cursor's position measured from its own corner, once per frame
+// (not background-attachment:fixed, which breaks while a thumb is lifted on hover)
+if(fine.matches){
+  const grid=document.getElementById('grid'),cards=[...grid.querySelectorAll('.card')].map(c=>[c,c.querySelector('.thumb')]);
+  let x=0,y=0,on=false,raf=0;
+  const paint=()=>{raf=0;
+    const rs=cards.map(([,t])=>t.getBoundingClientRect());
+    cards.forEach(([c],i)=>{c.style.setProperty('--mx',(x-rs[i].left).toFixed(1)+'px');c.style.setProperty('--my',(y-rs[i].top).toFixed(1)+'px')});
+    grid.classList.toggle('lit',on)};
+  const ask=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;on=!e.target.closest('.foot');ask()},{passive:true});
+  addEventListener('scroll',()=>{if(on)ask()},{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>{on=false;ask()});
+}
 // thumbnail videos: loop while on screen, pause when off screen; stay still for reduced motion
 const vids=[...document.querySelectorAll('.thumb video')],stillPref=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const playV=v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;const p=v.play();if(p)p.catch(()=>{})};
