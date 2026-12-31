@@ -9,7 +9,7 @@
 <title>Billy Tamplin — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Mono:wght@500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;1,9..40,300;1,9..40,700&family=Special+Elite&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Mono:wght@500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;1,9..40,300;1,9..40,700&family=National+Park:wght@700&family=Special+Elite&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, playful craft — a sign painter's showcard brought to life
    IDEA: the visitor holds the lamp; the chiseled letters behave like real carved wood
@@ -26,12 +26,18 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 </head>
 <body>
 <style>
-.hero{position:relative;display:grid;place-items:center;padding:clamp(88px,8vw,104px) 0 clamp(36px,3.8vw,56px);overflow:visible;touch-action:pan-y}
+.hero{position:relative;display:grid;place-items:center;padding:clamp(86px,7vw,96px) 0 clamp(36px,3.8vw,56px);overflow:visible;touch-action:pan-y}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* BILLY's face width: the full column, unless the screen is short — then it shrinks so the work peeks in */
 .wrap{position:relative;width:var(--bw)}
 .stage{position:relative;aspect-ratio:1340/490;width:calc(var(--bw) / .9413);margin-left:calc(var(--bw) / .9413 * -.025)}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* brass nameplate: real text here; once WebGL is up its metal, engraving, screws and shadow are drawn by the hero's
+   light (PFS in the script) at this box's position, and this text goes clear. Without WebGL the CSS brass shows. */
+.plate{position:relative;width:max-content;max-width:none;margin:0 0 clamp(16px,1.7vw,24px) 50%;translate:-50% 0;padding:1.12em 3.3em 1.06em;white-space:nowrap;
+  font:700 clamp(10px,1.2vw,16px)/1 "National Park","DM Sans",sans-serif;letter-spacing:.15em;text-indent:.15em;text-transform:uppercase;color:#2b1606;background:linear-gradient(100deg,#a87629,#edcb74 45%,#b5822f 70%,#d9ad50)}
+.plate.lit{color:transparent;background:none}
+@media(max-width:600px){.plate{font-size:clamp(9.5px,3vw,12px);letter-spacing:.09em;text-indent:.09em;padding-inline:2.9em}}
 .tag{display:flex;align-items:center;gap:min(2.4vw,30px);margin:clamp(16px,2vw,26px) 0 0;font-weight:300;font-size:clamp(26px,2.8vw,38px);line-height:1.2;letter-spacing:-.01em;position:relative}
 .tag .rule{flex:1;height:2px;background:var(--ink);border-radius:1px}
 .tag .t{flex:none;white-space:nowrap}
@@ -48,8 +54,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .nav a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:baseline;gap:14px;white-space:nowrap;font-size:19px;letter-spacing:-.01em;line-height:1.2}
 .brand b{font-weight:500}
-.brand .role{font-weight:300;color:#00141b;transition:color .3s}
-.nav.solid .brand .role{color:#8fbccb}
 .links{display:flex;align-items:center;gap:clamp(20px,2.4vw,34px);margin:0;padding:0;list-style:none;font-size:16px}
 .links a:not(.cta){position:relative;display:block;padding:12px 0;opacity:.86;transition:opacity .2s}
 .links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
@@ -76,14 +80,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
   .links li:has(.cta){margin-top:auto;border:0}
   .cta{display:flex;justify-content:center;height:56px;font-size:18px}
   .nav.open{background:transparent;color:#fff;box-shadow:none}
-  .nav.open .brand .role{color:#00141b}
   .nav.open .links{opacity:1;visibility:visible}
 }
-@media(max-width:480px){.brand{flex-direction:column;gap:0;font-size:17px}.brand .role{font-size:14px}}
 </style>
 <section class="hero" id="hero" aria-label="Billy Tamplin">
   <nav class="nav" id="nav" aria-label="Main">
-    <a class="brand" href="https://billytamplin.com/"><b>Billy Tamplin</b><span class="role">Brand Designer &amp; Illustrator</span></a>
+    <a class="brand" href="https://billytamplin.com/"><b>Billy Tamplin</b></a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
     <ul class="links" id="links">
       <li><a href="#work" data-sec="work">Work</a></li>
@@ -95,6 +97,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
   </nav>
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="wrap">
+    <p class="plate" id="plate">Brand Designer &amp; Illustrator</p>
     <div class="stage" id="stage">
       <svg viewBox="70 110 1340 490" fill="none" role="img" aria-label="BILLY"><path d="M554.21 132.94V530.148H437.475V132.94" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M495.842 481.532V186.004" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M495.842 186.004V481.532" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M437.475 132.94H554.21" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M590.646 132.94H701.364" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M646.005 474.836V186.004" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M701.364 132.94V419.531" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M776.945 474.836H646.005" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M701.364 419.531H830.06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M830.06 419.531V530.141" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M590.646 530.148V132.94" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M646.005 186.004V474.843" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M646.005 474.843V474.836H776.945" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M830.06 530.141L590.646 530.148" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1031.75 474.836H900.818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M956.177 419.531H1084.87" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M900.818 474.836H900.811V186.004" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M956.177 132.94V419.531" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M845.452 132.94H956.177" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M845.452 530.148V132.94" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M900.811 186.004V474.843" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M900.818 474.836H1031.75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1084.87 530.141L845.452 530.148" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1084.87 419.531V530.141" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1190.23 481.618V481.532" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1190.22 353.839H1190.23V481.532" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1134.87 530.148V371.358" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1102.66 186.004L1102.76 185.84L1190.22 353.839" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1190.23 230.001L1134.87 132.94H1015.56L1134.87 371.358" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1102.76 185.84L1190.22 353.839L1182.6 339.176L1190.23 353.832" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1245.59 530.148H1134.87" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1245.59 371.358V530.148" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1190.23 481.532V353.839" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1245.59 132.94H1364.9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1364.9 132.94L1245.59 371.358" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1190.23 353.839V353.832L1277.7 185.84L1277.8 186.004" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1190.23 230.001L1245.59 132.94" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M1277.7 185.84L1190.23 353.832" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M160.86 186.004V481.618" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M103.55 530.148V132.94" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M160.86 481.618L160.96 481.532H290.793C303.362 481.532 314.567 479.134 324.214 474.922C324.242 474.907 324.264 474.9 324.292 474.886C324.407 474.843 324.521 474.793 324.635 474.743C325.314 474.472 325.979 474.165 326.629 473.829C326.636 473.822 326.643 473.815 326.65 473.815C326.686 473.794 326.708 473.78 326.736 473.772C326.736 473.772 326.758 473.772 326.765 473.758C328.918 472.721 330.986 471.595 332.967 470.381" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M372.127 509.503C371.869 509.738 371.605 509.974 371.333 510.195C369.232 511.594 367.067 512.943 364.838 514.214C347.674 524.073 326.522 530.148 301.519 530.148H103.55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M266.24 328.689C300.825 328.689 324.95 311.406 337.927 288.711C338.105 288.404 338.284 288.09 338.448 287.783C339.127 286.569 339.77 285.334 340.385 284.092C340.399 284.078 340.406 284.056 340.406 284.042C340.849 283.15 341.271 282.257 341.678 281.351C341.685 281.336 341.685 281.329 341.692 281.315C341.8 281.122 341.914 280.93 342.028 280.737C342.064 280.687 342.093 280.63 342.128 280.58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M383.9 299.5C382.5 302 381.436 303.685 380.066 305.694C380.037 305.73 380.008 305.773 379.98 305.809C372.627 316.446 363.18 324.455 351.997 328.689" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M218.162 378.19V433.088" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M160.96 481.532H160.86V328.689" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M218.162 230.001V285.927" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M160.86 328.689V186.004" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M160.86 186.004H281.232C292.665 186.004 304.048 187.417 314.138 191.094C314.195 191.108 314.252 191.129 314.31 191.151C315.396 191.551 316.475 191.965 317.532 192.429C317.532 192.429 317.547 192.429 317.554 192.429C317.561 192.429 317.561 192.443 317.568 192.443C317.575 192.443 317.59 192.45 317.597 192.457C320.052 193.645 322.78 194.912 325.078 196.334C325.371 196.519 325.671 196.705 325.964 196.898C326.265 197.09 326.558 197.283 326.843 197.483C327.136 197.676 327.429 197.876 327.715 198.083C328.022 198.333 328.337 198.582 328.658 198.818C328.98 199.061 329.309 199.296 329.637 199.518C341.442 208.77 349.167 223.611 349.167 246.57C349.167 257.985 346.766 269.686 342.035 280.537" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M301.74 262.161C301.99 260.776 302.119 259.37 302.119 257.964C302.119 248.705 298.496 241.537 293.008 236.783C293.008 236.783 293.008 236.783 293.008 236.776C292.027 235.933 290.99 235.165 289.899 234.47C289.185 234.013 288.449 233.592 287.691 233.213C287.477 233.092 287.255 232.985 287.034 232.885C286.684 232.714 286.327 232.549 285.969 232.407C285.769 232.307 285.562 232.221 285.355 232.142C285.14 232.057 284.926 231.971 284.704 231.893C284.476 231.8 284.247 231.721 284.011 231.643C283.804 231.564 283.59 231.5 283.382 231.428C283.054 231.329 282.732 231.229 282.403 231.136C282.018 231.029 281.625 230.922 281.239 230.836C280.953 230.765 280.674 230.7 280.388 230.643C279.709 230.5 279.023 230.379 278.33 230.286C277.98 230.236 277.623 230.193 277.273 230.165C276.937 230.129 276.601 230.101 276.265 230.072H276.222C275.879 230.051 275.536 230.029 275.193 230.022C274.836 230.008 274.486 230.001 274.129 230.001H218.162" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M351.997 328.689C351.997 328.689 351.975 328.689 351.961 328.703C363.794 333.136 374.506 338.412 383.731 345.094C383.731 345.094 383.753 345.108 383.796 345.137L383.81 345.151C384.632 345.751 385.446 346.365 386.247 346.986C386.275 347.007 386.304 347.036 386.332 347.057C388.867 349.018 391.277 351.114 393.564 353.346C393.736 353.518 393.907 353.682 394.079 353.853C409.821 369.459 419.139 391.432 419.139 424.114C419.139 453.998 403.604 487.522 373.477 508.724C373.063 509.017 372.641 509.31 372.219 509.595L372.127 509.502" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M332.967 470.381C334.049 469.725 335.099 469.044 336.119 468.34C337.214 467.588 338.279 466.81 339.313 466.005C355.941 453.098 365.109 433.602 365.109 413.299C365.109 399.778 362.015 386.499 355.97 374.606C355.408 373.483 354.815 372.381 354.19 371.301C353.94 370.844 353.676 370.394 353.412 369.944C353.404 369.944 353.404 369.944 353.404 369.944C352.213 367.926 350.93 365.958 349.553 364.04C348.667 362.613 347.645 361.278 346.502 360.057C346.023 359.472 345.53 358.893 345.015 358.322C329.03 340.575 295.037 328.689 263.331 328.689" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M218.162 285.927H274.129C274.472 285.927 274.807 285.927 275.143 285.905H275.158C275.472 285.891 275.779 285.87 276.094 285.848C276.172 285.841 276.258 285.834 276.337 285.827C276.541 285.803 276.749 285.782 276.958 285.763C277.101 285.748 277.237 285.727 277.38 285.713C277.551 285.691 277.716 285.663 277.887 285.634C278.064 285.61 278.242 285.582 278.423 285.548C278.666 285.506 278.909 285.463 279.152 285.413C279.345 285.37 279.531 285.334 279.717 285.284C279.881 285.249 280.038 285.213 280.203 285.17C281.189 284.927 282.146 284.628 283.089 284.271C283.354 284.171 283.618 284.071 283.883 283.956C284.154 283.849 284.419 283.735 284.69 283.607C284.826 283.55 284.962 283.492 285.09 283.428C285.591 283.193 286.084 282.943 286.577 282.679C286.591 282.671 286.612 282.657 286.634 282.65C286.905 282.5 287.17 282.35 287.434 282.193C288.006 281.858 288.563 281.501 289.113 281.129C289.385 280.944 289.656 280.751 289.921 280.558C290.192 280.358 290.457 280.159 290.714 279.959C291.236 279.552 291.743 279.123 292.236 278.688C292.25 278.674 292.258 278.667 292.265 278.667C292.751 278.231 293.222 277.781 293.672 277.317C293.894 277.096 294.115 276.868 294.323 276.639C294.659 276.282 294.98 275.918 295.295 275.54C295.466 275.34 295.638 275.14 295.795 274.933C296.347 274.252 296.862 273.553 297.338 272.834C297.338 272.834 299.375 269.3 299.389 269.279C299.561 268.943 299.718 268.601 299.868 268.258C299.889 268.215 299.904 268.18 299.925 268.137C299.968 268.044 300.004 267.951 300.047 267.858C300.818 266.009 301.397 264.103 301.74 262.161" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M342.035 280.537C341.921 280.801 341.807 281.058 341.692 281.315C341.692 281.329 341.692 281.336 341.678 281.351C341.192 282.215 340.771 283.114 340.406 284.042C340.406 284.056 340.406 284.078 340.385 284.092C339.77 285.334 339.127 286.569 338.448 287.783C338.284 288.09 338.105 288.404 337.927 288.711C324.95 311.405 300.825 328.689 266.24 328.689H160.86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M160.86 328.689H263.331C295.037 328.689 329.03 340.575 345.015 358.322C345.53 358.893 346.023 359.472 346.502 360.057C347.564 361.356 348.581 362.684 349.553 364.04C350.925 365.954 352.209 367.919 353.404 369.937C353.676 370.394 353.94 370.844 354.19 371.301C354.815 372.386 355.408 373.488 355.97 374.606C362.015 386.499 365.109 399.778 365.109 413.299C365.109 433.602 355.941 453.098 339.313 466.005C338.191 466.705 337.119 467.483 336.119 468.34C335.094 469.044 334.044 469.725 332.967 470.381" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M218.162 433.088H283.089C286.991 433.088 290.55 432.402 293.722 431.175C296.524 430.089 300.418 427.42 300.432 427.405C300.725 427.177 301.011 426.948 301.297 426.706C301.583 426.47 301.854 426.227 302.126 425.978C302.705 425.456 303.255 424.907 303.777 424.336C303.927 424.179 304.077 424.014 304.213 423.85C304.477 423.557 304.727 423.258 304.97 422.951C305.108 422.784 305.237 422.62 305.356 422.458C305.513 422.266 305.656 422.066 305.798 421.866L305.799 421.866C305.97 421.63 306.135 421.401 306.299 421.159C306.328 421.116 306.363 421.066 306.392 421.023C306.542 420.802 306.685 420.574 306.828 420.346L306.828 420.345C306.949 420.152 307.071 419.959 307.185 419.76C307.635 419.01 308.043 418.246 308.407 417.454C308.529 417.211 308.636 416.961 308.743 416.712L308.743 416.711C309.029 416.076 309.286 415.426 309.508 414.777C309.572 414.598 309.636 414.427 309.686 414.248C309.772 414.013 309.843 413.77 309.915 413.534C309.972 413.356 310.022 413.17 310.065 412.992C310.115 412.842 310.151 412.699 310.186 412.549C310.258 412.299 310.322 412.05 310.372 411.793C310.436 411.55 310.486 411.301 310.536 411.051L310.537 411.05V411.029C310.594 410.779 310.637 410.529 310.68 410.272C310.73 410.022 310.765 409.765 310.801 409.509L310.801 409.508C310.851 409.187 310.887 408.866 310.922 408.544C310.958 408.252 310.98 407.966 311.001 407.673C311.03 407.359 311.044 407.052 311.051 406.738C311.073 406.374 311.08 406.003 311.08 405.639C311.08 405.275 311.073 404.911 311.058 404.554C311.058 404.268 311.037 403.997 311.023 403.718C311.015 403.583 311.008 403.454 310.994 403.319C310.965 402.855 310.922 402.398 310.872 401.948C310.801 401.353 310.715 400.768 310.615 400.192C310.515 399.642 310.408 399.092 310.279 398.557C310.251 398.436 310.222 398.307 310.186 398.186C310.129 397.957 310.072 397.736 310.008 397.515C309.951 397.301 309.887 397.087 309.822 396.873L309.822 396.872C309.665 396.365 309.5 395.866 309.315 395.373C309.215 395.095 309.1 394.809 308.986 394.531C308.786 394.038 308.564 393.553 308.336 393.074C308.221 392.839 308.1 392.603 307.978 392.368L308.021 392.353M308.021 392.353C308.061 392.407 308.101 392.457 308.141 392.508M308.021 392.353H308.028C308.068 392.406 308.104 392.458 308.141 392.508M308.021 392.353C307.964 392.272 307.907 392.194 307.85 392.118C307.714 391.861 307.571 391.611 307.428 391.361C307.128 390.84 306.806 390.333 306.471 389.84L306.428 389.776C306.285 389.569 306.142 389.369 305.992 389.169C305.77 388.87 305.542 388.577 305.306 388.284C305.242 388.191 305.17 388.106 305.091 388.02C304.877 387.754 304.656 387.497 304.427 387.249C303.87 386.621 303.276 386.028 302.662 385.471C302.498 385.314 302.326 385.164 302.155 385.022C301.69 384.608 301.204 384.222 300.704 383.851C300.532 383.715 300.354 383.587 300.168 383.458C299.896 383.258 299.625 383.073 299.339 382.894C299.068 382.713 298.796 382.542 298.524 382.38C298.396 382.295 298.26 382.216 298.117 382.138C297.817 381.959 297.51 381.788 297.202 381.631C297.174 381.609 297.138 381.588 297.102 381.581C296.845 381.438 296.581 381.302 296.316 381.181C296.195 381.117 296.073 381.06 295.952 381.003C295.537 380.803 295.116 380.617 294.687 380.446C294.359 380.31 294.023 380.182 293.687 380.053L293.687 380.053C293.658 380.046 293.63 380.032 293.601 380.024C293.194 379.875 292.779 379.732 292.358 379.603C291.972 379.475 291.579 379.361 291.186 379.261C290.886 379.175 290.585 379.096 290.271 379.025C290.092 378.982 289.914 378.939 289.728 378.904C289.618 378.875 289.511 378.854 289.406 378.839C289.149 378.775 288.892 378.725 288.635 378.682C288.606 378.682 288.57 378.668 288.535 378.661H288.52L288.52 378.661C288.47 378.654 288.42 378.647 288.363 378.632C288.192 378.604 288.02 378.575 287.849 378.554C287.377 378.475 286.891 378.418 286.405 378.368C286.141 378.34 285.876 378.311 285.612 378.29C285.376 378.268 285.14 378.254 284.905 378.24C284.583 378.225 284.254 378.211 283.933 378.204C283.654 378.197 283.368 378.19 283.089 378.19H218.162M308.141 392.508C308.166 392.539 308.19 392.571 308.214 392.603C308.189 392.573 308.165 392.541 308.141 392.508Z" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M332.967 470.381C330.981 471.595 328.913 472.721 326.765 473.758C326.765 473.758 326.743 473.765 326.736 473.772C326.708 473.772 326.686 473.794 326.658 473.808C326.658 473.808 326.658 473.808 326.65 473.808C326.643 473.808 326.636 473.822 326.629 473.829C325.972 474.144 325.307 474.451 324.635 474.743C324.521 474.793 324.407 474.843 324.292 474.886C324.264 474.9 324.242 474.907 324.214 474.922C314.567 479.134 303.362 481.532 290.793 481.532H160.96" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M103.55 132.94H287.005C318.883 132.94 343.172 141.486 360.758 155.542C361.444 156.085 362.115 156.642 362.78 157.213C362.937 157.341 363.087 157.47 363.244 157.605C363.466 157.791 363.68 157.976 363.902 158.169C387.19 178.608 397.651 209.319 397.651 242.18C397.651 263.825 392.757 283.928 383.86 299.605" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
     </div>
@@ -853,8 +856,81 @@ float s(vec2 u){return(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture2D(src,u).r;}
 void main(){vec2 uv=gl_FragCoord.xy/uTex;vec2 d=SO+uv*SZS;
   float v=mode==0?m(d):max(s(uv),s(uv-uStep/SZS));
   gl_FragColor=vec4(v,v,v,1.);}`;
+
+// brass nameplate, in CSS px from its centre. tP is the lettering mask (drawn in plateTex from the real text's positions).
+const PFS=`precision highp float;
+uniform sampler2D tP;uniform vec2 uRes,uC,uHalf,uL,uSh;uniform float uDpr,uEm,uG;
+vec3 hex(float r,float g,float b){return vec3(r,g,b)/255.;}
+float hash(float n){return fract(sin(n*127.1)*43758.5453);}
+// rectangle with scooped corners
+float sd(vec2 p){vec2 q=abs(p)-uHalf;return max(max(q.x,q.y),uEm*.62-length(q));}
+float ink(vec2 p){vec2 u=p/(2.*uHalf)+.5;return(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture2D(tP,u).r;}
+vec3 brass(float x){
+  vec3 a=hex(92.,56.,16.),b=hex(158.,106.,34.),c=hex(206.,155.,62.),d=hex(243.,208.,122.),e=hex(255.,247.,214.);
+  if(x<.25)return mix(a,b,clamp(x/.25,0.,1.));
+  if(x<.5)return mix(b,c,(x-.25)/.25);
+  if(x<.78)return mix(c,d,(x-.5)/.28);
+  return mix(d,e,clamp((x-.78)/.22,0.,1.));}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr-uC;
+  float px=.6/uDpr;
+  // crisp cast shadow, swept away from the lamp like BILLY's
+  float s=1e3;for(int i=0;i<12;i++)s=min(s,sd(p-uSh*float(i+1)/12.));
+  float shA=1.-smoothstep(-px,px,s);
+  float D=sd(p),A=1.-smoothstep(-px,px,D);
+  if(A+shA<=0.)discard;
+  vec2 l=uL-p;                       // to the lamp
+  vec2 ld=normalize(l+1e-4);
+  float near=exp(-dot(l,l)/(2.*520.*520.));
+  // brushed face: fine horizontal lines, so the lamp stretches into slanted gleams that slide with it
+  // (uG: the lamp's x, eased to a stop at the plate's ends so there is always a gleam on the metal)
+  float row=floor(p.y*uDpr*.8);
+  float br=hash(row)-.5+.5*(hash(row*1.7+floor(p.x/(18.+30.*hash(row+9.))))-.5);
+  float sx=p.x+p.y*.55-uG+br*7.;
+  float gleam=exp(-sx*sx/(2.*62.*62.));
+  float g2=exp(-pow(sx-118.,2.)/(2.*12.*12.))*.55+exp(-pow(sx+104.,2.)/(2.*20.*20.))*.4;
+  // the room reflected in the metal: slower bands, so it still moves when the lamp is off to one side
+  float room=.5+.5*sin((p.x+p.y*.7-uL.x*.42)/54.+.8*sin((p.x+uL.x*.3)/97.));
+  float v=.4+.2*room*(.55+.45*near)-.07*p.y/uHalf.y+(gleam*.5+g2*.55)*(.62+.38*near)+br*.05;
+  // bevelled edge: one flat facet per side, like the letters
+  float bw=uEm*.2;vec2 e=vec2(.5,0.);
+  vec2 n=normalize(vec2(sd(p+e.xy)-sd(p-e.xy),sd(p+e.yx)-sd(p-e.yx))+1e-5);
+  float face=.42+.52*dot(n,ld);
+  v=mix(v,face,smoothstep(-bw-px,-bw+px,D));
+  // engraved hairline just inside the edge: far wall catches the lamp, near wall falls dark
+  float k=(D+uEm*.46)/(uEm*.055);
+  v=mix(v,.3-.55*dot(n,ld)*sign(k),(1.-smoothstep(.8,1.3,abs(k)))*.85);
+  vec3 col=brass(clamp(v,0.,1.));
+  // engraved lettering, filled with dark enamel
+  float w=max(uEm*.06,.7);
+  float m=ink(p),toL=ink(p+ld*w),fromL=ink(p-ld*w);
+  col=mix(col,hex(255.,240.,196.),clamp(toL-m,0.,1.)*(.45+.4*near));   // lip facing the lamp
+  col=mix(col,hex(104.,64.,20.),clamp(fromL-m,0.,1.)*.35);
+  vec3 en=mix(hex(38.,19.,7.),hex(74.,44.,20.),clamp(m-fromL,0.,1.));
+  en=mix(en,hex(14.,6.,2.),clamp(m-toL,0.,1.));
+  col=mix(col,en+vec3(.07,.055,.03)*gleam,m);
+  // slotted screws, each stopped at its own angle
+  for(int i=0;i<2;i++){
+    float sg=i==0?-1.:1.,r=uEm*.43;
+    vec2 q=p-vec2(sg*(uHalf.x-uEm*1.5),0.);float rr=length(q);
+    float hole=1.-smoothstep(r*1.16-px,r*1.16+px,rr);
+    col=mix(col,hex(62.,35.,10.),hole*.85);
+    vec2 qn=q/r;float dome=dot(qn,ld);
+    float sv=.5+.42*dome*smoothstep(.2,1.,length(qn))+.3*gleam;
+    float an=i==0?.42:-.95;vec2 t=vec2(cos(an),sin(an)),u=vec2(-t.y,t.x);float sl=dot(q,u);
+    vec3 sc=brass(clamp(sv,0.,1.));
+    sc=mix(sc,hex(40.,20.,6.),1.-smoothstep(r*.15-px,r*.15+px,abs(sl)));
+    float lip=1.-smoothstep(px,px*2.5,abs(abs(sl)-r*.22));
+    sc=mix(sc,hex(255.,240.,196.),lip*max(-sign(sl)*dot(u,ld),0.)*.6);
+    col=mix(col,sc,1.-smoothstep(r-px,r+px,rr));
+  }
+  vec3 shCol=hex(5.,72.,98.);
+  float a=max(A,shA);
+  gl_FragColor=vec4(mix(shCol,col,A),a);
+}`;
 const SO=[-80,-40],SZS=[1640,780],SS=2,PASSES=10;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+const plate=document.getElementById('plate');let pprog,PU={},pbox=null,ptex=null;
 let prog,sprog,U={},SU={},ready=false,fb,st=[],lastS=null;
 const light=[...LDEF],target=[...LDEF];let dirty=true,lastMove=-1e9,mapping={sx:0,sy:0,k:1};
 
@@ -868,7 +944,29 @@ function layout(){
   const dpr=Math.min(devicePixelRatio||1,2),hr=hero.getBoundingClientRect(),sr=stage.getBoundingClientRect();
   cv.width=Math.round(hr.width*dpr);cv.height=Math.round(hr.height*dpr);
   mapping={sx:sr.left-hr.left,sy:sr.top-hr.top,k:sr.width/1340,dpr,w:hr.width,h:hr.height};
+  if(pprog){const pr=plate.getBoundingClientRect();pbox={x:pr.left-hr.left,y:pr.top-hr.top,w:pr.width,h:pr.height,em:parseFloat(getComputedStyle(plate).fontSize)};plateTex(pr,dpr)}
   dirty=true}
+// lettering mask: each character drawn where the browser set it, so the engraving and the selectable text line up
+function plateTex(pr,dpr){
+  const q=dpr*2,c=document.createElement('canvas');c.width=Math.round(pr.width*q);c.height=Math.round(pr.height*q);
+  const x=c.getContext('2d'),cs=getComputedStyle(plate),n=plate.firstChild,r=document.createRange();
+  x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.scale(c.width/pr.width,c.height/pr.height);
+  x.fillStyle='#fff';x.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const base=pr.height/2+x.measureText('H').actualBoundingBoxAscent/2;
+  for(let i=0;i<n.length;i++){r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();x.fillText(n.data[i].toUpperCase(),b.left-pr.left,base)}
+  if(!ptex)ptex=gl.createTexture();gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,ptex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);
+  for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b)}
+function drawPlate(){
+  if(!pbox)return;const m=mapping,b=pbox,cx=b.x+b.w/2,cy=b.y+b.h/2;
+  const lx=(light[0]-70)*m.k+m.sx-cx,ly=(light[1]-110)*m.k+m.sy-cy,mx=b.em*.75;   // lamp, from the plate's centre
+  let s=[-lx*.03,-ly*.03];const sl=Math.hypot(...s);if(sl>mx)s=s.map(v=>v*mx/sl);
+  gl.useProgram(pprog);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
+  const pad=mx+2;gl.enable(gl.SCISSOR_TEST);gl.scissor(Math.floor((b.x-pad)*m.dpr),Math.floor(cv.height-(b.y+b.h+pad)*m.dpr),Math.ceil((b.w+2*pad)*m.dpr),Math.ceil((b.h+2*pad)*m.dpr));
+  gl.uniform1i(PU.tP,5);gl.uniform2f(PU.uRes,cv.width,cv.height);gl.uniform2f(PU.uC,cx,cy);gl.uniform2f(PU.uHalf,b.w/2,b.h/2);
+  gl.uniform2f(PU.uL,lx,ly);gl.uniform2f(PU.uSh,...s);gl.uniform1f(PU.uDpr,m.dpr);gl.uniform1f(PU.uEm,b.em);
+  const a=Math.abs(lx)/(b.w/2);gl.uniform1f(PU.uG,Math.sign(lx)*b.w/2*(a<.6?a:.6+.32*(1-Math.exp(-(a-.6)/.9))));
+  gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.useProgram(prog)}
 function toDesign(cx,cy){const r=hero.getBoundingClientRect();return[(cx-r.left-mapping.sx)/mapping.k+70,(cy-r.top-mapping.sy)/mapping.k+110]}
 
 function sweep(s){
@@ -890,7 +988,7 @@ function draw(){
   gl.viewport(0,0,cv.width,cv.height);gl.uniform1i(U.tS,3);gl.uniform2f(U.SO,...SO);gl.uniform2f(U.SZS,...SZS);
   gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uDpr,m.dpr);gl.uniform2f(U.uStage,m.sx,m.sy);gl.uniform1f(U.uScale,m.k);
   gl.uniform2f(U.uLight,light[0],light[1]);gl.uniform1f(U.uH,LH);gl.uniform2f(U.uS,s[0],s[1]);
-  gl.drawArrays(gl.TRIANGLES,0,3)}
+  gl.drawArrays(gl.TRIANGLES,0,3);drawPlate()}
 
 function tick(t){
   if(noHover&&!reduce&&t-lastMove>3500){const a=t/2600;target[0]=P0[0]+Math.cos(a)*520;target[1]=P0[1]-180+Math.sin(a)*300}
@@ -923,12 +1021,15 @@ if(gl){
   for(const n of['uRes','uStage','uLight','uS','uDpr','uScale','uH','t1','t2','t3','t4','tS','SO','SZS'])U[n]=gl.getUniformLocation(prog,n);
   sprog=gl.createProgram();gl.attachShader(sprog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(sprog,sh(gl.FRAGMENT_SHADER,SFS));gl.bindAttribLocation(sprog,loc,'p');gl.linkProgram(sprog);
   for(const n of['src','t2','mode','uStep','SO','SZS','uTex'])SU[n]=gl.getUniformLocation(sprog,n);
+  pprog=gl.createProgram();gl.attachShader(pprog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pprog,sh(gl.FRAGMENT_SHADER,PFS));gl.bindAttribLocation(pprog,loc,'p');gl.linkProgram(pprog);
+  for(const n of['tP','uRes','uC','uHalf','uL','uSh','uDpr','uEm','uG'])PU[n]=gl.getUniformLocation(pprog,n);
+  document.fonts.load('700 16px "National Park"').then(layout,()=>{});
   fb=gl.createFramebuffer();
   for(let i=0;i<2;i++){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SZS[0]*SS,SZS[1]*SS,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
     for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
     st.push(t)}
-  Promise.all([load(T1),load(T2),load(T3),load(T4)]).then(([a,b2,c,e4])=>{tex(a,0);tex(b2,1);tex(c,2);tex(e4,4);gl.uniform1i(U.t1,0);gl.uniform1i(U.t2,1);gl.uniform1i(U.t3,2);gl.uniform1i(U.t4,4);ready=true;layout();draw()});
+  Promise.all([load(T1),load(T2),load(T3),load(T4)]).then(([a,b2,c,e4])=>{tex(a,0);tex(b2,1);tex(c,2);tex(e4,4);gl.uniform1i(U.t1,0);gl.uniform1i(U.t2,1);gl.uniform1i(U.t3,2);gl.uniform1i(U.t4,4);ready=true;plate.classList.add('lit');layout();draw()});
   requestAnimationFrame(tick);
 }
 }
