@@ -44,12 +44,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 /* nav: quiet over the art, solid over the work; one action, one showpiece */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px;padding:0 calc((100% - var(--c))/2);color:#fff;cursor:auto;transition:background-color .3s,color .3s,box-shadow .3s}
 .nav.scrolled{background:#2f7287;box-shadow:0 1px 0 rgba(0,20,27,.12)}
-.nav.solid{background:#f4f1ec;color:#0f2a33;box-shadow:0 1px 0 rgba(0,20,27,.09)}
+.nav.solid{background:#0c1013;color:#f6efe0;box-shadow:0 1px 0 rgba(255,243,219,.1)}
 .nav a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:baseline;gap:14px;white-space:nowrap;font-size:19px;letter-spacing:-.01em;line-height:1.2}
 .brand b{font-weight:500}
 .brand .role{font-weight:300;color:#00141b;transition:color .3s}
-.nav.solid .brand .role{color:#2b6577}
+.nav.solid .brand .role{color:#8fbccb}
 .links{display:flex;align-items:center;gap:clamp(20px,2.4vw,34px);margin:0;padding:0;list-style:none;font-size:16px}
 .links a:not(.cta){position:relative;display:block;padding:12px 0;opacity:.86;transition:opacity .2s}
 .links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
@@ -104,43 +104,36 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 </section>
 
 <style>
-.work{background:#f4f1ec;color:#10222a;padding:clamp(36px,3.8vw,56px) 0 clamp(64px,8vw,120px)}
+/* near-black with a little of BILLY's teal in it; panels one step lighter; one cream light */
+.work{--ground:#0c1013;--panel:#151a1d;--cream:255,243,219;background:var(--ground);overflow:clip;color:#f6efe0;padding:clamp(36px,3.8vw,56px) 0 clamp(64px,8vw,120px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .work-in{width:var(--c);margin:0 auto}
-.work h2{font:500 clamp(28px,3.4vw,40px)/1.05 "DM Sans",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 clamp(16px,2vw,24px)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(16px,2vw,24px)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);--glow-r:420px;--glow-w:1.5px;--mx:-999px;--my:-999px}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{display:block;color:inherit;text-decoration:none}
-.thumb{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:8px;background:repeating-linear-gradient(135deg,#e6e1d8 0 12px,#ece8e1 12px 24px);display:grid;place-items:center;color:#7d8a8f;font-size:14px}
-.card h3{font-size:17px;font-weight:500;margin:12px 0 2px}
-.card p{margin:0;color:#5b6b71;font-size:15px}
+/* each project is a panel; its artwork sits inset, its title under it */
+.card{position:relative;z-index:1;display:block;padding:clamp(8px,.8vw,12px);border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(var(--cream),.07);color:inherit;text-decoration:none;--mx:-999px;--my:-999px}
+.thumb{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:8px;background:repeating-linear-gradient(135deg,#1b2124 0 12px,#1f2629 12px 24px);display:grid;place-items:center;color:#8b979b;font-size:14px}
+.card h3{display:flex;align-items:baseline;gap:8px;font-size:17px;font-weight:500;margin:14px 8px 2px}
+.card p{margin:0 8px 8px;color:#9ba6a9;font-size:15px}
 .thumb .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
 .thumb .mark{position:absolute;left:50%;top:51.3%;width:31.1%;height:auto;translate:-50% -50%;pointer-events:none}
-.card{--mx:50%;--my:50%}
-/* hover: the thumb lifts off a navy block cut at BILLY's extrusion angle, and a light follows the cursor across it */
-.thumb{transition:translate .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
-.thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,248,240,.42) 0,rgba(255,248,240,.12) 22%,transparent 48%);mix-blend-mode:soft-light}
-.card:hover .thumb,.card:focus-visible .thumb{translate:-7px -12px;box-shadow:7px 12px 0 #003f54}
-.card:hover .thumb::after{opacity:1}
-.card:hover .thumb .media{scale:1.035}
-/* edge glow: one lamp for the whole grid. Each thumbnail's border is a thin window onto the same light, so it slides
-   from one card to the next and starts catching as the cursor comes down from BILLY. The mask keeps it off the artwork.
-   Hot coral at the cursor, fading through BILLY's peach (white would vanish into the cream page). --glow-r is its reach, --glow-w the border's thickness. */
-.grid{--glow-r:380px;--glow-w:3px}
-.thumb::before{content:"";position:absolute;inset:0;z-index:2;padding:var(--glow-w);border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(circle var(--glow-r) at var(--mx) var(--my),#f4552a 0,#f26f45 30%,rgba(240,140,104,.75) 58%,rgba(240,140,104,0) 100%);
+.card:hover .thumb .media{scale:1.025}
+/* one lamp for the whole grid: every panel's border is a thin window onto the same light, so it slides from one
+   panel to the next, and a soft spill of it shows in the gutters behind them. The mask keeps it to the border.
+   --glow-r is its reach, --glow-w the border's thickness. */
+.grid::before,.card::before{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .4s}
+.grid::before{inset:-300px;z-index:0;background:radial-gradient(circle 300px at calc(var(--mx) + 300px) calc(var(--my) + 300px),rgba(var(--cream),.26),rgba(var(--cream),.08) 50%,transparent)}
+.card::before{inset:0;z-index:2;padding:var(--glow-w);border-radius:inherit;
+  background:radial-gradient(circle var(--glow-r) at var(--mx) var(--my),rgb(var(--cream)) 0,rgba(var(--cream),.85) 38%,rgba(var(--cream),.3) 70%,rgba(var(--cream),0) 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.grid.lit .thumb::before{opacity:1}
+.grid.lit::before,.grid.lit .card::before{opacity:1}
 /* stills get a slow camera drift so they feel alive beside the video */
 .thumb img.media{animation:drift 22s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-2%,1%)}}
-.card h3{display:flex;align-items:baseline;gap:8px}
-.go{display:inline-block;opacity:0;translate:-8px 0;transition:opacity .25s,translate .35s cubic-bezier(.22,1,.36,1);color:#da6a4b}
+.go{display:inline-block;opacity:0;translate:-8px 0;transition:opacity .25s,translate .35s cubic-bezier(.22,1,.36,1);color:#f0906c}
 .card:hover .go,.card:focus-visible .go{opacity:1;translate:0 0}
-@media (prefers-reduced-motion:reduce){.card:hover .thumb{translate:none}}
-.card:focus-visible{outline:2px solid #327990;outline-offset:4px;border-radius:10px}
+.card:focus-visible{outline:2px solid rgb(var(--cream));outline-offset:3px}
 </style>
 <section class="work" id="work">
   <div class="work-in">
@@ -695,7 +688,6 @@ render();
 .cur[data-mode=external] .cur__s{width:140px;margin-left:-70px}
 .cur[data-mode=case] .cur__i--eye,.cur[data-mode=external] .cur__i--arrow{display:block;opacity:1;transition-delay:80ms}
 .cur[data-mode=case] .cur__l,.cur[data-mode=external] .cur__l{opacity:1;transition-delay:80ms}
-.cur[data-conflict]{--cc:#00141b;--ct:#fff;--glow:rgba(0,20,27,.14)}
 .cur[data-pressed] .cur__s{scale:.84;filter:brightness(1.15)}
 @media (prefers-reduced-motion:reduce){.cur[data-pressed] .cur__s{scale:none}}
 </style>
@@ -762,22 +754,19 @@ if(fine.matches){
     cur.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;
     if(e.target.closest('.foot')){cur.classList.remove('on');return}   // contact section uses the normal system pointer
     cur.classList.add('on');
-    const m=modeFor(e.target);if(cur.dataset.mode!==m){cur.dataset.mode=m;curL.textContent=m==='external'?'Open site':'View case study'}
-    // white glow on teal and on the video; deep navy where white would vanish (off-white work section, solid nav bar)
-    const t=e.target;cur.toggleAttribute('data-conflict',!!((t.closest('.work')&&!t.closest('.thumb video, .thumb .mark, .thumb img'))||t.closest('.nav.solid')))},{passive:true});
+    const m=modeFor(e.target);if(cur.dataset.mode!==m){cur.dataset.mode=m;curL.textContent=m==='external'?'Open site':'View case study'}},{passive:true});
   document.documentElement.addEventListener('mouseleave',()=>cur.classList.remove('on'));
   addEventListener('pointerdown',()=>cur.setAttribute('data-pressed',''));
   addEventListener('pointerup',()=>cur.removeAttribute('data-pressed'));
   addEventListener('blur',()=>cur.classList.remove('on'));
 }
-// one light for every thumbnail: each card gets the cursor's position measured from its own corner, once per frame
-// (not background-attachment:fixed, which breaks while a thumb is lifted on hover)
+// one light for the whole grid: the grid and each panel get the cursor's position measured from their own corner, once per frame
 if(fine.matches){
-  const grid=document.getElementById('grid'),cards=[...grid.querySelectorAll('.card')].map(c=>[c,c.querySelector('.thumb')]);
+  const grid=document.getElementById('grid'),lit=[grid,...grid.querySelectorAll('.card')];
   let x=0,y=0,on=false,raf=0;
   const paint=()=>{raf=0;
-    const rs=cards.map(([,t])=>t.getBoundingClientRect());
-    cards.forEach(([c],i)=>{c.style.setProperty('--mx',(x-rs[i].left).toFixed(1)+'px');c.style.setProperty('--my',(y-rs[i].top).toFixed(1)+'px')});
+    const rs=lit.map(el=>el.getBoundingClientRect());
+    lit.forEach((el,i)=>{el.style.setProperty('--mx',(x-rs[i].left).toFixed(1)+'px');el.style.setProperty('--my',(y-rs[i].top).toFixed(1)+'px')});
     grid.classList.toggle('lit',on)};
   const ask=()=>{if(!raf)raf=requestAnimationFrame(paint)};
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;on=!e.target.closest('.foot');ask()},{passive:true});
