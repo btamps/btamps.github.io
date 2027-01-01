@@ -7,7 +7,8 @@ paint(saved);
 addEventListener('DOMContentLoaded',()=>{
   const b=document.getElementById('theme');if(!b)return;
   const sync=()=>b.setAttribute('aria-checked',String(root.dataset.theme!=='light'));sync();
-  b.addEventListener('click',()=>{
+  b.addEventListener('click',e=>{
+    if(e.detail)b.blur();   // a mouse click leaves no focus ring behind
     const t=root.dataset.theme==='light'?'dark':'light',go=()=>{paint(t);sync()};
     try{localStorage.setItem(KEY,t)}catch(e){}
     if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return go();
