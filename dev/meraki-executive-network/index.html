@@ -12,16 +12,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Inter:wght@400&display=swap" rel="stylesheet">
 <style>
-/* Meraki Executive Network: same dark ground, panels and white light as the homepage (dev/home-lettering.html) */
-:root{color-scheme:dark;--c:min(1440px,calc(100vw - 2*max(5vw,20px)));--ground:#0c1013;--panel:#151a1d;--line:rgba(255,243,219,.08);--text:#f6efe0;--muted:#a3adb0;--lamp:236,241,244;--mint:#4fd1a1}
+/* Meraki Executive Network. Layout and text colors after rachidcoutney.com/procurify_brand: full-bleed lead, title on a
+   rule, facts left and story right, then heading + two even columns of text over full-width work. Corners are 4px. */
+:root{color-scheme:dark;--c:min(1280px,calc(100vw - 2*clamp(20px,3vw,40px)));--gap:clamp(16px,2.4vw,30px);--r:4px;--ground:#0a0a0a;--panel:#141414;--line:rgba(224,224,224,.16);--text:#e0e0e0;--muted:#9ea3a7;--mint:#4fd1a1}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;background:var(--ground);color:var(--text);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--ground);color:var(--text);font:16px/1.45 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video,svg{display:block;max-width:100%}img{height:auto}
 a{color:inherit}
 .wrap{width:var(--c);margin-inline:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* nav */
-.nav{position:sticky;top:0;z-index:50;background:#0c1013;box-shadow:0 1px 0 rgba(255,243,219,.1)}
+.nav{position:sticky;top:0;z-index:50;background:var(--ground)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .nav a{text-decoration:none}
 .brand{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
@@ -32,42 +33,36 @@ a{color:inherit}
 .links{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);font-size:16px}
 .links a:not(.cta){padding:12px 0;opacity:.86;transition:opacity .2s}.links a:not(.cta):hover,.links a[aria-current]{opacity:1}
 .links a[aria-current]{box-shadow:inset 0 -8px 0 var(--ground),inset 0 -10px 0 currentColor}
-.cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:10px;background:linear-gradient(#f0693a,#d04815);color:#fff;font-weight:600;text-decoration:none;text-shadow:0 1px 1px rgba(92,24,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -2px 0 rgba(70,16,0,.28),0 1px 2px rgba(0,0,0,.45),0 8px 22px -6px rgba(240,96,47,.6);transition:filter .2s,translate .08s,box-shadow .12s}
+.cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--r);background:linear-gradient(#f0693a,#d04815);color:#fff;font-weight:600;text-decoration:none;text-shadow:0 1px 1px rgba(92,24,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -2px 0 rgba(70,16,0,.28),0 1px 2px rgba(0,0,0,.45),0 8px 22px -6px rgba(240,96,47,.6);transition:filter .2s,translate .08s,box-shadow .12s}
 .cta:hover{filter:brightness(1.07) saturate(1.04)}.cta:active{translate:0 1px;box-shadow:inset 0 2px 4px rgba(70,16,0,.5)}
-a:focus-visible{outline:2px solid #fff3db;outline-offset:4px;border-radius:6px}
+a:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:var(--r)}
 @media(max-width:760px){.links a:not(.cta):not([aria-current]){display:none}}
 @media(max-width:420px){.brand b{display:none}}
-/* panels: hairline edge, and a white light that follows the cursor along it */
-.p{position:relative;overflow:hidden;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);--mx:-999px;--my:-999px}
-.p::before{content:"";position:absolute;inset:0;z-index:3;padding:1.5px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(circle 420px at var(--mx) var(--my),rgba(var(--lamp),.8) 0,rgba(var(--lamp),.55) 34%,rgba(var(--lamp),.18) 70%,rgba(var(--lamp),0) 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.lit .p::before{opacity:1}
+.p{position:relative;overflow:hidden;border-radius:var(--r);background:var(--panel)}
 /* lead */
-.lead{margin-top:clamp(20px,2.4vw,32px);aspect-ratio:16/9;max-height:calc(100svh - 130px);width:100%}
-.lead video,.end-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lead{position:relative;overflow:hidden;width:100%;height:min(56.25vw,calc(100svh - 150px));min-height:240px;margin-top:clamp(0px,4vw,56px)}
+.lead video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lead svg{position:absolute;left:50%;top:50%;width:min(31%,44vh);translate:-50% -50%;color:#fff;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
-.toggle{position:absolute;right:16px;bottom:16px;z-index:4;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:rgba(12,16,19,.72);color:#fff;cursor:pointer}
+.toggle{position:absolute;right:16px;bottom:16px;z-index:4;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--r);background:rgba(10,10,10,.72);color:#fff;cursor:pointer}
 .toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* text */
-h1,h2{font-weight:500;letter-spacing:-.03em;text-wrap:balance;margin:0}
-h1{font-size:clamp(40px,5.6vw,80px);line-height:1}
-h2{font-size:clamp(30px,3.4vw,48px);line-height:1.08}
+h1,h2{font-weight:400;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,3.2vw,44px);line-height:1.2;position:relative;padding-left:30px}
+h1::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--text)}
+h2{font-size:clamp(26px,2.4vw,31px);line-height:1.35;margin-bottom:8px}
 p{margin:0}p+p{margin-top:1em}
-.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);padding:clamp(40px,5vw,72px) 0 0}
-.dek{font-size:clamp(21px,1.9vw,27px);line-height:1.35;font-weight:300;margin-top:.9em;max-width:32em}
-.intro .more{margin-top:1.4em;color:var(--muted);max-width:38em}
-.facts{margin:0;align-self:start;display:grid;gap:0}
-.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.facts div:last-child{border-bottom:1px solid var(--line)}
-.facts dt{color:var(--muted)}.facts dd{margin:0}
-.sec{padding-top:clamp(80px,10vw,150px)}
-.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px clamp(28px,4vw,64px);align-items:end;margin-bottom:clamp(28px,3vw,44px)}
-.head p{color:var(--muted)}
-.cap{color:var(--muted);font-size:15px;margin-top:12px}
-@media(max-width:820px){.intro,.head{grid-template-columns:minmax(0,1fr);align-items:start}}
-.g{display:grid;gap:clamp(12px,1.4vw,20px)}
-.g+.g,.p+.g,.g+.p{margin-top:clamp(12px,1.4vw,20px)}
+.title{padding-top:clamp(40px,5vw,76px)}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px var(--gap);padding-top:clamp(40px,5vw,72px)}
+.facts{margin:0;display:grid;gap:36px;align-content:start;font-size:13px;line-height:1.4}
+.facts dt{color:var(--muted);margin-bottom:8px}.facts dd{margin:0;font-weight:600}
+.story{max-width:44em}
+.sec{padding-top:clamp(72px,9vw,128px)}
+/* heading, then two even columns of text */
+.head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);margin-bottom:clamp(28px,3.6vw,48px)}
+.head h2{grid-column:1/-1}.head p{margin:0;max-width:36em}
+@media(max-width:700px){.intro,.head{grid-template-columns:minmax(0,1fr)}.head p+p{margin-top:1em}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--gap)}}
+.g{display:grid;gap:var(--gap)}
+.g+.g,.p+.g,.g+.p,.tile+.g{margin-top:var(--gap)}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.g2{grid-template-columns:minmax(0,1fr)}}
@@ -92,8 +87,8 @@ p{margin:0}p+p{margin-top:1em}
 .sizes figure{margin:0;display:grid;justify-items:center;gap:12px;font-size:13px;color:var(--muted)}
 .sizes svg{color:#fff}
 .pad{padding:clamp(20px,2.2vw,32px)}
-.stack{display:grid;gap:clamp(12px,1.4vw,20px);grid-template-rows:1fr auto}@media(max-width:640px){.stack{grid-template-rows:auto}.sizes{gap:16px}.sizes figure:first-child svg{width:96px;height:96px}.sizes figure:first-child figcaption{font-size:0}.sizes figure:first-child figcaption::after{content:'96px';font-size:13px}}
-.pad h3,.h3{margin:0 0 6px;font-size:19px;font-weight:500;letter-spacing:-.01em}.pad p{color:var(--muted);font-size:16px}
+.stack{display:grid;gap:var(--gap);grid-template-rows:1fr auto}@media(max-width:640px){.stack{grid-template-rows:auto}.sizes{gap:16px}.sizes figure:first-child svg{width:96px;height:96px}.sizes figure:first-child figcaption{font-size:0}.sizes figure:first-child figcaption::after{content:'96px';font-size:13px}}
+.pad h3{margin:0 0 4px;font-size:16px;font-weight:700}
 /* city lockups */
 .city{display:grid;justify-items:center;text-align:center;gap:6px;padding:clamp(40px,5vw,76px) 20px;font-family:"Bricolage Grotesque",sans-serif}
 .city svg{width:clamp(110px,13vw,180px);height:auto;margin-bottom:22px}
@@ -101,34 +96,29 @@ p{margin:0}p+p{margin-top:1em}
 .sf{background:#0d1130;color:#fff;--m1:#4fd1a1;--m2:#fff}.sf span{color:#4fd1a1}
 .ldn{background:#b7bdf7;color:#0d1130;--m1:#0d1130;--m2:#0d1130}
 /* colour */
-.sw{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(120px,12vw,170px);padding:16px;font-size:14px;line-height:1.35}
+.sw{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(120px,13vw,190px);padding:16px;font-size:14px;line-height:1.35}
 .sw b{font-weight:500;font-size:16px}
 .g6{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:820px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .type{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)}.type .aa{font-size:clamp(64px,8vw,116px);line-height:1;letter-spacing:-.04em}
-.tile{margin:0}.tile figcaption{padding:14px 4px 0;font-size:16px}.tile figcaption span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
+.tile{margin:0}.tile figcaption{padding-top:18px}
 .tile img{width:100%}
 /* device frames */
 .stage{background:#232b5c;padding:clamp(20px,4.5vw,76px) clamp(16px,5vw,90px) 0;display:grid;justify-items:center}
-.browser{width:100%;border-radius:12px 12px 0 0;overflow:hidden;background:#1b2148;box-shadow:0 30px 70px rgba(3,5,22,.5)}
+.browser{width:100%;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:#1b2148;box-shadow:0 30px 70px rgba(3,5,22,.5)}
 .browser::before{content:"";display:block;height:clamp(18px,2.4vw,34px);background:radial-gradient(circle at 20px 50%,#5b649c 4px,transparent 4.5px),radial-gradient(circle at 36px 50%,#5b649c 4px,transparent 4.5px),radial-gradient(circle at 52px 50%,#5b649c 4px,transparent 4.5px)}
 .phone{position:absolute;right:clamp(14px,4vw,64px);bottom:clamp(-56px,-3vw,-16px);width:clamp(96px,19vw,280px);padding:clamp(4px,.6vw,9px);border-radius:clamp(16px,2.6vw,38px);background:#3a437e;box-shadow:0 24px 60px rgba(3,5,22,.6)}
 .phone img{border-radius:clamp(12px,2.1vw,30px)}
 .mail{display:grid;place-items:start center;background:#b7bdf7;padding:clamp(24px,4vw,60px) 24px 0;max-height:740px}
-.mail img{width:min(100%,460px);border-radius:14px 14px 0 0;box-shadow:0 24px 60px rgba(13,17,48,.35)}
+.mail img{width:min(100%,460px);border-radius:var(--r) var(--r) 0 0;box-shadow:0 24px 60px rgba(13,17,48,.35)}
+.inv2{width:min(100%,460px);height:100%;min-height:620px;overflow:hidden;border-radius:0 0 var(--r) var(--r);display:flex;align-items:flex-end;margin-top:calc(-1*clamp(24px,4vw,60px));margin-bottom:clamp(24px,4vw,60px)}.inv2 img{border-radius:0}
 .scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#56618f transparent}
 .scroller img{width:100%;min-width:820px;max-width:none}
 /* end */
-.end-art{min-height:clamp(380px,42vw,620px);display:grid;place-items:center;text-align:center;padding:24px}
-.end-art::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,16,40,.25),rgba(12,16,40,.62))}
-.end-art div{position:relative;z-index:2;max-width:22em}.end-art p{margin-top:14px;font-size:18px;color:#f1ecf5}
-.pager{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:clamp(48px,6vw,88px) 0}
-.pager a{text-decoration:none;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em}.pager a span{display:block;font-size:15px;color:var(--muted);letter-spacing:0}.pager a:last-child{text-align:right;margin-left:auto}
-.pager a:hover{color:#fff}.foot{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;color:var(--muted);font-size:14px}.foot nav{display:flex;gap:18px}.foot a{text-decoration:none}.foot a:hover{color:#fff}
-/* cursor: same dot as the homepage */
-@media (hover:hover) and (pointer:fine){html.has-cursor,html.has-cursor *{cursor:none!important}}
-.cur{position:fixed;left:-12px;top:-12px;z-index:100;width:24px;height:24px;border-radius:50%;background:#f5f7f8;box-shadow:0 0 22px 8px rgba(236,241,244,.14);pointer-events:none;opacity:0;transition:opacity .2s}
-.cur.on{opacity:1}.cur i{position:absolute;inset:0;border-radius:50%;background:inherit}
-.cur.link{background:rgba(245,247,248,.3)}.cur.link i{display:none}.cur.link{scale:1.6}
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);padding:clamp(72px,9vw,128px) 0 clamp(56px,7vw,96px)}
+.next a{text-decoration:none}.next h2{margin-bottom:18px}.next .p{aspect-ratio:2}.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.8,.2,1)}.next a:hover img{scale:1.03}
+.next a>span{display:block;padding-top:14px}
+@media(max-width:640px){.next h2{font-size:21px}.mail{max-height:520px}.mail+.mail{display:none}.type{gap:22px}.type .aa{flex:none}}
+.foot{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;color:var(--muted);font-size:14px}.foot nav{display:flex;gap:18px}.foot a{text-decoration:none}.foot a:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -137,58 +127,56 @@ p{margin:0}p+p{margin-top:1em}
   <a class="brand" href="../home-lettering.html" aria-label="Billy Tamplin, home"><span class="logo" aria-hidden="true"><i></i></span><b style="font-weight:500">Billy Tamplin</b></a>
   <nav class="links" aria-label="Main"><a href="../home-lettering.html#work" aria-current="true">Work</a><a href="https://billytamplin.com/#about">About</a><a href="https://billytamplin.com/resume/">Resume</a><a href="https://billytamplin.com/tools/">Tools</a><a class="cta" href="../home-lettering.html#contact">Let’s Talk</a></nav>
 </div></header>
-<main class="wrap" id="main">
-<div class="p lead"><video id="film" src="../meraki-executive-network.mp4" poster="img/poster.webp" muted loop playsinline preload="metadata" aria-label="San Francisco from the air: the Embarcadero and the Bay Bridge"></video><svg viewBox="10 6 577 595" aria-hidden="true" class="lead-mark"><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#fff"/></svg>
+<main>
+<div class="lead"><video id="film" src="../meraki-executive-network.mp4" poster="img/poster.webp" muted loop playsinline preload="metadata" aria-label="San Francisco from the air: the Embarcadero and the Bay Bridge"></video><svg viewBox="10 6 577 595" aria-hidden="true" class="lead-mark"><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#fff"/></svg>
 <button class="toggle" id="toggle" type="button" aria-label="Pause video"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path id="tp" d="M4 3h3.500v12H4zM10.500 3H14v12h-3.500z"/></svg></button></div>
 
+<div class="wrap">
+<div class="title"><h1>Meraki Executive Network</h1></div>
 <section class="intro">
-  <div><h1>Meraki Executive Network</h1>
-  <p class="dek">An event identity that connects leaders across the globe, and one bridge that holds it all together.</p>
-  <p class="more">Cisco Meraki’s Executive Network Summit brings technology leaders together to exchange ideas, build relationships and explore the future of networking. I designed one identity that runs from the first email to the gift in the hotel room, and that can travel from San Francisco to London.</p></div>
-  <dl class="facts"><div><dt>Client</dt><dd>Cisco Meraki</dd></div><div><dt>Role</dt><dd>Brand identity and campaign design</dd></div><div><dt>Cities</dt><dd>San Francisco and London</dd></div><div><dt>Deliverables</dt><dd>Logo, visual identity, landing page, email, event badges and welcome gifts</dd></div></dl>
+  <dl class="facts"><div><dt>Company</dt><dd>Cisco Meraki</dd></div><div><dt>Role</dt><dd>Logo design<br>Visual identity<br>Landing page<br>Email campaign<br>Badges and gifts</dd></div><div><dt>Cities</dt><dd>San Francisco<br>London</dd></div></dl>
+  <div class="story"><p>Cisco Meraki’s Executive Network Summit brings technology leaders together to exchange ideas, build relationships and explore the future of networking.</p><p>I designed one identity that runs from the first email to the gift in the hotel room, and that can travel from San Francisco to London. At its center is a bridge rising out of a globe: a simple picture of leaders, connected.</p></div>
 </section>
 
-<section class="sec"><div class="head"><h2>Nine nouns, then two</h2><p>I listed the nouns that describe the Summit and drew each one as a simple symbol. Two of them said the most together: a globe for reach, a bridge for connection.</p></div>
+<section class="sec"><div class="head"><h2>Nine nouns, then two</h2><p>I listed the nouns that describe the Summit and drew each one as a simple symbol, from reach and connection to leadership and a sense of place.</p><p>Two of them said the most together: a globe for reach and a bridge for connection. Combining them gave the event one clear idea to build on.</p></div>
   <ul class="p nouns"><li class=pick><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 52.2667" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M50.1333 26.1333C50.1333 39.3882 39.3882 50.1333 26.1333 50.1333C12.8785 50.1333 2.13333 39.3882 2.13333 26.1333C2.13333 12.8785 12.8785 2.13333 26.1333 2.13333C39.3882 2.13333 50.1333 12.8785 50.1333 26.1333Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M36.8 26.1333C36.8 39.3882 32.0244 50.1333 26.1333 50.1333C20.2423 50.1333 15.4667 39.3882 15.4667 26.1333C15.4667 12.8785 20.2423 2.13333 26.1333 2.13333C32.0244 2.13333 36.8 12.8785 36.8 26.1333Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2.13333 26.1333H50.1333M6.4 14.1333H45.8667M6.4 38.1333H45.8667" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>Globe</b><i>Global reach</i></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 52.2667" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M31.4667 7.46667C31.4667 10.4122 29.0789 12.8 26.1333 12.8C23.1878 12.8 20.8 10.4122 20.8 7.46667C20.8 4.52115 23.1878 2.13333 26.1333 2.13333C29.0789 2.13333 31.4667 4.52115 31.4667 7.46667Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.8 44.8C12.8 47.7455 10.4122 50.1333 7.46667 50.1333C4.52115 50.1333 2.13333 47.7455 2.13333 44.8C2.13333 41.8545 4.52115 39.4667 7.46667 39.4667C10.4122 39.4667 12.8 41.8545 12.8 44.8Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M50.1333 44.8C50.1333 47.7455 47.7455 50.1333 44.8 50.1333C41.8545 50.1333 39.4667 47.7455 39.4667 44.8C39.4667 41.8545 41.8545 39.4667 44.8 39.4667C47.7455 39.4667 50.1333 41.8545 50.1333 44.8Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M26.1333 12.8V26.1333M26.1333 26.1333L11.2 40.5333M26.1333 26.1333L41.0667 40.5333" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>Network</b><i>Connectivity</i></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 46.9333" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.13333 44.8H50.1333M7.46667 44.8V20.8H18.1333V44.8V2.13333H31.4667V44.8V12.8H44.8V44.8" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>Cityscape</b><i>Sense of place</i></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 44.2667" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M26.1333 10.1333C26.1333 14.5516 22.5516 18.1333 18.1333 18.1333C13.7151 18.1333 10.1333 14.5516 10.1333 10.1333C10.1333 5.71506 13.7151 2.13333 18.1333 2.13333C22.5516 2.13333 26.1333 5.71506 26.1333 10.1333Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2.13333 42.1333C2.13333 33.3333 9.33333 26.1333 18.1333 26.1333C26.9333 26.1333 34.1333 33.3333 34.1333 42.1333" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M45.8667 12.8C45.8667 16.3346 43.0013 19.2 39.4667 19.2C35.932 19.2 33.0667 16.3346 33.0667 12.8C33.0667 9.26538 35.932 6.4 39.4667 6.4C43.0013 6.4 45.8667 9.26538 45.8667 12.8Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M35.7333 26.9333C43.7333 28 50.1333 33.8667 50.1333 42.1333" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>People</b><i>Community</i></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 46.9333 46.9333" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.13333 2.13333C2.13333 23.4667 23.4667 23.4667 23.4667 44.8M23.4667 44.8C23.4667 23.4667 44.8 23.4667 44.8 2.13333M23.4667 44.8V2.13333" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>Convergence</b><i>Shared perspectives</i></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 41.6" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.13334 39.4667L20.8 2.13334L31.4667 20.8L36.8 12.8L50.1333 39.4667H2.13334Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>Summit</b><i>Leadership</i></li><li class=pick><svg aria-hidden="true" focusable="false" viewBox="0 0 57.6 36.2667" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.13333 28.8H55.4667M15.4667 34.1333V2.13333M42.1333 34.1333V2.13333M2.13333 10.1333C10.1333 10.1333 10.1333 23.4667 15.4667 23.4667M55.4667 10.1333C47.4667 10.1333 47.4667 23.4667 42.1333 23.4667M15.4667 4.8C20.8 20.8 36.8 20.8 42.1333 4.8M23.4667 15.4667V28.8M34.1333 15.4667V28.8" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>Bridge</b><i>Connection</i></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 52.2668" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M34.1311 25.8034C34.1311 30.2217 30.5494 33.8034 26.1311 33.8034C21.7128 33.8034 18.1311 30.2217 18.1311 25.8034C18.1311 21.3851 21.7128 17.8034 26.1311 17.8034C30.5494 17.8034 34.1311 21.3851 34.1311 25.8034Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M45.8644 12.4701C42.5897 7.74117 37.7256 4.34562 32.1577 2.90177C26.5898 1.45791 20.6885 2.0618 15.5285 4.60345C10.3684 7.1451 6.29285 11.4555 4.04386 16.7496C1.79486 22.0438 1.52207 27.9696 3.27516 33.448C5.02825 38.9264 8.6906 43.5929 13.5953 46.5979C18.5 49.6029 24.3209 50.7464 29.9979 49.8202C35.6748 48.894 40.8304 45.9597 44.5257 41.5516C48.2209 37.1436 50.2101 31.5549 50.1311 25.8034" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M46.3977 15.1368C48.4596 15.1368 50.1311 13.4653 50.1311 11.4034C50.1311 9.34156 48.4596 7.67009 46.3977 7.67009C44.3359 7.67009 42.6644 9.34156 42.6644 11.4034C42.6644 13.4653 44.3359 15.1368 46.3977 15.1368Z" fill="currentColor" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>Orbit</b><i>Ecosystem</i></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 49.6" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.13333 39.4667H50.1333M12.8 47.4667H39.4667M12.8 39.4667C12.8 35.9304 14.2048 32.5391 16.7052 30.0386C19.2057 27.5381 22.5971 26.1333 26.1333 26.1333C29.6696 26.1333 33.0609 27.5381 35.5614 30.0386C38.0619 32.5391 39.4667 35.9304 39.4667 39.4667M26.1333 2.13333V12.8M7.46667 15.4667L12.8 20.8M44.8 15.4667L39.4667 20.8" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><b>Horizon</b><i>Future possibilities</i></li></ul>
-  <div class="p sum" style="margin-top:clamp(12px,1.4vw,20px)"><figure><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 52.2667" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M50.1333 26.1333C50.1333 39.3882 39.3882 50.1333 26.1333 50.1333C12.8785 50.1333 2.13333 39.3882 2.13333 26.1333C2.13333 12.8785 12.8785 2.13333 26.1333 2.13333C39.3882 2.13333 50.1333 12.8785 50.1333 26.1333Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M36.8 26.1333C36.8 39.3882 32.0244 50.1333 26.1333 50.1333C20.2423 50.1333 15.4667 39.3882 15.4667 26.1333C15.4667 12.8785 20.2423 2.13333 26.1333 2.13333C32.0244 2.13333 36.8 12.8785 36.8 26.1333Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2.13333 26.1333H50.1333M6.4 14.1333H45.8667M6.4 38.1333H45.8667" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><figcaption>Globe</figcaption></figure><span aria-hidden="true">+</span><figure><svg aria-hidden="true" focusable="false" viewBox="0 0 57.6 36.2667" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.13333 28.8H55.4667M15.4667 34.1333V2.13333M42.1333 34.1333V2.13333M2.13333 10.1333C10.1333 10.1333 10.1333 23.4667 15.4667 23.4667M55.4667 10.1333C47.4667 10.1333 47.4667 23.4667 42.1333 23.4667M15.4667 4.8C20.8 20.8 36.8 20.8 42.1333 4.8M23.4667 15.4667V28.8M34.1333 15.4667V28.8" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><figcaption>Bridge</figcaption></figure><span class="eq" aria-hidden="true">=</span><figure class="whole"><svg viewBox="10 6 577 595" aria-hidden="true" ><use href="#mk-globe" fill="var(--m2,currentColor)"/><use href="#mk-bridge" fill="var(--m1,currentColor)"/></svg><figcaption>Executive Network</figcaption></figure></div>
+  <div class="p sum" style="margin-top:var(--gap)"><figure><svg aria-hidden="true" focusable="false" viewBox="0 0 52.2667 52.2667" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M50.1333 26.1333C50.1333 39.3882 39.3882 50.1333 26.1333 50.1333C12.8785 50.1333 2.13333 39.3882 2.13333 26.1333C2.13333 12.8785 12.8785 2.13333 26.1333 2.13333C39.3882 2.13333 50.1333 12.8785 50.1333 26.1333Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M36.8 26.1333C36.8 39.3882 32.0244 50.1333 26.1333 50.1333C20.2423 50.1333 15.4667 39.3882 15.4667 26.1333C15.4667 12.8785 20.2423 2.13333 26.1333 2.13333C32.0244 2.13333 36.8 12.8785 36.8 26.1333Z" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2.13333 26.1333H50.1333M6.4 14.1333H45.8667M6.4 38.1333H45.8667" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><figcaption>Globe</figcaption></figure><span aria-hidden="true">+</span><figure><svg aria-hidden="true" focusable="false" viewBox="0 0 57.6 36.2667" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.13333 28.8H55.4667M15.4667 34.1333V2.13333M42.1333 34.1333V2.13333M2.13333 10.1333C10.1333 10.1333 10.1333 23.4667 15.4667 23.4667M55.4667 10.1333C47.4667 10.1333 47.4667 23.4667 42.1333 23.4667M15.4667 4.8C20.8 20.8 36.8 20.8 42.1333 4.8M23.4667 15.4667V28.8M34.1333 15.4667V28.8" stroke-width="4.26667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg><figcaption>Bridge</figcaption></figure><span class="eq" aria-hidden="true">=</span><figure class="whole"><svg viewBox="10 6 577 595" aria-hidden="true" ><use href="#mk-globe" fill="var(--m2,currentColor)"/><use href="#mk-bridge" fill="var(--m1,currentColor)"/></svg><figcaption>Executive Network</figcaption></figure></div>
 </section>
 
-<section class="sec"><div class="head"><h2>A bridge that rises out of the globe</h2><p>Two towers stand on the horizon line and the cables fall to either side. Below, the globe’s meridians carry the same curves. One stroke weight runs through all of it.</p></div>
+<section class="sec"><div class="head"><h2>A bridge that rises out of the globe</h2><p>Two towers stand on the horizon line and the cables fall to either side. Below, the globe’s meridians carry the same curves.</p><p>One stroke weight runs through all of it. With no fine detail, the mark prints, embroiders and engraves cleanly, and holds up on a badge, a luggage tag or a browser tab.</p></div>
   <div class="g g2"><div class="p build"><svg viewBox="-30 -30 657 670" role="img" aria-label="The mark with its construction lines: a circle, a centre line, two tower lines and the horizon"><g class="gl"><path d="M-10 329H607M298.500-16V622M15 312a283.500 283.500 0 0 1 567 0a283.500 283.500 0 0 1-567 0M233.500-16V329M363.500-16V329M-10 11H607M-10 596H607"/></g><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg></div>
-  <div class="stack"><div class="p sizes"><figure><svg viewBox="10 6 577 595" aria-hidden="true" width=128 height=128><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg><figcaption>128px</figcaption></figure><figure><svg viewBox="10 6 577 595" aria-hidden="true" width=72 height=72><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg><figcaption>72px</figcaption></figure><figure><svg viewBox="10 6 577 595" aria-hidden="true" width=44 height=44><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg><figcaption>44px</figcaption></figure><figure><svg viewBox="10 6 577 595" aria-hidden="true" width=28 height=28><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg><figcaption>28px</figcaption></figure></div>
-  <div class="p pad"><h3>Built to shrink</h3><p>It has to work on a badge, a luggage tag and a browser tab. With a single weight and no fine detail, it prints, embroiders and engraves cleanly.</p></div></div></div>
+  <div class="p sizes" style="align-content:center"><figure><svg viewBox="10 6 577 595" aria-hidden="true" width=128 height=128><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg><figcaption>128px</figcaption></figure><figure><svg viewBox="10 6 577 595" aria-hidden="true" width=72 height=72><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg><figcaption>72px</figcaption></figure><figure><svg viewBox="10 6 577 595" aria-hidden="true" width=44 height=44><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg><figcaption>44px</figcaption></figure><figure><svg viewBox="10 6 577 595" aria-hidden="true" width=28 height=28><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#4fd1a1"/></svg><figcaption>28px</figcaption></figure></div></div>
 </section>
 
-<section class="sec"><div class="head"><h2>One identity, two cities</h2><p>San Francisco and London share the same mark, type and layouts. Color tells them apart, so the next city only needs a new palette.</p></div>
+<section class="sec"><div class="head"><h2>One identity, two cities</h2><p>San Francisco and London share the same mark, type and layouts. Color tells them apart, so the next city only needs a new palette.</p><p>Four patterns come straight from the mark and the idea behind it. They add energy to badges, gifts and email without competing with the logo.</p></div>
   <div class="g g2"><div class="p city sf"><svg viewBox="10 6 577 595" aria-hidden="true" ><use href="#mk-globe" fill="var(--m2,currentColor)"/><use href="#mk-bridge" fill="var(--m1,currentColor)"/></svg><b>Executive Network Summit</b><span>San Francisco</span></div><div class="p city ldn"><svg viewBox="10 6 577 595" aria-hidden="true" ><use href="#mk-globe" fill="var(--m2,currentColor)"/><use href="#mk-bridge" fill="var(--m1,currentColor)"/></svg><b>Executive Network Summit</b><span>London</span></div></div>
   <div class="g g6"><div class="p sw" style="background:#0d1130;color:#fff"><b>Ink</b>#0D1130</div><div class="p sw" style="background:#1b2148;color:#fff"><b>Navy</b>#1B2148</div><div class="p sw" style="background:#4fd1a1;color:#0d1130"><b>Mint</b>#4FD1A1</div><div class="p sw" style="background:#137a4e;color:#fff"><b>Deep mint</b>#137A4E</div><div class="p sw" style="background:#f4f5f0;color:#0d1130"><b>Paper</b>#F4F5F0</div><div class="p sw" style="background:#b7bdf7;color:#0d1130"><b>Lavender</b>#B7BDF7</div></div>
   <div class="g g2"><div class="p pad type"><span class="aa" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800" aria-hidden="true">Aa</span><div><h3>Bricolage Grotesque</h3><p>Headlines and names, set tight</p></div></div><div class="p pad type"><span class="aa" style="font-family:Inter,sans-serif" aria-hidden="true">Aa</span><div><h3>Inter</h3><p>Body copy, interface and badge details</p></div></div></div>
-  <div class="g g4"><figure class="tile"><div class="p"><img src="img/pattern-meridian.webp" width="831" height="347" alt="Meridian pattern" loading=lazy decoding="async"></div><figcaption>Meridian<span>The globe’s curves, repeated</span></figcaption></figure><figure class="tile"><div class="p"><img src="img/pattern-route.webp" width="830" height="347" alt="Route pattern" loading=lazy decoding="async"></div><figcaption>Route<span>The network between people</span></figcaption></figure><figure class="tile"><div class="p"><img src="img/pattern-horizon.webp" width="831" height="347" alt="Horizon pattern" loading=lazy decoding="async"></div><figcaption>Horizon<span>The line the bridge stands on</span></figcaption></figure><figure class="tile"><div class="p"><img src="img/pattern-spark.webp" width="830" height="347" alt="Spark pattern" loading=lazy decoding="async"></div><figcaption>Spark<span>For welcome and thank you</span></figcaption></figure></div>
+  <div class="g g4"><figure class="tile"><div class="p"><img src="img/pattern-meridian.webp" width="747" height="275" alt="Meridian pattern" loading=lazy decoding="async"></div><figcaption><b>Meridian/</b> The globe’s curves, repeated</figcaption></figure><figure class="tile"><div class="p"><img src="img/pattern-route.webp" width="746" height="275" alt="Route pattern" loading=lazy decoding="async"></div><figcaption><b>Route/</b> The network between people</figcaption></figure><figure class="tile"><div class="p"><img src="img/pattern-horizon.webp" width="747" height="275" alt="Horizon pattern" loading=lazy decoding="async"></div><figcaption><b>Horizon/</b> The line the bridge stands on</figcaption></figure><figure class="tile"><div class="p"><img src="img/pattern-spark.webp" width="746" height="275" alt="Spark pattern" loading=lazy decoding="async"></div><figcaption><b>Spark/</b> For welcome and thank you</figcaption></figure></div>
 </section>
 
-<section class="sec"><div class="head"><h2>A landing page that feels like an invitation</h2><p>Big type sets the occasion, then the page gets practical: agenda, venues, travel and common questions, with registration always in reach.</p></div>
+<section class="sec"><div class="head"><h2>A landing page that feels like an invitation</h2><p>Big type and a view of the Bay at dusk set the occasion before anyone reads a detail.</p><p>Then the page gets practical: agenda, venues, travel and common questions, with registration always in reach on desktop and phone.</p></div>
   <div style="position:relative;margin-bottom:clamp(36px,5vw,92px)"><div class="p stage"><div class="browser"><img src="img/landing.webp" width="2304" height="1632" alt="The Executive Summit landing page: large headline, Claim your seat and See the agenda buttons, and the Bay Bridge at dusk" loading=lazy decoding="async"></div></div><div class="phone"><img src="img/landing-phone.webp" width="780" height="1640" alt="The same landing page on a phone" loading=lazy decoding="async"></div></div>
-  <figure class="tile"><div class="p"><img src="img/map.webp" width="1542" height="798" alt="Illustrated map of the Bay linking Cavallo Point in Sausalito and Meraki HQ in San Francisco by shuttle" loading=lazy decoding="async"></div><figcaption>Two venues, one bridge apart<span>An illustrated Bay map shows the shuttle route between Cavallo Point and Meraki HQ.</span></figcaption></figure>
+  <figure class="tile"><div class="p"><img src="img/map.webp" width="1542" height="798" alt="Illustrated map of the Bay linking Cavallo Point in Sausalito and Meraki HQ in San Francisco by shuttle" loading=lazy decoding="async"></div><figcaption><b>Two venues, one bridge apart/</b> An illustrated map of the Bay shows the shuttle route between Cavallo Point and Meraki HQ.</figcaption></figure>
 </section>
 
-<section class="sec"><div class="head"><h2>Five emails, one conversation</h2><p>Every message shares a header, a headline block and a footer. The color shifts with each stage, so guests know where they are at a glance.</p></div>
+<section class="sec"><div class="head"><h2>Five emails, one conversation</h2><p>Every message shares a header, a headline block and a footer. The color shifts with each stage, so guests know where they are at a glance.</p><p>The invitation does the heavy lifting. It opens with the guest’s name, then answers what an executive checks first: when, where and who pays for travel.</p></div>
   <div class="p scroller" tabindex="0" role="region" aria-label="Email sequence, scrolls sideways on small screens"><img src="img/emails.webp" width="2678" height="996" alt="Five emails in order: Save the date, You’re invited, You’re in, See you Monday and Thank you" loading=lazy decoding="async"></div>
-  <div class="g g2"><div class="p mail"><img src="img/invitation.webp" width="1024" height="2792" alt="The full invitation email, with dates, venues, travel details and an Accept your invitation button" loading=lazy decoding="async"></div><div class="p pad" style="display:grid;align-content:end"><h3 style="font-size:clamp(22px,2.2vw,32px);line-height:1.2;letter-spacing:-.02em;margin-bottom:14px">The invitation does the heavy lifting</h3><p>It opens with the guest’s name, then answers the three things an executive checks first: when, where and who pays for travel. Everything else can wait until they scroll.</p></div></div>
+  <div class="g g2"><div class="p mail"><img src="img/invitation.webp" width="1024" height="2792" alt="The full invitation email, with dates, venues, travel details and an Accept your invitation button" loading=lazy decoding="async"></div><div class="p mail" style="background:#4fd1a1"><div class="inv2"><img src="img/invitation.webp" width="1024" height="2792" alt="The lower half of the invitation, with what to expect at the Summit" loading=lazy decoding="async"></div></div></div>
 </section>
 
-<section class="sec"><div class="head"><h2>First names first</h2><p>At 4 × 6 inches, the first name reads from across a room. The band at the bottom says who’s who, and the back is a pocket agenda.</p></div>
+<section class="sec"><div class="head"><h2>First names first</h2><p>At 4 × 6 inches, the first name reads from across a room, which makes it easier to start a conversation.</p><p>The band at the bottom says who’s who: mint for members, white for speakers, lavender for the Meraki team. The back is a pocket agenda.</p></div>
   <div class="p scroller" tabindex="0" role="region" aria-label="Event badges, scrolls sideways on small screens"><img src="img/badges.webp" width="2760" height="1302" alt="Three lanyard badges for a member, a speaker and the Meraki team, and a badge back with the Day 2 agenda" loading=lazy decoding="async"></div>
 </section>
 
-<section class="sec"><div class="head"><h2>Things guests will actually keep</h2><p>A small kit for each hotel room. The mark stays quiet on everyday pieces, so guests can keep using them after the Summit.</p></div>
-  <div class="g g3" style="row-gap:36px"><figure class="tile"><div class="p"><img src="img/gift-box.webp" width="883" height="640" alt="Welcome box" loading=lazy decoding="async"></div><figcaption>Welcome box<span>Rigid box, mint band, seal sticker</span></figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-tote.webp" width="883" height="640" alt="Canvas tote" loading=lazy decoding="async"></div><figcaption>Canvas tote<span>Natural canvas, two-color print</span></figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-notebook.webp" width="883" height="640" alt="Field notes" loading=lazy decoding="async"></div><figcaption>Field notes<span>Dot-grid cover, mint elastic</span></figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-bottle.webp" width="883" height="640" alt="Insulated bottle" loading=lazy decoding="async"></div><figcaption>Insulated bottle<span>Powder-coat mint, engraved mark</span></figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-tag.webp" width="883" height="640" alt="Luggage tag" loading=lazy decoding="async"></div><figcaption>Luggage tag<span>Leather with an engraved name</span></figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-card.webp" width="883" height="640" alt="Welcome card" loading=lazy decoding="async"></div><figcaption>Welcome card<span>Left in each room with shuttle times</span></figcaption></figure></div>
+<section class="sec"><div class="head"><h2>Things guests will actually keep</h2><p>A small kit for each hotel room, built from everyday pieces: a tote, a notebook, a bottle and a luggage tag.</p><p>The mark stays quiet on each one, so guests can keep using them after the Summit.</p></div>
+  <div class="g g3" style="row-gap:48px"><figure class="tile"><div class="p"><img src="img/gift-box.webp" width="883" height="640" alt="Welcome box" loading=lazy decoding="async"></div><figcaption><b>Welcome box/</b> Rigid box, mint band, seal sticker</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-tote.webp" width="883" height="640" alt="Canvas tote" loading=lazy decoding="async"></div><figcaption><b>Canvas tote/</b> Natural canvas, two-color print</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-notebook.webp" width="883" height="640" alt="Field notes" loading=lazy decoding="async"></div><figcaption><b>Field notes/</b> Dot-grid cover, mint elastic</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-bottle.webp" width="883" height="640" alt="Insulated bottle" loading=lazy decoding="async"></div><figcaption><b>Insulated bottle/</b> Powder-coat mint, engraved mark</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-tag.webp" width="883" height="640" alt="Luggage tag" loading=lazy decoding="async"></div><figcaption><b>Luggage tag/</b> Leather with an engraved name</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-card.webp" width="883" height="640" alt="Welcome card" loading=lazy decoding="async"></div><figcaption><b>Welcome card/</b> Left in each room with shuttle times</figcaption></figure></div>
 </section>
 
-<section class="sec"><div class="p end-art"><img src="img/bay-bridge-dusk.webp" width="1920" height="1080" alt="" loading=lazy decoding="async"><div><h2>Connected by design</h2><p>One bridge links every touchpoint, from the first invitation to the last takeaway.</p></div></div></section>
-<nav class="pager" aria-label="More work"><a href="../home-lettering.html#work"><span>Back to</span>All work</a><a href="https://billytamplin.com/work/meraki/"><span>Next project</span>Cisco Meraki campaigns</a></nav>
+<nav class="next" aria-label="More work"><a href="../home-lettering.html#work"><h2>All work</h2><div class="p"><img src="img/homepage.webp" alt="" loading="lazy"></div><span>Back to the homepage</span></a><a href="https://billytamplin.com/work/meraki/"><h2>Next project</h2><div class="p"><img src="../../images/meraki.jpg" alt="" loading="lazy"></div><span>Cisco Meraki campaigns</span></a></nav>
 <footer class="foot"><span>© 2026 Billy Tamplin</span><nav aria-label="Footer"><a href="https://www.linkedin.com/in/btamps">LinkedIn</a><a href="https://billytamplin.com/resume/">Resume</a><a href="mailto:billytamplin@gmail.com">Email</a></nav></footer>
+</div>
 </main>
-<div class="cur" id="cur" aria-hidden="true"><i></i></div>
 <script>
 {
 const film=document.getElementById('film'),btn=document.getElementById('toggle'),tp=document.getElementById('tp');
@@ -197,16 +185,6 @@ let byUser=matchMedia('(prefers-reduced-motion: reduce)').matches;
 film.addEventListener('play',show);film.addEventListener('pause',show);
 btn.addEventListener('click',()=>{byUser=!film.paused;film.paused?film.play().catch(()=>{}):film.pause()});
 new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!byUser)film.play().catch(()=>{})}else film.pause()},{threshold:.15}).observe(film);show();
-// the white light: each panel near the screen gets the cursor's position from its own corner, once per frame
-if(matchMedia('(hover: hover) and (pointer: fine)').matches){
-  const root=document.documentElement,main=document.getElementById('main'),cur=document.getElementById('cur'),ps=[...document.querySelectorAll('.p')];root.classList.add('has-cursor');
-  let x=0,y=0,on=false,raf=0;
-  const paint=()=>{raf=0;const rs=ps.map(p=>p.getBoundingClientRect());ps.forEach((p,i)=>{const r=rs[i];if(r.bottom<-450||r.top>innerHeight+450)return;p.style.setProperty('--mx',(x-r.left).toFixed(1)+'px');p.style.setProperty('--my',(y-r.top).toFixed(1)+'px')});main.classList.toggle('lit',on)};
-  const ask=()=>{if(!raf)raf=requestAnimationFrame(paint)};
-  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;on=true;cur.style.translate=x+'px '+y+'px';cur.classList.add('on');cur.classList.toggle('link',!!e.target.closest('a,button'));ask()},{passive:true});
-  addEventListener('scroll',()=>{if(on)ask()},{passive:true});
-  root.addEventListener('mouseleave',()=>{on=false;cur.classList.remove('on');ask()});
-}
 }
 </script>
 </body>
