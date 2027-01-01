@@ -15,7 +15,10 @@ const set=o=>{
   if(o===nav.classList.contains('open'))return;
   if(o){const r=btn.getBoundingClientRect();x=r.right-22;y=r.top+r.height/2;menu.style.setProperty('--ox',x+'px');menu.style.setProperty('--oy',y+'px');light();menu.classList.add('ready');menu.scrollTop=0}
   nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Menu');
-  root.style.scrollbarGutter=o&&innerWidth>root.clientWidth?'stable':'';root.style.overflow=o?'hidden':'';
+  // hiding the scrollbar would shift the page sideways, so hold its width; the leather itself covers the full window
+  const sb=o?innerWidth-root.clientWidth:0;document.body.style.paddingRight=sb?sb+'px':'';
+  if(getComputedStyle(nav).position==='fixed')nav.style.borderRight=sb?sb+'px solid transparent':'';
+  root.style.overflow=o?'hidden':'';
 };
 btn.addEventListener('click',e=>{if(e.detail)btn.blur();set(!nav.classList.contains('open'))});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
