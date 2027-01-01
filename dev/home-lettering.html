@@ -224,22 +224,22 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
    it comes on as the section scrolls into view. */
 .foot-in{position:relative;z-index:1}
 .lamp{position:absolute;inset:0;z-index:0;pointer-events:none;--lx:50%;--ly:0px;--bl:30%;--br:90%;--bb:100%}
-.lamp::before{content:"";position:absolute;inset:0;background:rgba(3,10,13,.5);transition:opacity .7s}
-.lamp-l{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.lamp::before{content:"";position:absolute;inset:0;background:rgba(3,10,13,.5);transition:opacity .22s}
+.lamp-l{position:absolute;inset:0;opacity:0;transition:opacity .25s}
 .lamp-wall{position:absolute;inset:0;background:radial-gradient(circle 900px at var(--lx) var(--ly),rgba(236,241,244,.26),rgba(236,241,244,.13) 22%,rgba(236,241,244,.055) 48%,rgba(236,241,244,.015) 76%,rgba(236,241,244,0))}
 .lamp-beam{position:absolute;inset:0;filter:blur(26px)}
 .lamp-beam i{position:absolute;inset:0;clip-path:polygon(calc(var(--lx) - 16px) var(--ly),calc(var(--lx) + 16px) var(--ly),var(--br) var(--bb),var(--bl) var(--bb));
   background:radial-gradient(circle 1100px at var(--lx) var(--ly),rgba(240,245,247,.42),rgba(240,245,247,.2) 30%,rgba(240,245,247,.11) 62%,rgba(240,245,247,.05))}
 .lamp-bulb{position:absolute;left:calc(var(--lx) - 12px);top:calc(var(--ly) - 12px);width:24px;height:24px;border-radius:50%;background:#f8fafb;opacity:0;box-shadow:0 0 22px 10px rgba(236,241,244,.16);transition:opacity .25s,box-shadow .5s}
-.foot.on .lamp::before{opacity:0;transition-delay:.36s}
-.foot.on .lamp-l{opacity:1;animation:lamp-on .62s .36s both}
-.foot.on .lamp-bulb{opacity:1;box-shadow:0 0 30px 14px rgba(246,250,252,.55),0 0 130px 60px rgba(236,241,244,.26);transition:opacity .1s,box-shadow .5s .36s}
-@keyframes lamp-on{0%{opacity:0}18%{opacity:.75}30%{opacity:.2}52%{opacity:.9}64%{opacity:.6}100%{opacity:1}}
-.tw{filter:brightness(.66) saturate(.92);transition:filter .7s}
-.foot.on .tw{filter:brightness(1.05);transition-delay:.4s}
+.foot.on .lamp::before{opacity:0;transition-delay:.1s}
+.foot.on .lamp-l{opacity:1;animation:lamp-on .24s .1s both}
+.foot.on .lamp-bulb{opacity:1;box-shadow:0 0 30px 14px rgba(246,250,252,.55),0 0 130px 60px rgba(236,241,244,.26);transition:opacity .05s,box-shadow .2s .1s}
+@keyframes lamp-on{0%{opacity:0}35%{opacity:.8}55%{opacity:.45}100%{opacity:1}}
+.tw{filter:brightness(.66) saturate(.92);transition:filter .22s}
+.foot.on .tw{filter:brightness(1.05);transition-delay:.1s}
 /* where the beam lands on the desk */
-.tw-wrap::after{content:"";position:absolute;left:-22cqw;right:-22cqw;top:96.4cqw;height:15cqw;z-index:0;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,232,208,.34),rgba(255,232,208,.12) 55%,transparent);opacity:0;transition:opacity .6s;pointer-events:none}
-.foot.on .tw-wrap::after{opacity:1;transition-delay:.45s}
+.tw-wrap::after{content:"";position:absolute;left:-22cqw;right:-22cqw;top:96.4cqw;height:15cqw;z-index:0;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,232,208,.34),rgba(255,232,208,.12) 55%,transparent);opacity:0;transition:opacity .22s;pointer-events:none}
+.foot.on .tw-wrap::after{opacity:1;transition-delay:.1s}
 
 /* the machine */
 .tw-wrap{position:relative;width:min(780px,100%);justify-self:center;container-type:inline-size}
@@ -870,9 +870,10 @@ if(fine.matches){
   addEventListener('scroll',ask,{passive:true});new ResizeObserver(ask).observe(foot);
   foot.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;aim();
     if(!foot.classList.contains('on')&&!calm){const f=foot.getBoundingClientRect(),dx=e.clientX-f.left-spot[0],dy=e.clientY-f.top-spot[1];
-      bulb.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.5,0,.2,1)'})}
-    hover=true;set()});
-  foot.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;set()}});
+      bulb.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:170,easing:'cubic-bezier(.4,0,.2,1)'})}
+    cur.classList.remove('on');hover=true;set()});   // also when the page scrolls under a still mouse: the dot gives way to the normal pointer
+  foot.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;hover=false;set();
+    if(fine.matches&&e.relatedTarget){cur.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;cur.classList.add('on')}});
   foot.addEventListener('focusin',()=>{keys=true;aim();set()});
   foot.addEventListener('focusout',e=>{if(!foot.contains(e.relatedTarget)){keys=false;set()}});
   if(!fine.matches)new IntersectionObserver(([e])=>{seen=e.isIntersecting;aim();set()},{rootMargin:'-35% 0px -35% 0px'}).observe(foot);
