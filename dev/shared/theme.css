@@ -1,0 +1,19 @@
+/* Dark/light for the project pages. Dark is the default; the switch in the nav sets data-theme="light" on <html>.
+   Project work, the city lockups and the leather footer keep their own colors in both modes. */
+:root{--mark:#fff;--mark-accent:#4fd1a1;--quiet:#87949a;--guide:rgba(236,241,244,.5);--edge:transparent}
+:root[data-theme=light]{color-scheme:light;--ground:#fff;--panel:#f0f2f3;--line:rgba(20,25,28,.16);--text:#191d20;--muted:#5c666b;--mint:#137a4e;--mark:#0d1130;--mark-accent:#137a4e;--quiet:#5c666b;--guide:rgba(13,17,48,.42);--edge:rgba(20,25,28,.14)}
+
+.theme{position:relative;flex:none;width:72px;height:40px;padding:0;border:2px solid #e6e8e9;border-radius:20px;background:transparent;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.theme::before{content:"";position:absolute;inset:3px;border-radius:15px;background:#333537;transition:background .25s}
+.theme:hover::before{background:#3f4244}
+.theme i{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:#000;translate:32px 0;transition:translate .32s cubic-bezier(.3,.9,.3,1),background .25s}
+.theme svg{position:absolute;top:9px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,rotate .4s}
+.theme .sun{left:9px}.theme .moon{right:9px;opacity:0;rotate:-40deg}
+.theme:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+[data-theme=light] .theme{border-color:#191d20;color:#191d20}
+[data-theme=light] .theme::before{background:#dde1e3}[data-theme=light] .theme:hover::before{background:#d0d5d8}
+[data-theme=light] .theme i{translate:0 0;background:#fff;box-shadow:0 1px 3px rgba(20,25,28,.35)}
+[data-theme=light] .theme .sun{opacity:0;rotate:40deg}[data-theme=light] .theme .moon{opacity:1;rotate:0deg}
+
+/* the new mode opens out from the switch */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
