@@ -1,5 +1,5 @@
-/* The full-page menu, shared by the homepage and the project pages: midnight leather, the brass nameplate, a stitched
-   seam down the middle and one typewriter key per link. It opens in a circle from the Menu button. The same dark
+/* The full-page menu, shared by the homepage and the project pages: midnight leather, the brass nameplate, and a
+   stitched seam down the middle. It opens in a circle from the Menu button. The same dark
    leather shows in light mode, like the footer. */
 .bar-r{display:flex;align-items:center;gap:clamp(16px,2vw,28px)}
 .menu-btn{display:flex;align-items:center;gap:12px;height:44px;margin-right:-8px;padding:0 8px;border:0;background:none;color:inherit;font:500 16px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -33,14 +33,10 @@
 .seam{align-self:stretch;width:10px;height:100%;min-height:min(56vh,480px)}
 .seam .g{stroke:rgba(2,10,13,.6);stroke-width:5}.seam .s{stroke:rgba(0,0,0,.55);stroke-width:3;stroke-dasharray:12 8;stroke-linecap:round}.seam .t{stroke:#cda766;stroke-width:2.4;stroke-dasharray:12 8;stroke-linecap:round}
 .menu ul{list-style:none;margin:0;padding:0;display:grid;justify-items:start;gap:clamp(4px,1vh,12px)}
-.menu li a{display:flex;align-items:center;gap:clamp(18px,1.8vw,28px);padding:8px 16px 8px 0;color:inherit;text-decoration:none;font-weight:300;font-size:clamp(30px,min(3.9vw,6.6vh),56px);line-height:1.15;letter-spacing:-.02em;transition:color .2s}
-.menu .key{position:relative;flex:none;display:grid;place-items:center;width:1.02em;height:1.02em;border-radius:50%;background:conic-gradient(from 40deg,#fdfefe,#8b9299 14%,#e9ecee 28%,#6d747b 47%,#c9ced2 60%,#7c838a 76%,#fdfefe);box-shadow:0 4px 0 #3d4348,0 7px 10px rgba(0,0,0,.5);transition:translate .08s,box-shadow .08s}
-.menu .key::before{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 64% 32%,#fffdf6 0,#f6e9cd 46%,#d9c197 100%);box-shadow:0 0 0 1px rgba(40,24,10,.55),inset 0 -2px 3px rgba(120,84,40,.35)}
-.menu .key span{position:relative;font:700 .46em/1 "National Park","DM Sans",sans-serif;letter-spacing:0;color:#2a1a10}
+.menu li a{display:block;padding:8px 16px 8px 0;color:inherit;text-decoration:none;font-weight:300;font-size:clamp(30px,min(3.9vw,6.6vh),56px);line-height:1.15;letter-spacing:-.02em;transition:color .2s}
 .menu li a:is(:hover,:focus-visible){color:#ffdf9e}
-.menu li a:is(:hover,:focus-visible,[aria-current]) .key{translate:0 3px;box-shadow:0 1px 0 #3d4348,0 2px 3px rgba(0,0,0,.55)}
 .menu li a:focus-visible{outline:2px solid #ffdf9e;outline-offset:4px;border-radius:8px}
-/* where you are now: the key stays down and the word is dimmed */
+/* where you are now: the word is dimmed */
 .menu li a[aria-current]:not(:hover,:focus-visible){color:rgba(246,239,224,.62)}
 @media(max-width:760px){
   .menu-in{grid-template-columns:minmax(0,1fr);align-content:space-between;gap:36px;padding:112px 0 calc(40px + env(safe-area-inset-bottom))}

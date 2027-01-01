@@ -6,7 +6,7 @@ const LINKS=[['work','Work',home+'#work'],['about','About','https://billytamplin
 const menu=document.createElement('div');menu.className='menu';menu.id='menu';
 menu.innerHTML=`<div class="menu-in"><div class="menu-l"><div class="plate-s"><span>Brand Designer &amp; Illustrator</span></div><p>Bringing brand stories to light</p></div>
 <svg class="seam" aria-hidden="true"><line class="g" x1="5" x2="5" y1="0" y2="100%"/><line class="s" x1="6" x2="6" y1="3" y2="100%"/><line class="t" x1="5" x2="5" y1="2" y2="100%"/></svg>
-<ul>${LINKS.map(([k,t,h])=>`<li><a href="${h}" data-sec="${k}"${btn.dataset.current===k?' aria-current="true"':''}><span class="key" aria-hidden="true"><span>${t[0]}</span></span>${t}</a></li>`).join('')}</ul></div>`;
+<ul>${LINKS.map(([k,t,h])=>`<li><a href="${h}" data-sec="${k}"${btn.dataset.current===k?' aria-current="true"':''}>${t}</a></li>`).join('')}</ul></div>`;
 btn.after(menu);
 addEventListener('load',()=>menu.classList.add('ready'));   // the leather waits until the page itself has loaded
 let raf=0,x=0,y=0;
