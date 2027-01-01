@@ -218,6 +218,29 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sa
 .tw-copy:hover{background:rgba(203,243,255,.12)}
 @media(max-width:860px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot-side{padding-bottom:0;max-width:none}}
 
+/* the lamp: the section waits in low light. When the cursor comes in, its light flies up to the top middle, stays there
+   and switches on, with a beam aimed at the typewriter. --lx/--ly is the lamp, --bl/--br/--bb the beam's foot (set in
+   the script; the lamp stays under the nav while the section scrolls). Keyboard focus lights it too; on touch screens
+   it comes on as the section scrolls into view. */
+.foot-in{position:relative;z-index:1}
+.lamp{position:absolute;inset:0;z-index:0;pointer-events:none;--lx:50%;--ly:0px;--bl:30%;--br:90%;--bb:100%}
+.lamp::before{content:"";position:absolute;inset:0;background:rgba(3,10,13,.5);transition:opacity .7s}
+.lamp-l{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.lamp-wall{position:absolute;inset:0;background:radial-gradient(circle 900px at var(--lx) var(--ly),rgba(236,241,244,.26),rgba(236,241,244,.13) 22%,rgba(236,241,244,.055) 48%,rgba(236,241,244,.015) 76%,rgba(236,241,244,0))}
+.lamp-beam{position:absolute;inset:0;filter:blur(26px)}
+.lamp-beam i{position:absolute;inset:0;clip-path:polygon(calc(var(--lx) - 16px) var(--ly),calc(var(--lx) + 16px) var(--ly),var(--br) var(--bb),var(--bl) var(--bb));
+  background:radial-gradient(circle 1100px at var(--lx) var(--ly),rgba(240,245,247,.42),rgba(240,245,247,.2) 30%,rgba(240,245,247,.11) 62%,rgba(240,245,247,.05))}
+.lamp-bulb{position:absolute;left:calc(var(--lx) - 12px);top:calc(var(--ly) - 12px);width:24px;height:24px;border-radius:50%;background:#f8fafb;opacity:0;box-shadow:0 0 22px 10px rgba(236,241,244,.16);transition:opacity .25s,box-shadow .5s}
+.foot.on .lamp::before{opacity:0;transition-delay:.36s}
+.foot.on .lamp-l{opacity:1;animation:lamp-on .62s .36s both}
+.foot.on .lamp-bulb{opacity:1;box-shadow:0 0 30px 14px rgba(246,250,252,.55),0 0 130px 60px rgba(236,241,244,.26);transition:opacity .1s,box-shadow .5s .36s}
+@keyframes lamp-on{0%{opacity:0}18%{opacity:.75}30%{opacity:.2}52%{opacity:.9}64%{opacity:.6}100%{opacity:1}}
+.tw{filter:brightness(.66) saturate(.92);transition:filter .7s}
+.foot.on .tw{filter:brightness(1.05);transition-delay:.4s}
+/* where the beam lands on the desk */
+.tw-wrap::after{content:"";position:absolute;left:-22cqw;right:-22cqw;top:96.4cqw;height:15cqw;z-index:0;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,232,208,.34),rgba(255,232,208,.12) 55%,transparent);opacity:0;transition:opacity .6s;pointer-events:none}
+.foot.on .tw-wrap::after{opacity:1;transition-delay:.45s}
+
 /* the machine */
 .tw-wrap{position:relative;width:min(780px,100%);justify-self:center;container-type:inline-size}
 /* phones: show the machine larger, cropped by the screen edges, so the paper reads at ~15px; both machine buttons stay on screen */
@@ -332,6 +355,7 @@ html.has-cursor .tw-paper,html.has-cursor .tw-paper *{cursor:text!important}
 @media (prefers-reduced-motion:reduce){.tw-car,.tw-paper{transition:none}.tw-stamp.thump{animation:none}}
 </style>
 <footer class="foot" id="contact">
+  <div class="lamp" id="lamp" aria-hidden="true"><div class="lamp-l"><div class="lamp-wall"></div><div class="lamp-beam"><i></i></div></div><div class="lamp-bulb" id="bulb"></div></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="twInk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
   <div class="foot-in">
     <div class="foot-side">
@@ -832,6 +856,26 @@ if(fine.matches){
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;on=!e.target.closest('.foot');ask()},{passive:true});
   addEventListener('scroll',()=>{if(on)ask()},{passive:true});
   document.documentElement.addEventListener('mouseleave',()=>{on=false;ask()});
+}
+// the contact section's lamp: the cursor's light flies to the top middle and switches on over the typewriter
+{
+  const foot=document.getElementById('contact'),lampEl=document.getElementById('lamp'),bulb=document.getElementById('bulb'),machine=document.getElementById('tw');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let hover=false,keys=false,seen=false,raf=0,spot=[0,0];
+  const aim=()=>{raf=0;const f=foot.getBoundingClientRect(),t=machine.getBoundingClientRect();if(f.top>innerHeight||f.bottom<0)return;
+    spot=[f.width/2,innerWidth<=860?t.top-f.top+8:Math.max(0,76-f.top)];   // one column: just above the machine, clear of the text
+    const v={lx:spot[0],ly:spot[1],bl:t.left-f.left-t.width*.06,br:t.right-f.left+t.width*.06,bb:t.bottom-f.top+10};
+    for(const k in v)lampEl.style.setProperty('--'+k,v[k].toFixed(1)+'px')};
+  const ask=()=>{if(!raf)raf=requestAnimationFrame(aim)};
+  const set=()=>foot.classList.toggle('on',hover||keys||seen);
+  addEventListener('scroll',ask,{passive:true});new ResizeObserver(ask).observe(foot);
+  foot.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;aim();
+    if(!foot.classList.contains('on')&&!calm){const f=foot.getBoundingClientRect(),dx=e.clientX-f.left-spot[0],dy=e.clientY-f.top-spot[1];
+      bulb.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.5,0,.2,1)'})}
+    hover=true;set()});
+  foot.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;set()}});
+  foot.addEventListener('focusin',()=>{keys=true;aim();set()});
+  foot.addEventListener('focusout',e=>{if(!foot.contains(e.relatedTarget)){keys=false;set()}});
+  if(!fine.matches)new IntersectionObserver(([e])=>{seen=e.isIntersecting;aim();set()},{rootMargin:'-35% 0px -35% 0px'}).observe(foot);
 }
 // thumbnail videos: loop while on screen, pause when off screen; stay still for reduced motion
 const vids=[...document.querySelectorAll('.thumb video')],stillPref=matchMedia('(prefers-reduced-motion: reduce)').matches;
