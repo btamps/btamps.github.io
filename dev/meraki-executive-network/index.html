@@ -39,10 +39,10 @@ a:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:v
 @media(max-width:760px){.links a:not(.cta):not([aria-current]){display:none}}
 @media(max-width:420px){.brand b{display:none}}
 .p{position:relative;overflow:hidden;border-radius:var(--r);background:var(--panel)}
-/* lead */
-.lead{position:relative;overflow:hidden;width:100%;height:min(56.25vw,calc(100svh - 150px));min-height:240px;margin-top:clamp(0px,4vw,56px)}
+/* lead: the film, inside the page's margins */
+.lead{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:var(--r);margin-top:clamp(8px,1.6vw,24px)}
 .lead video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lead svg{position:absolute;left:50%;top:50%;width:min(31%,44vh);translate:-50% -50%;color:#fff;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+.lead svg{position:absolute;left:50%;top:50%;width:31%;translate:-50% -50%;color:#fff;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
 .toggle{position:absolute;right:16px;bottom:16px;z-index:4;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--r);background:rgba(10,10,10,.72);color:#fff;cursor:pointer}
 .toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* text */
@@ -113,12 +113,22 @@ p{margin:0}p+p{margin-top:1em}
 .inv2{width:min(100%,460px);height:100%;min-height:620px;overflow:hidden;border-radius:0 0 var(--r) var(--r);display:flex;align-items:flex-end;margin-top:calc(-1*clamp(24px,4vw,60px));margin-bottom:clamp(24px,4vw,60px)}.inv2 img{border-radius:0}
 .scroller{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#56618f transparent}
 .scroller img{width:100%;min-width:820px;max-width:none}
-/* end */
-.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);padding:clamp(72px,9vw,128px) 0 clamp(56px,7vw,96px)}
-.next a{text-decoration:none}.next h2{margin-bottom:18px}.next .p{aspect-ratio:2}.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.8,.2,1)}.next a:hover img{scale:1.03}
-.next a>span{display:block;padding-top:14px}
-@media(max-width:640px){.next h2{font-size:21px}.mail{max-height:520px}.mail+.mail{display:none}.type{gap:22px}.type .aa{flex:none}}
-.foot{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;color:var(--muted);font-size:14px}.foot nav{display:flex;gap:18px}.foot a{text-decoration:none}.foot a:hover{color:#fff}
+/* end: back to the homepage's world. Its leather, lit from the top middle, and its project cards */
+.out{margin-top:clamp(72px,9vw,128px);background:#0d262e url(../shared/leather-midnight.webp) 50% 0/cover no-repeat;color:#f6efe0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);padding:clamp(56px,6.5vw,96px) 0 clamp(48px,5.5vw,80px)}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;display:block;padding:clamp(8px,.8vw,12px);border-radius:16px;background:#151a1d;box-shadow:inset 0 0 0 1px rgba(255,243,219,.1),0 18px 40px -14px rgba(0,0,0,.6);text-decoration:none;transition:scale .45s cubic-bezier(.3,.7,.3,1)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.card:is(:hover,:focus-visible){scale:1.03;z-index:2;transition:scale .7s cubic-bezier(.2,.8,.2,1)}}
+.card:focus-visible{outline:2px solid #fff3db;outline-offset:3px;border-radius:16px}
+.thumb{aspect-ratio:16/9;border-radius:8px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}
+.reel{--h:60px;height:var(--h);margin:8px 8px 2px;overflow:hidden}.reel-in{transition:translate .5s cubic-bezier(.22,1,.36,1)}
+.face{position:relative;height:var(--h);display:flex;flex-direction:column;justify-content:center}
+.face b,.face span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.face b{font-size:17px;font-weight:500}.face span{color:#9ba6a9;font-size:15px}
+.face--n{padding-right:32px}.face--n b{color:#f3dcb0}.face--n i{position:absolute;right:0;top:50%;translate:0 -50%;font-style:normal;font-size:18px;color:#f0906c}
+.card:is(:hover,:focus-visible) .reel-in{translate:0 calc(var(--h)*-1)}
+@media (hover:none){.reel{height:auto;margin:12px 8px 8px}.face{height:auto}.face b,.face span{white-space:normal}.face--n{margin-top:10px;padding:0}.face--n i{display:none}.card:is(:hover,:focus-visible) .reel-in{translate:none}}
+.foot{border-top:1px solid rgba(246,234,216,.18);padding:20px 0 28px;display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;color:rgba(246,234,216,.8);font-size:14px}.foot nav{display:flex;gap:18px}.foot a{text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -128,7 +138,7 @@ p{margin:0}p+p{margin-top:1em}
   <nav class="links" aria-label="Main"><a href="../home-lettering.html#work" aria-current="true">Work</a><a href="https://billytamplin.com/#about">About</a><a href="https://billytamplin.com/resume/">Resume</a><a href="https://billytamplin.com/tools/">Tools</a><a class="cta" href="../home-lettering.html#contact">Let’s Talk</a></nav>
 </div></header>
 <main>
-<div class="lead"><video id="film" src="../meraki-executive-network.mp4" poster="img/poster.webp" muted loop playsinline preload="metadata" aria-label="San Francisco from the air: the Embarcadero and the Bay Bridge"></video><svg viewBox="10 6 577 595" aria-hidden="true" class="lead-mark"><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#fff"/></svg>
+<div class="wrap lead"><video id="film" src="../meraki-executive-network.mp4" poster="img/poster.webp" muted loop playsinline preload="metadata" aria-label="San Francisco from the air: the Embarcadero and the Bay Bridge"></video><svg viewBox="10 6 577 595" aria-hidden="true" class="lead-mark"><use href="#mk-globe" fill="#fff"/><use href="#mk-bridge" fill="#fff"/></svg>
 <button class="toggle" id="toggle" type="button" aria-label="Pause video"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path id="tp" d="M4 3h3.500v12H4zM10.500 3H14v12h-3.500z"/></svg></button></div>
 
 <div class="wrap">
@@ -173,9 +183,11 @@ p{margin:0}p+p{margin-top:1em}
   <div class="g g3" style="row-gap:48px"><figure class="tile"><div class="p"><img src="img/gift-box.webp" width="883" height="640" alt="Welcome box" loading=lazy decoding="async"></div><figcaption><b>Welcome box/</b> Rigid box, mint band, seal sticker</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-tote.webp" width="883" height="640" alt="Canvas tote" loading=lazy decoding="async"></div><figcaption><b>Canvas tote/</b> Natural canvas, two-color print</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-notebook.webp" width="883" height="640" alt="Field notes" loading=lazy decoding="async"></div><figcaption><b>Field notes/</b> Dot-grid cover, mint elastic</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-bottle.webp" width="883" height="640" alt="Insulated bottle" loading=lazy decoding="async"></div><figcaption><b>Insulated bottle/</b> Powder-coat mint, engraved mark</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-tag.webp" width="883" height="640" alt="Luggage tag" loading=lazy decoding="async"></div><figcaption><b>Luggage tag/</b> Leather with an engraved name</figcaption></figure><figure class="tile"><div class="p"><img src="img/gift-card.webp" width="883" height="640" alt="Welcome card" loading=lazy decoding="async"></div><figcaption><b>Welcome card/</b> Left in each room with shuttle times</figcaption></figure></div>
 </section>
 
-<nav class="next" aria-label="More work"><a href="../home-lettering.html#work"><h2>All work</h2><div class="p"><img src="img/homepage.webp" alt="" loading="lazy"></div><span>Back to the homepage</span></a><a href="https://billytamplin.com/work/meraki/"><h2>Next project</h2><div class="p"><img src="../../images/meraki.jpg" alt="" loading="lazy"></div><span>Cisco Meraki campaigns</span></a></nav>
-<footer class="foot"><span>© 2026 Billy Tamplin</span><nav aria-label="Footer"><a href="https://www.linkedin.com/in/btamps">LinkedIn</a><a href="https://billytamplin.com/resume/">Resume</a><a href="mailto:billytamplin@gmail.com">Email</a></nav></footer>
 </div>
+<div class="out"><div class="wrap">
+<nav class="cards" aria-label="More work"><a class="card" href="../home-lettering.html#work"><div class="thumb"><img src="img/homepage.webp" alt="" loading="lazy"></div><div class="reel"><div class="reel-in"><div class="face"><b>All work</b><span>Back to the homepage</span></div><div class="face face--n"><b>Bringing brand stories to light</b><span>Brand, illustration and web projects</span><i aria-hidden="true">→</i></div></div></div></a><a class="card" href="https://billytamplin.com/work/meraki/"><div class="thumb"><img src="../../images/meraki.jpg" alt="" loading="lazy"></div><div class="reel"><div class="reel-in"><div class="face"><b>Cisco Meraki</b><span>Next project</span></div><div class="face face--n"><b>Complex technology, made friendly</b><span>Ads, ebooks, emails and internal branding</span><i aria-hidden="true">→</i></div></div></div></a></nav>
+<footer class="foot"><span>© 2026 Billy Tamplin</span><nav aria-label="Footer"><a href="https://www.linkedin.com/in/btamps">LinkedIn</a><a href="https://billytamplin.com/resume/">Resume</a><a href="mailto:billytamplin@gmail.com">Email</a></nav></footer>
+</div></div>
 </main>
 <script>
 {
