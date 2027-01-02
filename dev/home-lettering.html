@@ -850,11 +850,11 @@ const MERAKI=`<video class="media" autoplay muted loop playsinline preload="auto
 const CARDS={
  brandGrid:[
   ['Meraki Executive Network','Event identity, campaigns and guest experience',['One summit brand, two cities','San Francisco and London'],MERAKI,'meraki-executive-network/','wide'],
-  ['Semi Sweet Designs','One brand across products, packaging and campaigns',['45.5K customers, 165.6K orders','1,104 cutter designs and 356.8K followers'],pic('semi-sweet'),'../work/semi-sweet-designs/'],
-  ['Honey Craft Studios','A personalized gift brand, built from the ground up',['Handmade in Tampa, sold online','Identity, photography, packaging and storefront'],pic(HC('brass_group_new.jpg?v=1797282418')),'https://honeycraftstudios.com/']],
+  ['Semi Sweet Designs','One brand across products, packaging and campaigns',['45.5K customers, 165.6K orders','1,104 cutter designs and 356.8K followers'],pic('semi-sweet'),'semi-sweet-designs/'],
+  ['Honey Craft Studios','A personalized gift brand, built from the ground up',['Handmade in Tampa, sold online','Identity, photography, packaging and storefront'],pic(HC('brass_group_new.jpg?v=1797282418')),'honey-craft-studios/']],
  toolGrid:[
   ['Marketing Design Tools','Graphics, patterns and brand files that stay on brand',['On-brand work without the wait','Anyone on the team can make it, the rules are built in'],pic('marketing-tools'),'../tools/'],
-  ['Production & Personalization','Custom name products for Honey Craft Studios',['From a customer’s name to a laser-ready file','Kerning, letter connections, offsets and live previews'],pic(HC('Glitter_Name_Tag_closeup.jpg?v=1746388916')),'']]};
+  ['Production & Personalization','Custom name products for Honey Craft Studios',['From a customer’s name to a laser-ready file','Kerning, letter connections, offsets and live previews'],pic(HC('Glitter_Name_Tag_closeup.jpg?v=1746388916')),'honey-craft-studio-manager/']]};
 const esc=t=>t.replace(/&/g,'&amp;');
 for(const id in CARDS)document.getElementById(id).innerHTML=CARDS[id].map(([t,sub,n,m,to,w])=>`<${to?`a href="${to}"${to.startsWith('http')?' target="_blank" rel="noopener"':''}`:'div'} class="card${w?' card--wide':''}" data-cursor="dot"><div class="thumb">${m}</div><div class="reel"><div class="reel-in"><div class="face"><h3>${esc(t)}</h3><p>${sub}</p></div><div class="face face--n"><p class="big">${n[0]}</p><p>${n[1]}</p>${to?`<span class="go" aria-hidden="true">${to.startsWith('http')?'↗':'→'}</span>`:''}</div></div></div></${to?'a':'div'}>`).join('');
 // the drawing board: tile image (img/ill), title, client, a line about it, the larger pictures, case study link
